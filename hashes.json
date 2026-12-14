@@ -1,0 +1,109 @@
+{
+ "preimage_C": {
+  "file": "call.hex",
+  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+  "len": 52901,
+  "weight": {
+   "refTime": "574689432",
+   "proofSize": "157625"
+  }
+ },
+ "parts": [
+  {
+   "part": 1,
+   "file": "part-1.hex",
+   "hash": "0x45ea548bf9e4b06a0feddd4810810834c84d8c073ef06fb39726a8584ba473fb",
+   "len": 35781,
+   "weight": {
+    "refTime": "210161402803",
+    "proofSize": "4190513"
+   },
+   "pct_of_max": {
+    "refTime": 13.13,
+    "proofSize": 49.95
+   }
+  },
+  {
+   "part": 2,
+   "file": "part-2.hex",
+   "hash": "0x8a281a1907e122a6c3027af8e679a264a33c35ac86e1584d2fd39c758904facb",
+   "len": 16465,
+   "weight": {
+    "refTime": "135539707936",
+    "proofSize": "2433536"
+   },
+   "pct_of_max": {
+    "refTime": 8.47,
+    "proofSize": 29.01
+   }
+  },
+  {
+   "part": 3,
+   "file": "part-3.hex",
+   "hash": "0x0069a0d44b3f194a8e885e8178f6cdc08aea4149a3d0103d8acb67ca382d4302",
+   "len": 301,
+   "weight": {
+    "refTime": "3874185781",
+    "proofSize": "38536"
+   },
+   "pct_of_max": {
+    "refTime": 0.24,
+    "proofSize": 0.45
+   }
+  }
+ ],
+ "payout_schedule": {
+  "file": null,
+  "hash": "0xfbc4c70eb045f9ad7a04406c172eb8a58df23c36a0659525fbf585ba1296af4c",
+  "len": 52574
+ },
+ "xcm_send": {
+  "file": null,
+  "hash": "0x0c471caf1c41e1bd6543cdb9643cebdc7d0a16f72adcf500ae7d648de5520f55",
+  "len": 324
+ },
+ "relay_call": {
+  "file": "relay-call.hex",
+  "hash": "0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b",
+  "len": 309,
+  "weight": {
+   "refTime": "7211772715",
+   "proofSize": "149163"
+  }
+ },
+ "relay_follow_up": {
+  "file": "relay-follow-up.hex",
+  "hash": "0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3",
+  "len": 6,
+  "weight": {
+   "refTime": "525198000",
+   "proofSize": "3927"
+  },
+  "task_name": "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
+  "task_label": "para 2040 refund clean-up"
+ },
+ "whitelisted_caller": {
+  "dispatch_whitelisted_call": {
+   "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
+   "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+   "len": 47
+  },
+  "submit": {
+   "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
+   "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+   "len": 58
+  },
+  "fellowship_whitelist_call": {
+   "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+   "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+   "len": 34
+  }
+ },
+ "root": {
+  "submit": {
+   "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
+   "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+   "len": 46
+  }
+ }
+}

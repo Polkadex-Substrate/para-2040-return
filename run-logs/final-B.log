@@ -1,0 +1,13 @@
+relay probe: RUNNING 2026-12-14T07:09:55Z node/ ... DONE 2026-12-14T07:14:25Z 2026-12-14T07:16:55Z
+build rc=0: call 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420 len 52901 parts 3 lines 1273 -> out/call-13667676 2026-12-14T07:17:55Z
+rebuild rc=0: call 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420 len 52901 parts 3 lines 1273 -> out/call-13667676-rebuild 2026-12-14T07:18:40Z
+determinism rc=0: determinism: byte-identical; call.hex same, hashes.json same, list.csv same, manifest.json same, part-1.hex same, part-2.hex same, part-3.hex same, relay-call.hex same, relay-follow-up.hex same, wrappers.json same, pdex-snapshot.json same 2026-12-14T07:18:42Z
+diff rc=0: diff against 0x03c037b6: 0 changed lines, 0 unexplained 2026-12-14T07:18:44Z
+stage whitelisted rehearse rc=0 verdict rc=0: whitelisted: 41/41 PASS 2026-12-14T07:44:21Z
+stage deferred rehearse rc=0 verdict rc=0: deferred: 46/46 PASS 2026-12-14T07:55:25Z
+stage root rehearse rc=0 verdict rc=0: root: 39/39 PASS 2026-12-14T08:01:13Z
+stage negative rehearse rc=0 verdict rc=0: negative: 42/42 PASS 2026-12-14T08:11:48Z
+report rc=0 2026-12-14T08:11:50Z
+review rc=0: REVIEW.md written, out/HANDBACK-B.txt; relay probe as expected 2026-12-14T08:11:52Z
+prose check: clean 2026-12-14T08:11:55Z
+done 2026-12-14T08:11:55Z

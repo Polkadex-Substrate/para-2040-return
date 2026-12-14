@@ -1,0 +1,4025 @@
+{
+ "heads": {
+  "polkadex": {
+   "number": 13667676,
+   "hash": "0xa30a34298c65360d477a859f8c86c19afabd8f54f300770c38d6c4590908f296",
+   "spec": 394,
+   "time": "2026-12-14 06:42:12 UTC"
+  },
+  "asset_hub": {
+   "number": 24381849,
+   "hash": "0xb46b497fa8822caa7be7fdc1597cce29bcc71fed4bb25bc1be935c438fa63ae1",
+   "spec": 2007001
+  },
+  "relay": {
+   "number": 34301381,
+   "hash": "0xed7b1cf068bd9597706b1fbf6644548a9e16ad2d16cc7e101e5f9c95aef1d69a",
+   "spec": 2007001
+  }
+ },
+ "accounts": {
+  "sibling": "13cKp89VtmJboAps452NZLkp49hjFVFUS24D7J9NP6v4gdaN",
+  "paraAccount": "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+  "manager": "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+  "multisig": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+  "multisigPolkadex": "esnWuNms23X3Kf2yMxzXfqsUsTQPSmPmr9aquTxQJkSK4gnko",
+  "neverPay": "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j",
+  "sibling_derivation": "\"sibl\" + 2040 LE, zero padded",
+  "para_derivation": "\"para\" + 2040 LE, zero padded"
+ },
+ "late_withdrawal_payee": {
+  "setting": "relay_destination",
+  "decision": "decided 6 Dec: the relay destination 14QvqdDw5j2AbkBtcBFEoxED6kSzyBrrB9MfCQrgmJuCfbw"
+ },
+ "asset_hub": {
+  "existential_deposit": "0.0100000000",
+  "assets": {
+   "DOT": {
+    "id": null,
+    "decimals": 10,
+    "minBalance": "100000000",
+    "sufficient": true
+   },
+   "USDT": {
+    "id": 1984,
+    "decimals": 6,
+    "minBalance": "10000",
+    "sufficient": true,
+    "status": "Live"
+   },
+   "USDC": {
+    "id": 1337,
+    "decimals": 6,
+    "minBalance": "10000",
+    "sufficient": true,
+    "status": "Live"
+   },
+   "DED": {
+    "id": 30,
+    "decimals": 10,
+    "minBalance": "1",
+    "sufficient": false,
+    "status": "Live"
+   },
+   "PINK": {
+    "id": 23,
+    "decimals": 10,
+    "minBalance": "1",
+    "sufficient": false,
+    "status": "Live"
+   }
+  },
+  "max_consumers_assumed": 64,
+  "sibling": {
+   "nonce": 0,
+   "consumers": 3,
+   "providers": 1,
+   "sufficients": 2,
+   "data": {
+    "free": 76099526270141,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   },
+   "assetReasons": {
+    "USDT": "Sufficient",
+    "USDC": "Sufficient",
+    "DED": "Consumer",
+    "PINK": "Consumer"
+   },
+   "consumersAfterSweeps": 0,
+   "keepsEd": false
+  },
+  "sibling_other_assets": [
+   {
+    "id": 31337,
+    "balance": "10000000000",
+    "reason": "Consumer"
+   }
+  ],
+  "multisig_before": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "asset_ids": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   86,
+   88,
+   89,
+   90,
+   91,
+   92,
+   97,
+   99,
+   100,
+   101,
+   108,
+   110,
+   111,
+   122,
+   123,
+   149,
+   181,
+   200,
+   201,
+   222,
+   256,
+   300,
+   301,
+   333,
+   404,
+   420,
+   457,
+   482,
+   555,
+   567,
+   666,
+   669,
+   678,
+   690,
+   777,
+   789,
+   888,
+   999,
+   1000,
+   1001,
+   1010,
+   1024,
+   1107,
+   1111,
+   1148,
+   1180,
+   1212,
+   1234,
+   1313,
+   1337,
+   1747,
+   1810,
+   1828,
+   1864,
+   1970,
+   1980,
+   1983,
+   1984,
+   1992,
+   2000,
+   2001,
+   2020,
+   2023,
+   2024,
+   2025,
+   2106,
+   2121,
+   2203,
+   2222,
+   2820,
+   2828,
+   2829,
+   3164,
+   4157,
+   4242,
+   5361,
+   5417,
+   6594,
+   6666,
+   6969,
+   7006,
+   7873,
+   8008,
+   8277,
+   8886,
+   8888,
+   8889,
+   9000,
+   9001,
+   9002,
+   9003,
+   9202,
+   9527,
+   9999,
+   10000,
+   10101,
+   12345,
+   25518,
+   30035,
+   31337,
+   33441,
+   37362,
+   42069,
+   65454,
+   77777,
+   112233,
+   202406,
+   420666,
+   660301,
+   777777,
+   862812,
+   868367,
+   5318008,
+   7777777,
+   20090103,
+   20090104,
+   20090105,
+   20090106,
+   20090107,
+   20090108,
+   20090109,
+   20090110,
+   20090111,
+   20090112,
+   20090113,
+   20090114,
+   20090115,
+   20090116,
+   20090117,
+   20090118,
+   20090119,
+   20090120,
+   20090121,
+   20090122,
+   20090123,
+   20090124,
+   20090125,
+   20090126,
+   20090127,
+   20090128,
+   20090129,
+   20090130,
+   20090131,
+   20090132,
+   20090133,
+   20090134,
+   20090135,
+   20090136,
+   20090137,
+   20090138,
+   20090139,
+   20090140,
+   20090141,
+   20090142,
+   20090143,
+   20090144,
+   20090145,
+   20090146,
+   20090147,
+   20090148,
+   20090149,
+   22222000,
+   22222001,
+   22222002,
+   22222003,
+   22222004,
+   22222005,
+   22222006,
+   22222007,
+   22222008,
+   22222009,
+   22222010,
+   22222011,
+   22222012,
+   22222013,
+   22222014,
+   22222015,
+   22222016,
+   22222017,
+   22222018,
+   22222019,
+   22222020,
+   22222021,
+   22222022,
+   22222023,
+   22222024,
+   22222025,
+   22222026,
+   22222027,
+   22222028,
+   22222029,
+   22222030,
+   22222031,
+   22222032,
+   22222033,
+   22222034,
+   22222035,
+   22222036,
+   22222037,
+   22222038,
+   22222039,
+   22222040,
+   22222041,
+   22222042,
+   22222043,
+   22222044,
+   22222045,
+   22222046,
+   22222047,
+   22222048,
+   22222049,
+   22222050,
+   22222051,
+   22222052,
+   22222053,
+   22222054,
+   22222055,
+   22222056,
+   22222057,
+   22222058,
+   22222059,
+   22222060,
+   22222061,
+   22222062,
+   22222063,
+   22222064,
+   22222065,
+   22222066,
+   22222067,
+   22222068,
+   22222069,
+   22222070,
+   22222071,
+   22222072,
+   22222073,
+   22222074,
+   22222075,
+   22222076,
+   22222077,
+   22222078,
+   22222079,
+   22222080,
+   22222081,
+   22222082,
+   22222084,
+   22222085,
+   22222086,
+   22222087,
+   22222088,
+   49999999,
+   50000000,
+   50000002,
+   50000003,
+   50000004,
+   50000005,
+   50000006,
+   50000007,
+   50000008,
+   50000009,
+   50000010,
+   50000011,
+   50000012,
+   50000013,
+   50000014,
+   50000015,
+   50000016,
+   50000017,
+   50000018,
+   50000019,
+   50000020,
+   50000021,
+   50000022,
+   50000023,
+   50000024,
+   50000025,
+   50000026,
+   50000027,
+   50000028,
+   50000029,
+   50000030,
+   50000031,
+   50000032,
+   50000033,
+   50000034,
+   50000035,
+   50000036,
+   50000037,
+   50000038,
+   50000039,
+   50000040,
+   50000041,
+   50000042,
+   50000043,
+   50000044,
+   50000045,
+   50000046,
+   50000047,
+   50000048,
+   50000049,
+   50000050,
+   50000051,
+   50000052,
+   50000053,
+   50000054,
+   50000055,
+   50000056,
+   50000057,
+   50000058,
+   50000060,
+   50000061,
+   50000062,
+   50000063,
+   50000064,
+   50000065,
+   50000066,
+   50000067,
+   50000068,
+   50000069,
+   50000070,
+   50000071,
+   50000072,
+   50000073,
+   50000074,
+   50000075,
+   50000076,
+   50000077,
+   50000078,
+   50000079,
+   50000080,
+   50000081,
+   50000082,
+   50000083,
+   50000084,
+   50000085,
+   50000086,
+   50000087,
+   50000088,
+   50000089,
+   50000090,
+   50000091,
+   50000092,
+   50000093,
+   50000094,
+   50000095,
+   50000096,
+   50000097,
+   50000098,
+   50000099,
+   50000100,
+   50000101,
+   50000102,
+   50000103,
+   50000104,
+   50000105,
+   50000106,
+   50000107,
+   50000108,
+   50000109,
+   50000110,
+   50000111,
+   50000112,
+   50000113,
+   50000114,
+   50000115,
+   50000116,
+   50000117,
+   50000118,
+   50000119,
+   50000120,
+   50000121,
+   50000122,
+   50000123,
+   50000124,
+   50000125,
+   50000127,
+   50000128,
+   50000129,
+   50000130,
+   50000131,
+   50000132,
+   50000133,
+   50000134,
+   50000135,
+   50000136,
+   50000137,
+   50000138,
+   50000139,
+   50000140,
+   50000141,
+   50000142,
+   50000143,
+   50000144,
+   50000145,
+   50000146,
+   50000147,
+   50000148,
+   50000149,
+   50000150,
+   50000151,
+   50000152,
+   50000153,
+   50000154,
+   50000155,
+   50000156,
+   50000157,
+   50000158,
+   50000159,
+   50000160,
+   50000161,
+   50000162,
+   50000163,
+   50000164,
+   50000165,
+   50000166,
+   50000176,
+   50000177,
+   50000178,
+   50000179,
+   50000195,
+   50000196,
+   50000197,
+   50000198,
+   50000199,
+   50000200,
+   50000207,
+   50000208,
+   50000209,
+   50000230,
+   50000231,
+   50000232,
+   50000233,
+   50000234,
+   50000235,
+   50000236,
+   50000237,
+   50000238,
+   50000239,
+   50000240,
+   50000241,
+   50000242,
+   50000243,
+   50000244,
+   50000245,
+   50000246,
+   50000247,
+   50000248,
+   50000249,
+   50000250,
+   50000251,
+   50000252,
+   50000253,
+   50000254,
+   50000255,
+   50000256,
+   50000257,
+   50000258,
+   50000259,
+   50000260,
+   50000261,
+   50000262,
+   50000263,
+   50000264,
+   50000265,
+   50000266,
+   50000267,
+   50000268,
+   50000269,
+   50000270,
+   50000271,
+   50000272,
+   50000273,
+   50000274,
+   50000275,
+   50000276,
+   50000277,
+   50000278,
+   50000279,
+   50000280,
+   50000281,
+   50000282,
+   50000283,
+   50000284,
+   50000285,
+   50000286,
+   50000287,
+   50000288,
+   50000289,
+   50000290,
+   50000291,
+   50000292,
+   50000293,
+   50000294,
+   50000295,
+   50000296,
+   50000305,
+   50000312,
+   50000314,
+   50000315,
+   50000316,
+   50000317,
+   50000318,
+   50000319,
+   50000320,
+   50000321,
+   50000322,
+   50000323,
+   50000324,
+   50000325,
+   50000326,
+   50000327,
+   50000328,
+   50000329,
+   50000330,
+   50000331,
+   50000332,
+   50000333,
+   50000334,
+   50000335,
+   50000336,
+   50000337,
+   50000357,
+   50000358,
+   50000359,
+   50000360,
+   50000361,
+   50000362,
+   50000363,
+   50000364,
+   50000365,
+   50000366,
+   50000367,
+   50000368,
+   50000369,
+   50000370,
+   50000379,
+   50000380,
+   50000382,
+   50000383,
+   50000384,
+   50000385,
+   50000386,
+   50000387,
+   50000388,
+   50000389,
+   50000391,
+   50000392,
+   50000393,
+   50000394,
+   50000395,
+   50000396,
+   50000399,
+   50000403,
+   50000404,
+   50000405,
+   50000406,
+   50000407,
+   50000408,
+   50000409,
+   50000410,
+   50000411,
+   50000412,
+   50000413,
+   50000414,
+   50000415,
+   50000416,
+   50000417,
+   50000418,
+   50000419,
+   50000420,
+   50000421,
+   50000422,
+   50000423,
+   50000424,
+   50000425,
+   50000426,
+   50000427,
+   50000428,
+   50000429,
+   50000430,
+   50000431,
+   50000432,
+   50000433,
+   50000434,
+   50000435,
+   50000436,
+   50000437,
+   50000438,
+   50000439,
+   50000440,
+   50000441,
+   50000442,
+   50000443,
+   50000444,
+   50000445,
+   50000446,
+   50000447,
+   50000448,
+   50000449,
+   50000450,
+   50000451,
+   50000452,
+   50000453,
+   50000454,
+   50000455,
+   50000456,
+   50000457,
+   50000458,
+   50000459,
+   50000461,
+   50000462,
+   50000470,
+   50000471,
+   50000472,
+   50000473,
+   50000474,
+   50000475,
+   50000476,
+   50000477,
+   50000478,
+   50000479,
+   50000480,
+   50000481,
+   50000482,
+   50000483,
+   50000484,
+   50000485,
+   50000486,
+   50000487,
+   50000495,
+   50000496,
+   50000497,
+   50000498,
+   50000499,
+   50000500,
+   50000501,
+   50000502,
+   50000503,
+   50000504,
+   50000505,
+   50000506,
+   50000507,
+   50000508,
+   50000509,
+   50000510,
+   50000511,
+   50000512,
+   50000513,
+   50000514,
+   50000515,
+   50000516,
+   50000517,
+   50000518,
+   50000519,
+   50000520,
+   50000521,
+   50000522,
+   50000523,
+   50000524,
+   50000525,
+   50000526,
+   50000527,
+   50000528,
+   50000529,
+   50000530,
+   50000531,
+   50000532,
+   50000533,
+   50000534,
+   50000535,
+   50000536,
+   50000537,
+   50000538,
+   50000539,
+   50000540,
+   50000541,
+   50000542,
+   50000543,
+   50000545,
+   50000546,
+   50000547,
+   50000550
+  ]
+ },
+ "sweeps": [
+  {
+   "item": 1,
+   "call": "balances.transfer_all",
+   "asset": "DOT",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  },
+  {
+   "item": 2,
+   "call": "assets.transfer_all",
+   "asset": "USDT",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  },
+  {
+   "item": 3,
+   "call": "assets.transfer_all",
+   "asset": "USDC",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  },
+  {
+   "item": 4,
+   "call": "assets.transfer_all",
+   "asset": "DED",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  },
+  {
+   "item": 5,
+   "call": "assets.transfer_all",
+   "asset": "PINK",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  },
+  {
+   "item": 6,
+   "call": "assets.transfer_all",
+   "asset": "31337",
+   "to": "15AkdzR1XwZq87tUYdPdSnBvZpZcEaDYKEhaepLmbRGpYHpa"
+  },
+  {
+   "item": 7,
+   "call": "balances.transfer_all",
+   "asset": "DOT",
+   "to": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+  }
+ ],
+ "returns": [
+  {
+   "id": 31337,
+   "to": "15AkdzR1XwZq87tUYdPdSnBvZpZcEaDYKEhaepLmbRGpYHpa",
+   "to_pubkey": "0xb8610a4cdb70106ad269dbbb7b7f318273ecdc04a0b8375b9d8c06bdfc26430f",
+   "amount_units": "10000000000",
+   "amount": "1.0000000000",
+   "decimals": 10,
+   "reason": "Consumer",
+   "receiver_has_account": true
+  }
+ ],
+ "totals": {
+  "DOT": {
+   "decimals": 10,
+   "held": "7609.9526270141",
+   "paid_lines": "6627.3758729226",
+   "topups": "0.1400000000",
+   "multisig_receives": "982.4367540915",
+   "polkadex_holder_supply": "5145.684941039288",
+   "min_balance": "0.0100000000",
+   "sufficient": true
+  },
+  "USDT": {
+   "decimals": 6,
+   "held": "48001.983294",
+   "paid_lines": "26393.653930",
+   "topups": "0.000000",
+   "multisig_receives": "21608.329364",
+   "polkadex_holder_supply": "47918.663228726785",
+   "min_balance": "0.010000",
+   "sufficient": true
+  },
+  "USDC": {
+   "decimals": 6,
+   "held": "1.620002",
+   "paid_lines": "1.520000",
+   "topups": "0.000000",
+   "multisig_receives": "0.100002",
+   "polkadex_holder_supply": "1.520000020000",
+   "min_balance": "0.010000",
+   "sufficient": true
+  },
+  "DED": {
+   "decimals": 10,
+   "held": "12471778.6813895900",
+   "paid_lines": "12463322.2242199769",
+   "topups": "0.0000000000",
+   "multisig_receives": "8456.4571696131",
+   "polkadex_holder_supply": "12471706.680389590000",
+   "min_balance": "0.0000000001",
+   "sufficient": false
+  },
+  "PINK": {
+   "decimals": 10,
+   "held": "1388211.1908559900",
+   "paid_lines": "1289842.9938654137",
+   "topups": "0.0000000000",
+   "multisig_receives": "98368.1969905763",
+   "polkadex_holder_supply": "1388211.190855990000",
+   "min_balance": "0.0000000001",
+   "sufficient": false
+  }
+ },
+ "line_counts": {
+  "DOT": {
+   "holder": 448,
+   "late_sender": 9,
+   "late_withdrawal": 1,
+   "old_deposit": 17,
+   "topup": 14
+  },
+  "USDT": {
+   "holder": 582,
+   "old_deposit": 1
+  },
+  "USDC": {
+   "holder": 2
+  },
+  "DED": {
+   "holder": 144
+  },
+  "PINK": {
+   "holder": 55
+  }
+ },
+ "lines": 1273,
+ "exclusions": [
+  {
+   "address": "115mQRmaweZr1V5m7Lm8hYYUeoCR6pxESqXGR5qxQ1PrKcB",
+   "pubkey": "0x00100ad9f4d3805d62ca0968a9bfb2b91f2d2c841ac9d6af3f8d8a6e956b1b5a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000043",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "11EkjRhVqEQzMZVxiaCu6bq9Jze7rHQF3DWpykrPeTfs6ek",
+   "pubkey": "0x002e4cd0ccf7da4b34946bf02df4d0211ba88b393f4849502ce134c2f1c01d34",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "11213cHisernr95YvhFnsemWbcWcgp8oYu521ntTDrJve3k6",
+   "pubkey": "0x00c365946e140906f4bbf1126962637a59adc0e7c81d4768ab6dc9948576bb72",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "11249FtuHqejrMuEapjLdxdsntfyWYSnqou9bcG5m2Hkagix",
+   "pubkey": "0x00cdd2d2a84ead6c902d4d3e3c2bfd0aa31eb0a30e38642913c5eb7594e24c6c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000693968",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "17D33Qn7NMrBxvPdzZZG24mwjDeNDhVix9EhfUFixrfMzyd",
+   "pubkey": "0x04bbfc8c717c3bd2c71f090822eecb6f1c5d2c1bb2c81ca25387bc865ca24d34",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0055643943",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "19pVQEwQit9YUMaKBfF8L1GxeBPc6hmiubyRMGRvC7cpKzE",
+   "pubkey": "0x06b9d3e479c268214b377d3201734b0d83494324f44561ff2d213a1be9d47f03",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0019935496",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1F1soahbzstQ9npDCrzBsTXVhBdd9zptzAhmFx3Lo95QQ6C",
+   "pubkey": "0x0ab0625ea6dca9e6fa9e5ac3a1a34f97975c4d435948ece64338f5337e3cf858",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1HCuNxRRHz5LDhTw4agMBMbxW4UJpBL1seEPsHA5jqRTYWc",
+   "pubkey": "0x0c5bfeecf70401ba92256d4db9f27039728c5f13b040a3b24405eaa8b2122f00",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1Kx4WRwhQ234MgeCvK4F1VTgpGQdywojVKLaM8p6FBbeo8D",
+   "pubkey": "0x0e73c4712abf7808e8076bc5ddea700bc80b37e25ffd275d877c52c606106d0e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000050",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1N324XMoPo81eRAMGcYRdnmfTkP16HUZRteuCheKU31tiMj",
+   "pubkey": "0x100af299aa2651aa3959cb9bebc0c202a2fe1a14179c525c32cd31ef4e13b760",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000659363",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1TJW4QVrqqUzfPdvod58XzN5GhXWSPF8582CMmRearC6hNA",
+   "pubkey": "0x140f4b4ede3215fa43e3c8396ed5003e40a8157cec6f4dd0b3735f8160493f03",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1UMomqnuQmLEMoxDdSqkfnBFJhcRTExZ4tAWELGq3GcqxmA",
+   "pubkey": "0x14ddaaa74dde4542cf38af2cf13121121961bf399b9e3cddb4158eabece1b513",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1Vu1u8ngdKsyFd2vPmkJEaqUhNxFKVVSBfj3hxcxCiPP2ES",
+   "pubkey": "0x1609f899be942634a3bd808df616df46704c73f5fc124311c0fed482299a6331",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000090",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1WNp5HR9pALWyRcc3fTc2EZBaQQy2DnAHBdNuqBdNz8GD1L",
+   "pubkey": "0x16678a8aa26826cfd175217e7035e7ece47e2f03d5b1756e096acb57ad6c0e50",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000449719",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1X7ty1XDXVK2oiuJfqhQ9ody6B8kHHLzYtrYvnw7v7MiBbJ",
+   "pubkey": "0x16f89374ce32b78ff7fafd85f328a76a2140b4a2fa2e5fed5d2fa6e3ce4a3737",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1YYXW4HjN1tcWD7ZofYBv1RcZn4E4QmiLbVzsQzEaTVG3W5",
+   "pubkey": "0x180ebbacb0da8491ca49dd54b2090c20cea4f6c597283a46208fa62815757b2d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000119",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1Yqi1eiBpQ2UyJDKNuzyDAKw7f5xp8LGUQahWXfvQ96FQKX",
+   "pubkey": "0x184891f9a235fde68a3a74ad0a5fba9a8f5c37a9f5ea6a3a8263a3124cb60c20",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000078115",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1Z86EjGcQooaFcgU6pwgXqGbLNGBLVhjyjztSkpakJsjxKS",
+   "pubkey": "0x187fb891eb4a8bd2d86ad75f39997798b5b8a9331400770e3b701833947f521c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0004500000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1be8ErccmzW1cuZYnHVyKhTmVqxN6o5pjazgVs4buoah45T",
+   "pubkey": "0x1a6b51267d8175c6115fc12b03c1a255c1116c040c95dcb138534db8f7c25e28",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000057670",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1cAfr8NLg3DLZ7nM1jKRyrZ3K6fKX5gWNidmYGSweodcXk6",
+   "pubkey": "0x1ad223f92d956a7daa82c167bf43cda929d5a3cf93665c2be0ced0749dfaed0d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1eqrW8aKtpHm1X68Gp9ZnJSsnsenDZ1LCHMdXL7cvsN4efF",
+   "pubkey": "0x1cdc8913d1d4d82147f5fb8114ac140140496be49385217787d225a968abf41d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000069",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1hdF52Wxe4HrA43Y66RbYg5WqpyrYxhuecNxaZpGqq8rnSS",
+   "pubkey": "0x1efbd1cec464b059d0bfc632a8b6f2bd7490b3b667797316764e943552978b41",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000910000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1j55kHgB8F2efV8hWBTNMb3NBvmAjMtr1PVZdijLgAsgdFt",
+   "pubkey": "0x20160c33651496baf0b638ae862e09a1c83e38293dabc6c8b8a6ca24d802fa56",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000084",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1jJRahGtv5dSjFoFXGdjw4sCbyCdk1YNTuuPh2KQAEb4Rev",
+   "pubkey": "0x2042f5f3f368178894a4ef5b08cc338d526f40e5df8335a1a3cf7fccfe814d52",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000064",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1nkF3fpSEXRfMBbEXvvcZnWjwRfh19w7Wddkd5ppS9ByEiu",
+   "pubkey": "0x22e39bfcc68e6ca0452233781c0525ac01d27a966aeb7f3af264724824c30150",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000063",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1pKRXM1oiNkzGNPJWqNfxfPyPf6wVcZJjvmsAs1hHM7ujQp",
+   "pubkey": "0x24168cfc3e3c8c1826d7e230b962a8bb70360f027cb4d1f4558a1d1af0239f00",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1pPdKkiD2QzLPjYzBJ8sZSWttkWZvM4WxzPqBeRpyRYvS4A",
+   "pubkey": "0x2424b367ad60022b8274e352907a0d9fae80ac4a681fb6ee7589b379bce92e2c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1pQBuAddWa2YagWi2JWNi13cJStBbXqaBm8r4mtuz7L3ZPV",
+   "pubkey": "0x2426976cdf8c12177c0ed15dc85631935a3a00929c5bd7059ebf629a62dc5b73",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1px31SdBRqrpD3zgXJSrMBpv4f62c8e6Y82XPhARW17G6NN",
+   "pubkey": "0x2491cc0a318c767476a47d744f28f7beebd2b8928c88206136f27a3d3cde2244",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000974194",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1qGL3Un5yP9uFLBdhaYoNnRvJedszeic4yrkhJXSCsMT8TM",
+   "pubkey": "0x24cf610f9e7a60d04cae4cd546698bd70bb4339200aef5584d3beba9f2f7b36e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0018586940",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1sx1gzLLSd1xCnLAFTsuGHesmz3iYfJRqYb2pU1mH4LZQzV",
+   "pubkey": "0x26db74ecc93fdd5d24bdf2eb4c541a5baba94fb45292e8b97867fea86908b115",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000109",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1ugocV8PP8VwDXzBbxPge7qFhMA5kAqm4kFPqorwmsTeWrD",
+   "pubkey": "0x282ec0873603ca795c35b740d461db6748534f0517dac90498580b6e13700542",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000003",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1xdWxLbeWwiCTucBLeACyrB25sJuZF2QZug1YyjrtR5apQC",
+   "pubkey": "0x2a6d6c2d70aaf11a8077712b5f3aada0f0a5e75119bc1747001b92ee60fdf577",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1yMd2zh8jD2z2XjAd89rc9Yn7jUXRsC8JmM2hyqaq7yZ2kX",
+   "pubkey": "0x2afb28fa4faa368ada896797197542dbcd2e9c40f6f8ec46a89d39f600b75406",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1211gn2aYSVVe8iPEfxHtu6eTBVemb4gW9F4EmRbiwTqinPe",
+   "pubkey": "0x2c3e8ac4491d4bb578a5722f9712ef4ea7fa21b4bc4d38a2ee49f06295f7ca25",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "123Qf9tqfxpTXtBYMGv6qHVv894SfoJpNg9Zi4HQKDTTDmwX",
+   "pubkey": "0x2e125d12f06a9264d4481505bba2bf0381d08dddf5f3f3c49b531e952785575d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000080",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12796QjiuFnEJsx4aVunWLPt1n6vEJ6MM1u7Lk9aCnWqUqns",
+   "pubkey": "0x30eaf3425455d73e0a5494d66fe23eb66a92ff10846493891a35bf378b96c462",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0080103067",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "127BTAdUKatuUvn6qcHkCkwgZmkeWjJr7Az3M9HeZPEP4iQr",
+   "pubkey": "0x30f2e3363d11a8aaa2f88c4bd461eb650387441a61b354c3bf349400dba3565a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "129ahoNBbD53JrHC3aP6XXdWvTKxVyQo1PjqMcQ698sp3FdM",
+   "pubkey": "0x32c7a70f0f1a21c1b73059abe96a84c3227e52307143be1f63085a3df49f2d06",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000119",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12EpHpsfQXu9zB75iadstsCPKSvbhcaeFggxpDAaNFVh2Fg3",
+   "pubkey": "0x36c59dc95f26e8e1a4f3af71d40c0e074e4cd4f6d075a8e655b159ac5a58456d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000941202",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12HbMAyUnz2YtnBAzyKqJiUAvVjtkYaYUojywRnn3xTQV5Li",
+   "pubkey": "0x38e3c8ef24ed97ba940efd6338f08044e1511432d402ee101c41de43b8b33443",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000191576",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12Hbrr63M2EtqRmJbvANQUodovFyWHyk63htqRSJZZWM1JXa",
+   "pubkey": "0x38e581d722afd1075f019a6f7bbedfc5bf0d52c3a715b7ed451eea3d68b94352",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000378349",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12KfV1k2QYjK6habRbrXFYacnBmkgMnW8TE6m78dDU7Pfwb1",
+   "pubkey": "0x3a78322c34cbf023c1421df2d56dc6d7d69eb9d034f92b6f0c96bb294e1ea74e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12LJurPqCmfYioyzvJ4Xknfw5gAFEgTDtTe55ST7BUqomG2t",
+   "pubkey": "0x3af630d376adf454bb6bf5b7ad4b08bc6fadcdb704506e993265cdc5b3ad202f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000051",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12NqziCjUN2HYksaFm3ezu97KZg42AMCUJtkDC4iuyEVnQrB",
+   "pubkey": "0x3ce5519f6fb5808475e186d54423480f86cf34b6fc08f0058f90e397225d2601",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000149",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12QRcoBhBRcACvDbShEssnEyguLGUvhFMiihcrFL4LF9pRFV",
+   "pubkey": "0x3e19bf1e7ddd552905909677af6994d4d833d84bae37f05f0b78787ea8b6e705",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12R93RcKwxP4pGjt8QhEPe1tsA9YU1MzjmLqDGYR2JRAHN7e",
+   "pubkey": "0x3ea531bb4065d36ba39b9969f854ca38c1164a270bfe054ff75e072ec109a772",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12TDfGwmMFgBoh9iYH8PtQP8nMWdQKzbB5Q44L9sj39ZNcn7",
+   "pubkey": "0x403b3b24bd56c08085f73f8b32b61da408d366661a23e3fdb49d422966d5473e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000105919",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12TVhHhSahGu3ZEepGxwAwhAVYAuvjUQxQkoxLdUFJhZjgUJ",
+   "pubkey": "0x4071356af757fbfd47eaa295d3bda3aa7a28206cc5f0d6073c831ad6e047e032",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0099402370",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12TsKgmckoMuBvVwZedvGCh7et6fmg1D5ErYCMmvxxTGyHci",
+   "pubkey": "0x40ba0373739c19e5cdb9c424b570db0e924740179c701ea41ba47a9ee5430b15",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000028",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12VtPnFAYcpUuZdvcepbx86aZuT7dwoUcB2wekEweZHdgjhi",
+   "pubkey": "0x42441bb4bbfc42f5940743ae9521d935b00dc1acb3daf5b3c9c501938059d844",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12Vx5qRbQf4bQibkhMgo8hQPsstL29MHAtrWXchcM7WDot6K",
+   "pubkey": "0x4250882a454db46a6c0b27af0e87acd94b29913aa3d86d9fae9ed316cd41a759",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000095",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12WAtGo4PJaAr7jt2cbgDovcvbUp7QFH1gHjdnFhS4kXSUiR",
+   "pubkey": "0x427b9f69c2cf9803630ddc7d7584aabc1aacb7d0a5386e50ab028b893ec73a6c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12WRKMtYGEBNitrdy8gU5vVLMaf8pZhyZWR3xCJwibSJ5SGe",
+   "pubkey": "0x42ac34fdd1c2d3fcb19874b19ada294422e1ca659a96e9f0d0aecb4ac878394f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+   "pubkey": "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "1008.6461252981",
+   "reason": "multisig: receives the sweep"
+  },
+  {
+   "address": "12nXhDbhrZRyanG8XEziEViffEr2fUun2geE72GAmJc5iukG",
+   "pubkey": "0x4ef5998f6cb7cb7020c9e13c13d0e1a0fc4b2fae20cd26b9d57bf3a564982216",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000092",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12pveVa6g97U7z5uK89fWNfNKpduzJeqPhtsU4PiiohKeUza",
+   "pubkey": "0x50c95b7fd72fb391d1095732da004a30617e6b542f7ac2bb8db2687e59f7b823",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0001075297",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12qBwyw5bfDnTMHq5oqxHvuiBpWYdcNrqVkQd2dtzJmDjrV3",
+   "pubkey": "0x50fcddf22173ea4e0dd2f4e49160752e37327a2043972a6530d00f339440527a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000149",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12s7p4ZMsGdYcPgc5Q2s6bnEKn6VV9ioSQJQMYy5HAbBYc3H",
+   "pubkey": "0x52756ed2412c2fc6cc907de1b666b5e03c45e652baf687a3db2eae377f794819",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000080",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12s8L1c6MRFZbaUmqt9vvhDZ8EYxayxiJoQwNZHaZFz5Eqpv",
+   "pubkey": "0x52772bcf35a831cd526e3e7d5d00a815477262d838ee4b226c478802f5b8e167",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12setrSnrHwD7XbsdH5rvEkbeaDJpVkxR1vkuhFTC8Eofktc",
+   "pubkey": "0x52de10f7629cb02135d91caef032b08079f270bfd1701b7f996b04f1dc7a417a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12snz1w1FNmqWt72FxYFb8rQWFaXNXzqkeDjWBGC82gZoFaa",
+   "pubkey": "0x52f94bdeaeae02b22b43f55e478e1b2c72dd5528c8c5c5d0ee6e8c044703016c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000019",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12uJUWsxH4wEKyNERdzbEPKVjSPNvho6bAXJSsiZVuRh8ZNN",
+   "pubkey": "0x541fd18c8a436abfe2c59654e3e27157ff4917000299f2482f2518a937941074",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000139",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12wxCVqUipdFw6cDM31xX9ttf3KsF8fZpQEocTFcgJpjRSWw",
+   "pubkey": "0x56254c90cbc8bff36dd8511f40f92556513c669b4f2c2d85e1261c377a23ce3d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000149",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "131avjPAsrAv32nhFJs85i6bjh5KbQ1pR1P6t7UjjUM6T64c",
+   "pubkey": "0x58eaac5ecb89b593ea486a2581dbb2df07745b96a7d49125d3bc33c654015243",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000537435",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "136fHjUXbYJNxvi8gfPwYZDpXrc5FghDJTmRgEeKqPvy5TMu",
+   "pubkey": "0x5cc9959fbf01495ec080df904dda709cbef65932c5007dacbac2125eb92cd371",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "136jQT9vnNXREoneMybGCjgAPFhR89qF6qPLqgRofM1XoFZT",
+   "pubkey": "0x5cd7708a98e37a3cb8d3296bb138615947995eda954d5d9f873860d0557c2e2c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000099",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "138KcGhxvhsqh3UaFnpVRiv6mVZ9pw3cxHCxwfkW596ibV1p",
+   "pubkey": "0x5e0dd3431d60e85584a30ceb6574ff8456df01af0ec7a2a205ac4d436efac27a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000729651",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "138ZxHSNmXxKebuEruvehnoPmTfGsxXp3Wpowf4qC1nXbBEf",
+   "pubkey": "0x5e3e1d6e978241890b3ebdfdb37ed9cb323eefca8a413a5d7cc777e7a80f0a70",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000175556",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "138auR56Li3QTayE1vNyvymE9oE3enMQqYfanbbq8dyP6XFL",
+   "pubkey": "0x5e415095f4476c61c2f1faf7cd20ebfdefe641e700bbfe577d8f2badb528c74c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000994083",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "139387B5sJ9Hm5rjcLeWRm6WXczZY6W26Ljcb3FRFwwor21X",
+   "pubkey": "0x5e99934016f2bcabd3458bae618877ba22beb27005db1e7b1346a6e2f53a8269",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000994024",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13973nhubyMXGPZdtsqM7HF3bWRFn2ydZc6SUDxTN3eh3Dpd",
+   "pubkey": "0x5ea6ca2d8672d1311bc0b62e460f64e6614d810570e3fb0da9fce4744b9abf0d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000159",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13EMfZDGvfLHZGbAPnyRaSB1ZSMN2L8mXBD4ZRM3dwA4JDUN",
+   "pubkey": "0x62a8388d36f8e385290b0fadfc0cd73080efa817f3c878323143d53ee163f759",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Gwx7bqGMSuuMhTRXs5gEr7LzNY1JzUGJ6oGBs9rztGLG1Y",
+   "pubkey": "0x64a220808e807289a9336a6e55f64a60b8b47d9dff73864275d9ca65fe6f9024",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000819215",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13H8TVMGVtCFJXWRSUD4vyR6mMSNxvfKsSncjJWQ9oLkAETn",
+   "pubkey": "0x64c57eb03436d3d4d34982b9c3276a0cdf1794c14a3d4417c7ae297665e0d912",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000253439",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13K7Gnb3gX8FEtMSN8pT79W9SPVnzzrKsYuWeyoFhH2wnbnf",
+   "pubkey": "0x6647ff89e6794de4e260dc22d010aab6217ecdb6b06bf2dcdba2268b4a4e7253",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000142007",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13KLek3vupduRMh8oUe41bMKmJDkkCo6R2bNwHNRAEMkq7Fo",
+   "pubkey": "0x667508d09c1644e5d1081e6fbd0c986d46977a3503564754fbf0f138fe7c1947",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Mjoe4Z6Mi6Eme4HFXzFYJAn2LxYFhBTkW3CykaSjEpSiQ5",
+   "pubkey": "0x6849776d03475ceadbf12a6f7f2747da0863604c8609017c116b4f96a60dd707",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000002",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13TbjDKoFLoymG29b7ikkfrmpr7DEzi5MsNjnoaU7kSLL8Ws",
+   "pubkey": "0x6cc1c06a2b46a3a86f89d12445954566e42c645c306419fbfb4ed617a7185125",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13XwLyHAQTP1wZoAzewG9emMuA5BZJyfbGF2zF8QZTUkCzDD",
+   "pubkey": "0x7010c4b00fae27dbfcfa37ee4aecfb3fdaf01ae875d381d3e7f1c9b04f985a19",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0071982038",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YLhkt6E2nuKV8dLizT1YQuy6EA8Rck6f45W94PhW5tEAut",
+   "pubkey": "0x705f664eca016198494447ef94017ed7cfb48ce1ff87dd873a3b367bcb2d200b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000003",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Yg21nLW79BKVye9L7rBcDgpY5KbJJzmChZL3rMQykU9gvK",
+   "pubkey": "0x70a06b415a5400fe82a76dd0c4ffeb2c357d8a5ef0a6a9ccbdb21948c8e4906d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YhfRh1Vehz2dASYVLbP28ADW9j7p6YoawM6Q2XPg3anxpq",
+   "pubkey": "0x70a5f4e786b47baf52d5a34742bb8312139cfe1c747fbeb3912c197d38c53332",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000875350",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YoKEgge6aPvh5UiE2ruhtfENQoTfrhSokezjb9CETBuVus",
+   "pubkey": "0x70b8fb8f14e1d91fda9cf7f1ef258ea4e6f8d033399f32f24965bb73415ab063",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YtC4ha95vcQxqWt9ePLxPgM1MJBjtVCcWcD8sTXeB3ngXu",
+   "pubkey": "0x70c965dbad78950676c4ebeec1ae4b0881c9d2033953c9c385012e2a24484f67",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000109",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13aVnfhvSoSZX1R78XhfG6T1DdNDQrkSaApwERijMPZDCrGH",
+   "pubkey": "0x720478e009bc75b4b4d1ac06a5e59f4b5cc42083903d2af456dfca902353a628",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13ah3QyvVsZ6LqJ7oc39ei2HiYAQUo852r6cgujMcW19i8Rh",
+   "pubkey": "0x722a5b79fb28f5eb44a8ba62aaa4f9c53a18d30d53802b8577278dbfb72ac540",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000119",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13b946BYsRsYQCgGrmp5Ja3YwyCWrnHoPu9j5rXCf4Z6biKf",
+   "pubkey": "0x7281eb9caa155df367b9176c34cf21089e041b8e00daba933e4f4e964ad31c37",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13beHVTaCNSBuWTF3c85cvz3RMAEaSJQ1wxbwSHWLgaR328j",
+   "pubkey": "0x72e452247af3db0a4577c91b3f630e50a210c1d9bbd7fba1e46397599a6c997d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13du4JBAFZr3vKKDsWy1LjoggNNWBcrob3wxN3H2hZDpkVLj",
+   "pubkey": "0x749c8a55dea50ad2a4d74ce408babc7c1e8de8ba49a6806df0b47ecd0907a37c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000796481",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13iN1myoxELM5jX2u7oXckASsQT8T3xCW4EXonHuh2R9KLTz",
+   "pubkey": "0x7804440b3eeb8d50d840a69459ea050ca8e581af67a738bed9ff687a4e04fe18",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13jT8bpm3mkgmuTgGWh71hANS5PPRNDLEXfAAa5XzB8bR2KL",
+   "pubkey": "0x78d8bd230ac7e4300c7b6c69a54368421bb04e481549b0ae82b4378eae2c8f4e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000675890",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13mGJuFXS4WQ6daWEaE1ff1UT2b6nbbYDUrQ3zi32WdQCQ7q",
+   "pubkey": "0x7a3acc542b347e4a90f2210f192a447871e681d2cc9a789ea5bb25736fa7f12e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000016958",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13md2hpskEzFJHj35uidQG9EEB4QmDPHfNVhiM6JmQ9dempn",
+   "pubkey": "0x7a808ce69800eb1b1835ea600bec2ea5475f00b2af87c2c543389dcc0e8b9574",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0031808759",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13n6Zn2ohsSqherYJ782NnHXeurAFUnQWpPeV3kKL9rUvgAd",
+   "pubkey": "0x7add3e726d94cb8780341d1ce382c64e7fe5c38d9b9556dc88ad9f247b3f9438",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13n6mMxsf8dPF1CXr9izMwVuS7qST1XBZ9hDUV983CUyCy16",
+   "pubkey": "0x7addea944936f5c6985af9b70a59c60d55c7a3b28ac210173432d516f6c59458",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0002304234",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13pG9v4xUH5oaDe8u3ujyLJgnZA9V6aNh4293boYf4KsT4dQ",
+   "pubkey": "0x7c840349140fe4e2e54e64ffe173f65e5aa7fa8d06b2c821503ed5515e3a1b32",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13pWDd1Fsqpv5f3Tt8s7HXpmrckqFkJBi8kLvrrkZbYkTiGG",
+   "pubkey": "0x7cb35b2a8d93c412409b5f4f2fea94cb1870af2ff1ddbf1d47619502bd33727a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0095990615",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13uRa2kCA1enVZhEEKU8fwWKSQuNTzsPKdu1K8WfLkVTMVR5",
+   "pubkey": "0x8073efaa172a24c73fdbfab2fc75f179f6a19be3ad458253600d192189397022",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000169",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13whAobMVW76kX1q9eEZaVGWR5ptP4y8gDTfnmqPQZZqHaeN",
+   "pubkey": "0x822ef091dabfce7e9cb9396e93204b48836648c45745db8acd9e1093faac1715",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000008",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13wnf6iZqvDWjTg2EpbJqhFVTUdWQQw22yVxinohLvPFkQdZ",
+   "pubkey": "0x824169d95398c0cf19ba28a45ecf9b34f4e6b142d8ed9340087474a221b38a1b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000999462",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13zaRKvcWEy3jRcAdV5rYfUmWy5sSra8wgWRvt1Vziy4x7KN",
+   "pubkey": "0x8461f46a3d8c26349d66e186b8317aa452fa84a7c8106e0eea1867c12bd9950a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000040",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13zpqNwn2BB88jXfaVswdXqUHRUXQtMdeLvHzuk8phTSk38L",
+   "pubkey": "0x84927a9a91ca8a57149f93523e8487fb1891107fa018faf1a24ad8a17323b560",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000179",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "141Jxe7o3XgdRsXBeMGoJdh2bmBS6sj48SbEsqEyFL5MH1aN",
+   "pubkey": "0x84f12822fc49b276d1bcda2404d4f94ccb841a73dd28ca282a507e81b4069c61",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0057120161",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "143SU4EA6DuHDy4FkMBFUpB2zBFSYG58vxqvp7PeUTr5zJm7",
+   "pubkey": "0x8690eb4192a9829825eb63a75e7503b4b072ca6737c19193ff85239914d78479",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0041451936",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "143XkvmAtAgQFWLEjCHrzXDK3hRT6WNMHHuz1GSbAyZe2KqU",
+   "pubkey": "0x86a2bacbe14c5791a1b8b9cd6fe10fe3b38d9af7589ea8f3378ec6438de5347a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000011858",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "146GwgP3NNXW7xAPBjTHprdsDPwfX5N7RAtBTggcfzGpJ7vq",
+   "pubkey": "0x88ba986e1e27f3e6ec12cf963d9d82592849afa264496e4e203f86c86f587f67",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000059",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "146NbkZ2Hb1sHYxSCigKrfrWr1JR2rFQrWWdqZTobgpzMSks",
+   "pubkey": "0x88cda2f909ef72e85fe63833b463881adbf9677d026569bad12a4055df08dd3a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "147xVHzFoo3JwzP94P1r44tvk2m6CVkPcm5iawVDTt9prG7G",
+   "pubkey": "0x8a02f61e34a233fa7db733b8843da17a2036a14d310f05a3ecf26a8e7882b037",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000657219",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "148YNtYerci48bRZdAmtVyrePvF2PtPaba1m9pCqVHDx1p9p",
+   "pubkey": "0x8a750b3d652e455d24cae8b7459e5d1ca7f06a8bba6fd217fde0daa4a1301311",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000179",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "149E6GT8FmpopZ3mkzDtMrvz4HDmk7C245owfvpXhG3BK8ii",
+   "pubkey": "0x8afabb2cea12de7b16f99f67b22b718de63892659ae1317219439761a3b55b7b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0002982071",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14G9wzmVqamgEUGRc82XkWA7xCFKgPwdoYSCbR7Mv6HM9caz",
+   "pubkey": "0x904380f746351d06b7501c1a156e8ee3ace2812d6fdb0b0a035548e50bf34809",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0054598438",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14GB3jpMFk5PUv1WRugc7HtbdzrxFtrQtKUn5SVwfS9dmbqt",
+   "pubkey": "0x9047340ec00b880cc67e81f27efb64f0f2061bca3247aa39aca1f78b1b07b237",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14GgntAj5AqGpeSEudfK9uCXww2efRTz9w32FtkiBvsXMc8C",
+   "pubkey": "0x90ab5482624ea03908ccc47bcb883662a6ee4d6623ce1141e45b358643fadc49",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000567703",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14K5m2xeiFop8DoBpdxwZH6Y7graBFHJT7qceyaW39gEfTrz",
+   "pubkey": "0x927f23779590db30e0c52143aa85de53c15acd97ecdd53a7cd0fa56a78e78560",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000079",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14KUTckG1FxbzuB3wMvo1KTCPphfKzPLQeNovQpjbA7d9Bd9",
+   "pubkey": "0x92cb8d7350d2f67402a5c9089507c61e0fc6f1637658ff9a0f426a8511399770",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14KaiiBt7e29Y61qBGJhL4gzopYcFbkczNZCLKefcLAGVY6s",
+   "pubkey": "0x92e0a05a8bab32d345187b12401b1cdc307ae07b0d80653f051393903c043037",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000062",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14MkagZCo4mxkf5RiyjiFfG2HSdg5avhpxZFCDgWY2Lgdivo",
+   "pubkey": "0x948850720e263e1a4689ea3abb2c9982b9d21554a2d711fdea75fbf308e5fb62",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0064880215",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14Mnk9AU3GZ13YrSb8NWUbE3pyXgmT9oPDk63AQKz9ZGhAev",
+   "pubkey": "0x948f9887e4d83badc083dd38ad9568036163de49dae2b3c376e4e3b5c5c0c67a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0073502387",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14QD2Dio43EYYymjeKtyP6L3Lm4yUxh2x2wnuPQULJJoPcnX",
+   "pubkey": "0x9667cf9f9a6770d5d5feb5f69551356f0ba878cecf924c7fd6bd35a3f9714f46",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0071448508",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14TT46G8dyGUbtWJ97jS7iQBFvULkRvPmN9QY2fmdkVvVDNm",
+   "pubkey": "0x98e0c8b80253867d2823423971a1771123e29c1e185983bbcbf1016a22d4ee5e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000030",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14V7ebtQMk5Z8sCAEYaeQAQdqdwF8X4nw4w1Ni6eZ3MDTZZj",
+   "pubkey": "0x9a25f3ad0698da7fb8c1361706b4af0fcdce1decb3450b7587d53aac686d4514",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000076",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14XfTsYsRzBJmxzCE2vcQLrckHsAULqeSZNqNNhCGco5mw6V",
+   "pubkey": "0x9c178aa040865ac9cb12780a04cf4b3973c1fcc8a3d545b709d5c6ee52c74e2c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000129",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14XtnYPU1vVeFPe61MycTwP6d4ZLLCjWVQdqw3XGn5aj7KY3",
+   "pubkey": "0x9c44631193f43328abda0a7b28240dfc6e2164d4b061b76cb89cd3465a8cb86b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000124",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14ai56iczK2mFJxrvuTWbqzEeiwDfs2YMra8LjCX43wfetoR",
+   "pubkey": "0x9e6a0e0d03c19f956d80473467439d126945448ca6ee273a270b8bccecad2f5f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000052",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14ajbGhn6QC5rQboGy8ZegrFmBLtZh9FbCnksu5io9QhGFW5",
+   "pubkey": "0x9e6f2c2051af39eb875189cb0584c88f9979e8a11e196fd709788bdc360bb303",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000295339",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14d2fF5fgMP3FfZ2sz2LF3cykd7AXkgPSUKvkKBGexGEewqn",
+   "pubkey": "0xa02f1eed9b007eb335ad142384ca043379fef37c7ec0c7b187fab60f76b66141",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14diGWJJE7Awd7At2d4u8yNui7mE8Pcgq29xXBW17DERRKS3",
+   "pubkey": "0xa0b4740077e78719c6de2e2da5c968de715db20775ee73bbbfe907ac65c6a841",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14dssyDJvjYQVFgBTcZQxHwybkrUnpcpusCcpH34iTDWcYR9",
+   "pubkey": "0xa0d4cee320dab7f2e1d02e4e5b1f0a094d273093360a995d22b341b03a84b507",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0079222775",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14fZWaWAaTEDzJ44KpktNbaU2jExZQDJh2e4rCetfGpi2fNe",
+   "pubkey": "0xa21d76c8e491a5cdff5b29f8661b3782c755d397de70ef8e3a3261f19b89ba20",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14fxmPfzJ7p4MhGrsf9Sfgv3cuhQrhRBKvTcg8oVPtSe7dms",
+   "pubkey": "0xa26bbfa846318e52cb7f0187f079b9d312a6843b783996f1ec35e99013b61839",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000022",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14i8gpddBnhky769M8Trsmjgf4eT8SX1Nij6fWGPC92ih9M4",
+   "pubkey": "0xa413a322bea10740629c5fdf0b69923f3625ec9f69e155925615fa868d89cd41",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0001280009",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14ibZhLk9zuhBwbtYdKqscEU7Ad3zJrrVUuq9wy7kJKq2hjY",
+   "pubkey": "0xa46e1d2082d5367f2d7c01eefe7aa6337ba5058867ca7fc9009484c68efeb502",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000175546",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14igk9GjMpGGor4Q9bGXDVEQJ25FdHf1D2gvFeLDdFakEAv6",
+   "pubkey": "0xa47f8d3726d3d7b02f8450338c1681cc3e3fb739aa8705279d88b8ce1968ec1d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000039",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14kikzQjKrt4x7RvyW9qoRg9m3225FQU28FQKaCdRjhrRSkY",
+   "pubkey": "0xa60cd2fefaf124de25aba200fe4c4bbb36e5cc0656b68a4ea9aee7ce9018f57d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000905814",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14rqjbzZSHvPUAtZgYxtxt3E6oCGM7vRnh8fL7yp3C1yD4pG",
+   "pubkey": "0xaab7c7beffdb2971524f6c6ccfb554a3b5cb169597b308af15079da396266e4b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14uiN8TwjPz83ZV5LEczXYynphGYVDgzjjL1twPZzCG6bP16",
+   "pubkey": "0xace8b4bbd7f70f2221ddb5aaeee4978e3599ea38ec4666ed53af32092782cd1d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0023618896",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14wWCFn5ARyojGynCbdgEZAXiRuSrJ7xzf38FVDtUsU5nUrv",
+   "pubkey": "0xae463a6613cae63a77d1c391bb1e00a974ccd178ebd91e00268608f3a570f84f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14zb7FpKGRCoW8SPezDHsMzqhGAuEn6Wjprf4j2Gn85dGVEh",
+   "pubkey": "0xb0a08173d9322251d85475ae44c1325bfbb0254f20318b0aade97b250af5c010",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000149",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "152b4dNq6t3Y7Tr5rQffVPyHAzmhFExCzU6JyxnyJXCBuS4c",
+   "pubkey": "0xb226d80c63a85fd4258dc0f480af879e466b008393681448b65cd619d457e348",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000064",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "153HL95Sjq1g3vs2pNw4zLr39ZRPRrxvgsRhKC5e4dtDwKYU",
+   "pubkey": "0xb2ae657120f063f165bbb047437505bdd0f4ec59e65f5d73942a208712d3500f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000961215",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "156EoAvbE9zuhbGoMfoHAnbhRtUdJD9bmXVcYQSV2XqxcVxW",
+   "pubkey": "0xb4ef9a3cc312ff5872bc0d9e7f9c1a8eaf0b4d305b625cfe6fbd26fd91024865",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "158oSGZg2jv1SCDHSSD7tLeyasLyeriYmdnroXSLPmQ5JyhU",
+   "pubkey": "0xb6e3f7cf967aa2df8544cc852e2dc8cd3f97a53c9331c5891c6124f73f48972a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15AZWTJH5mX8EdCistiGP6GKRnGtKNv6zGf5AMeaWXzmCnBQ",
+   "pubkey": "0xb83b92d22c3c5866c4a1c5d11ea3699b0897517aeb8f20c52fefe413fa602d5e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000800000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15ArpEYs3D9j9VCRjjRRM3p4x95h6U97cZBpbrQ6DzhaVLW8",
+   "pubkey": "0xb875d523c9c45cca4f20f0cde7bb426b2c0381672bcba730f773b3aa68a7bb51",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000035",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15BTaZ37c3AzjbwPqtwrokVb3Gk1sjJJNeUSNZhWdicAHHwL",
+   "pubkey": "0xb8eadbe907a7e6dd60d4ef250c6b57eb6f37fca4a6e3e6dc3ba0db94175a782c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000334051",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15EACsWyTGE83d9tN5ACKVVWGntyAU6d3dsMhxJEdqCGJnE9",
+   "pubkey": "0xbafa1c190635040cd5b5b08ebd2cb27040fe55aa2213cf0e16f0a82f0d59ce6c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0002553746",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15Go7Cc2NGELRGmMFmSGRWXn4vMvKxh7Jj8H9U2sCqK9LyM9",
+   "pubkey": "0xbcfcd3146ece3361938a286b95002e0f962958dcd3caabcac255d1fec6f4e833",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000159",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15JKkWpk2Pz29eJCFYY1tjuGS3WA1fQaBEnUx4pd8XhVZToD",
+   "pubkey": "0xbe273981c19e94283799e740b6335a60b5c36dade795e7ee5ca84d117a773333",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000739827",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15KG8VMjFKm29TimKQ411EwK2UqGSg4Nvk72qxnPMj8MLiNP",
+   "pubkey": "0xbede47be32742be1f2b30219abfd11d3219cb02eefd7f37c8a254f07f6287402",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0062407602",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15MFTZBHtWttTsQ72CvC2VvUNHkRp9uDqv6jsYmQ7Q6BxseN",
+   "pubkey": "0xc06282e691bd0113981ec51fb6abebac6f9a105fc80fbd8685e5a2d604dfa31a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000116",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15MqdsotcMpqb1hQpjW5MVF5cuSghc2CR8Y31qU6pqRFF7T1",
+   "pubkey": "0xc0d59087e4e4073bbd700a46bb98c0ba063520b5ebd897c8a40626c691157340",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000089462",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15MysdYEeAE5SQLfK1CJ5fyPpL3mGwV5JFKht6PkRjuRtDiK",
+   "pubkey": "0xc0f14b1269ae80ce591f2261b034addc31f1fafb615b6f5555f305eee3939d22",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000024",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15Q34ZpKSJ3maS5DtcWk2QupYpBxPvvs7xieUzKYcHDTcKgU",
+   "pubkey": "0xc2828485ff0701aea7515ca22e9c0174cd912235aca133b79d47a432d5a2bf78",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0041748996",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15Q4vpcBMymvBntuzuZvBoPGiXrffmh9M6i7WndzusSs3guA",
+   "pubkey": "0xc288ccfe2ba7dc47ba01dc08893c11fd3df9d6673da359f0c5a457ae3f2e7e1c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000071",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15QVqKuyCXde1jByFehAQchaRZAhPNJxphkFzFT2wX8WgwEG",
+   "pubkey": "0xc2dca3ac0d1b2a091adbf9a2be7ddb5c5a95735a81918accc09ea63d4d5c9c2c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000150929",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15SNFddWB28BMD72D4KzE9kMf4zyEBMy7cExbReCGsgYNvBH",
+   "pubkey": "0xc4499c4547d135491ac60fe8e3c4a1ddb9bec2d8a2a0f1c90cb3d0b25c721f7d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0005149877",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15SP54pVeY92NWtDyDGZBq2wqMoXh9J4ocwnN2Ku6TYCtvCG",
+   "pubkey": "0xc44c5d0e838817b968ee585a1275a0b1e046c12d53e5d2f7773afe850be6b67c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000130308",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15V6g9xbZnbWyaTjekGzzeSnP2NddyrXsRdmLHLt2bBzTif4",
+   "pubkey": "0xc65ee8bdc5cb06622e9d832af3aecbc805b3843dc419cb9490747b09e7f68e75",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0034919168",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15V7KXP8Gs7Q6jiX3zjiKRzzyMad2tqH18NMtJAFN3NogYqj",
+   "pubkey": "0xc66113fb1f165d93853a2c701cfb7633ffe1e34342898780e67783397d88e251",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000568200",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15VVrgpVrZErutbEJ1Fx3dv9LcBfvMNH7yn3UwcSmHb1k2Xu",
+   "pubkey": "0xc6acf200d98a4c9002031891829a6621646577b509dd438a04a41132b5dd9b33",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000525246",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15VXAKpMcfN2kZfw6ZP1mvqdWLRuA5VNp5AKTMf4LBi63xfP",
+   "pubkey": "0xc6b155d7b2d422cc5e755b6bbdb2aab41722ce279a105cdd858d2824ec990128",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000164529",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15ajv32NSVx3EPLw92MehcS9HpN8uFUeojnyZ9hpFTXU8tTu",
+   "pubkey": "0xcaac7eb0d6085feef7f35894ca9fa0e5f19047a733bcefae8582d736ac4c1225",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000107887",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15awzYJscqpmchPSBM5fwMQx1kpXQXw9n4hxxfSuqVsUSKAc",
+   "pubkey": "0xcad526e63024c3864d61a6cbf84ab7571b6b002ee9838100c242c1eab811f24f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000955650",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15b6MsNV8jvYaSkp6pYYhsJs3rDbDYHq92J1mxsxv1XWYpLN",
+   "pubkey": "0xcaf151fc779a21e3bbe561d86e07375c0838b3dba0c44c11d22c9c70bff9c82f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000091",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15bSj1YnE7szq19YYEK1YvjqTTSc1yfcxFXERRY4Anuehueh",
+   "pubkey": "0xcb35df8f03920e4c958de93ab708686d2aa528a8ad5df8f5dc81c5e64e67344a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15dUJG1ZhTnatgRh5NdDBm61KnAjneCYPPEqVqMnFgKUb2UH",
+   "pubkey": "0xccc1a90094b0fcdc5245d62b8e85cda145a2859734098e08321982f1141e8d0f",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000020397",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15hnH7Awb16akQ8ATDQ29upmLujiQqLPaQK5M2CeruH5owjd",
+   "pubkey": "0xd00b2b15b3a7921615046d721b847debe542eb591c794709aea65fc3bec52543",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000816073",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15hornqYP6pdVWi6BSihL75eN1xqrEQDwYh736jp1BFtSu6T",
+   "pubkey": "0xd0107d568239373067fb43798ecf258a72d0a383f49cdea5806259be11cc9a3c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15o5vYAuexccGvV7kfS5m4CKpvo4hWtDWzU1NYafa9MhBwXF",
+   "pubkey": "0xd416cb7f02e12b3fcfacc1a4aa4bfdb34b832f6929905ba68fff44092828a054",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000149",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15of8ijstxhiDkDV3hPDi6C3vBXDGLxNyT4xgUqdTdMqAKWk",
+   "pubkey": "0xd48697011e515e48f578f117e029fb26456d113c573d908f2ee77d59a3952d1c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000327763",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15orn2MxhP6meVmnAj8YbrR2LfBrbtQhm7pSD7EsugdDKPaL",
+   "pubkey": "0xd4adc8c57764e6eb3d0f8fea7d8fefac41a9764092b057b51b80eb75320f7e48",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000270166",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15r3NSB2rxHr6pr95tBqFiWm7QXvATn9cEzgqdrVy5frtGcR",
+   "pubkey": "0xd657ef6c7668de3cf74b651c52f8d60ceefb1059fa401c735fceb47752eb483b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000109",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15rHyxeXRWZ7hkNaYEvEasYKiwDt9RdW9qnDMva6hvyWtDV8",
+   "pubkey": "0xd6892015cc9a2a7f23ab5c48b45f4b2c00e34df06b8ef1af3055beb240164b14",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000444324",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15rb9qn1x1asrC4L1mXx13h5h4V7qPQJ6n6wWAQBfMTLWTVw",
+   "pubkey": "0xd6c2ed0b621c545444daa6029dc476a567d69faa48c1dbacfd232fb82f4f9664",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000139",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15u6hNSqw2iLYzB4F1nQyTRXprhonqq2fnPEuGGZPTpafGoB",
+   "pubkey": "0xd8acde900e15c2ade9475ca7f08fe3a3254510b818825619616eccf57c35ba44",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000060",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15uQVLF1BTNK6cNsVQZNo5Ws23waUSt4UMLVtcns4acNj7Xz",
+   "pubkey": "0xd8e8c39c69cb2abeabd9f0285cf03f466c922625f7fb7ad321d06b5995a9ce14",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000109",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15wsUwdNcmkgrBS3rFMddZGMPNUJJzkg6PWMXiCF8YRujECb",
+   "pubkey": "0xdaca1f54b717110efd2c4ddba6a4a2af7794a66a38bac564e2eb93a627bfec1a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "162GBZ5AshXkgzAfx2WD9vhnQfns2LSMfjsBzfm63nTBukpf",
+   "pubkey": "0xde2385087d2cadd59f544c1a06a2a88fb2472a2fd04177d6f6a16d5c3d81c80d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000120793",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "165e3Djpkg513MCjxMrDAT5yPvQ2TCmgkWWF52Cx1mGnQUnM",
+   "pubkey": "0xe0b6d4b00fb30f2f9283a904b5fd458efac3da742dd4baaea0af926b400bdc4a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167QkudZRAjTF8g3xLa95WbTPWdBo7wyzhUtCXwtf1F9arMT",
+   "pubkey": "0xe2109ceb3b13aaaa31395b00d1d444aa978076d766fa7a772b31e5cf8bdfaf3c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000853300",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167bsBX9bxAESuYeSTtP5BVQVXaP5g28k8BKDMqNokzdJNeJ",
+   "pubkey": "0xe23601a3a7e3314cac257375aa3c7768cd20ac800908b05be66a4f3be7d9405e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167c4XhkkzLqtUQ7xJR4NeGTrFMQgAucQPxgCBwRmYHKU6Bj",
+   "pubkey": "0xe236aa3fd21150d94fdc5beb414d0366e57a453dc2dedcb01ff8d287a8f64d0e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16Aj11ftbuNe9hYgDdRw2jwDWUR3uyTpYyftTWFF6wXFZd9f",
+   "pubkey": "0xe497c2dc947267ea4292186c871310a6a6ed7e29f2c92c2bea670c558ac4d531",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16B7PoEqS61RQSD3pLQxxgm4Xs8HyCgKMGk4dC6LfLJQjEah",
+   "pubkey": "0xe4e3246a991e56b7b120204518b47ca5932c43a2647b5393ddb6108f9eecde56",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000019",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16D5MPCZXCJ2sY3qoYxLWNZbf7BZQQj1zXgofLheJ6kYfEue",
+   "pubkey": "0xe662c2a4ab979cacec8bcee3e2229c652dc5e389beb9ec9301ae6dcfde765716",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000345741",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16GEyq29WFFwCnyRypQcAmNCjz5ECEbTrZEF3ydLcw5vU775",
+   "pubkey": "0xe8cce893c3014ca219418b2abb419b337b1748df918854e868f25acb840acb2a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0018881877",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16K7hsiF2iXhFnbP7FGD7WrKZ5nibXogzuWWHj8Yc8u8axXP",
+   "pubkey": "0xeafe2798d6488b7fd32b9e38d02b0736e250dfaa57f747e1dcd65ef83431857d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000017",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16K7oVEheoTVtnBwyJuaqZUX57cuihiKM7Um2UMgWUraEfP4",
+   "pubkey": "0xeafe7afd0a43dbdf3ed4d2691aa15907978fe457ad52bc326be51cfa098dd865",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000031",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16MH1SaVavrXuiKrij7E7vL1tHWekRT3ew2kYZnNcHmzHZf7",
+   "pubkey": "0xeca3f63522bb7f57304d243db2598136da725907b4b5fb3735e4c708a59fd36b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0001989101",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16MfNGBxJetj7k4sbePCknMqVWNFxVghhyqJYKxKKj7sQwCZ",
+   "pubkey": "0xecef3a91c92840fb38e4cd3e20a604c75992cda08df8135416e5f4504e3d681d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16PB9UWBt7oqYR1NgbQsHp2Umiw732HHbmxH7PtzpuyS7yA4",
+   "pubkey": "0xee16b89383cf8c299bbda68121289a3e401f9995b0e2f1b0827260d3777b2214",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000055",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16RgzuiPHHTU5xtK5b5wh6LoxogVAeuaUVLSUKXDBqygtypm",
+   "pubkey": "0xf001b424892a40f1b7083f9e892e0fe403d6f2784fba79d199fac3bace797f6e",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000948490",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16SX5w9L5Anhz66FBLWLBWa5S8noLXPnKjWHdoGJWToC9ccN",
+   "pubkey": "0xf0a393e528c3f798e90d2aaf15bc9229fe1c2c723658a572ffe1fe3816ea0a25",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000131",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16UKTHDRxnHdr84NykbuJQxPn5d8d4qeofEz5eiebaVQAW1G",
+   "pubkey": "0xf202e96e60d641c4048e6fb43e6452a6a650f930d86320f4cfa5ffa90ab82a7c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000053",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16UWbYewj3DrjXYM53Exwb71ib2ntRqtUHSdZQA7nfAntLQU",
+   "pubkey": "0xf2286bc0b1514c4847ce514711a29ef2073bba334e069af137e749800d3dc63d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000908896",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16VU3NAijdAFJPi8gey79apK3WGvBN2M7sxnpkuk5CbxSBCs",
+   "pubkey": "0xf2e310e22073d47592202ad225649977251e95db032b5bac8041c79bb2a9b172",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000033",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16XHTFmnvvFPLQc2yCypQD7dxusQXhvHM7H8aucCqKicWLL8",
+   "pubkey": "0xf445e9fc95d143f7a39a3e78a1501dc2104d31a61626417e2d44bf4877460845",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16YBdgR2NXVfcgVx8vmGimJMo8CFzULktruh1bTDUnY2Ss6Q",
+   "pubkey": "0xf4f5911143092b1788c3a91f96d192b35e4fb201f05658f47b677e7dc9a1fd5d",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000029",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16YENibEeHV27J2bJszvsisHC7dxABYnG8GMoHYf9jEMEs1k",
+   "pubkey": "0xf4fecc1230e7e20b6d4cefe5cf582b659b3b2eaf2e34dafdc3da492b6afbcf04",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000051302",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16ZsY1ySp3vLqB89yMpHdWZa7zaTGkcTCcmRtXBHvgDERpz6",
+   "pubkey": "0xf63f22aa52f3c07dfdbf6155ae5726caf340f39bc326be4595a6c3dc30e7a318",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000109",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16a25MrS3z3kqEExaQKRsCgpyzkP1BzjbG9VV8tWccrg4SkG",
+   "pubkey": "0xf65be28b09fd45d6b0c36db796023b94ba67c8502a6954e1d9393ca216983b5c",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0010934320",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16a5VJrpvaQv6qTmr8622hGqndZPFmeQvKjDEqLgfgtncdWT",
+   "pubkey": "0xf6675fb0c0ffdbd6dfdae45fa7b45eaa18e25952d37e50e0fbcff8d9de282c5b",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16a8cBDAsXq7vZ959Jt3M46eSkBhuWhzyYm9pG46QLsLVApe",
+   "pubkey": "0xf671df0e71ad1e88c9217b066049d52c3e601285649a27c887c0c8d33dba6169",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000169942",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16fjgaZWNm7tgeSTRuw5suAAoDbaudLZSs3gZPbMuLThtGkq",
+   "pubkey": "0xfab82ca31b3d4630aef991755558d2a5fb7a8c1b021dadc5101e0b1d7d73d908",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000100",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16iGyfpb45FsSUnJJioLkZ6jtdiMffrxTjG4XHQC2K3PxtYj",
+   "pubkey": "0xfca8032d7959b0b781d3039b7cb5bcabaa8e5595fb82989560569a2405fdb649",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0023308953",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16kccCZ4Pq6ZeaRYbpyY2Bv9yuJZo2kFsKANhB3w847DexCq",
+   "pubkey": "0xfe7095464895fc31c8a041592fb13780bcd39e807dc83ab85a981015a7173e25",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000935685",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16kvamjFCNxT7QPBzsiUdacfcn4ZipSi8H9F5BPNfvMPEniJ",
+   "pubkey": "0xfead17f7bec0ba37af8d0a027d02b57220a0260a664e9e1d24b8af6b007d0466",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000578528",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16kwqQc4FSiFk7CKiMzSMzoHKDr7uACaWXwFfxSM279zz57r",
+   "pubkey": "0xfeb14f3390bf87f6acc421a955c4c70914dc2aedbef2ccd4ab2a5b915aa4ad01",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0039723583",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "11EkjRhVqEQzMZVxiaCu6bq9Jze7rHQF3DWpykrPeTfs6ek",
+   "pubkey": "0x002e4cd0ccf7da4b34946bf02df4d0211ba88b393f4849502ce134c2f1c01d34",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "19WPCSm8cA4H1Tczeb4agMyR8x92gp58BnwEKyxNT5j8kr3",
+   "pubkey": "0x067cdfcf99f0307a91d975ccd3a1068d2743292de108360b1d8c1347a3332058",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006500",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1BvgXYWYbb9BzKwXjjtfbk6uEPQ3ESbQvVZLSoBHyhfT7cA",
+   "pubkey": "0x0855297ca80247e28c44a2d79c69b70c70a522210004e5ffc784e0d81023c74e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1CaXBXVGNbey352w7ydA1A2yDyNQLshycom8Zyj69v5eRNK",
+   "pubkey": "0x08d48a00b01356b80f40e50f281c2cda9e858f45a1bc8e989b3eedfb27dfe044",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1TPmv9u7ciERieUPj4JMJsxQ1dQLSDJ5eSVwmfBBoP6e2wp",
+   "pubkey": "0x14210bc9e9eaac83a9a0fc8dd09643252e543bc9eea1f41b28d00e2f79a2ed41",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006088",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1TyQcDNfpiMHS8j4ZqizqCnwxFSfJbFWxjsKrj9btkAt9mx",
+   "pubkey": "0x1492437294efe397000334a5ca3107842db512fe62da5bdee57c89f4ab97992c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000047",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1W63PX2D8QvouSS6im83jYcfyWZKMvzEUdfEHMWwpV6P2qo",
+   "pubkey": "0x162f163b179ad5c7c13073565aeb1272868861738802c33bc921b69a9e0e8a6c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000770",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1X7ty1XDXVK2oiuJfqhQ9ody6B8kHHLzYtrYvnw7v7MiBbJ",
+   "pubkey": "0x16f89374ce32b78ff7fafd85f328a76a2140b4a2fa2e5fed5d2fa6e3ce4a3737",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003808",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1YYjrv1aHBccEsdV5nQyN5vrRguH1DPc6UdEo8Qf9HYnyyv",
+   "pubkey": "0x180f7350c53510ef0f9d3f250529da416b39f02fa143c2bd768d84aac153ab12",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.007515",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1cFM5zG5rmCAiPTWbwxaRHNEVRRrZrMLdDyZZhqz74cJP86",
+   "pubkey": "0x1ae1e2154c818eb25c3a0096ef97f748483aa9c3427706f82b8e7034eaef5914",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.004482",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1dzcEv6vBaAxHwD6ypqYseypvVv2kdnRPgV9WfoEJwE52dN",
+   "pubkey": "0x1c36c24c24a0ebcb24ad7f683db07a4f75fe6b223f883546474e1219992fb038",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000023",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1guryN2CQwtqBUSQd8VV7v2qjdr6BnF2WEnbH7YAVmieaCr",
+   "pubkey": "0x1e7084cab66094dee4c9fb138bbf01613f178b019f575b6e5def53b41110af43",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005988",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1hL9DaPnGDvuEW7y9vP1PM74FnghQtfgwbWY1tVTjWZCZyc",
+   "pubkey": "0x1ec240b606772aaae411e4a3331c88bdb4a7b5bbe828d3072c511ec48b41ba17",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000042",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1hdF52Wxe4HrA43Y66RbYg5WqpyrYxhuecNxaZpGqq8rnSS",
+   "pubkey": "0x1efbd1cec464b059d0bfc632a8b6f2bd7490b3b667797316764e943552978b41",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000095",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1jvBa3ZPdSj7kPBpa5Yicm7ny3mh2RW9KyvCbzaqH5L1Zuh",
+   "pubkey": "0x20bb5597fdab3dc7edb7d276f9d7c112d791c7beffd7f71157e0c1f7b40d9304",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008700",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1neRZ9CktZhQRnUAEi7st2qntxQJpQ89wayN3cHYj4zPYqu",
+   "pubkey": "0x22d0057b66f17c5509ed371bb4979012d0779a9ba11076b717762843d772342a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000340",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1nkF3fpSEXRfMBbEXvvcZnWjwRfh19w7Wddkd5ppS9ByEiu",
+   "pubkey": "0x22e39bfcc68e6ca0452233781c0525ac01d27a966aeb7f3af264724824c30150",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008076",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1pCq8dyKT1gktJYwX4okVFNDwKQyLrD7jD5a6YjL2GtuZdE",
+   "pubkey": "0x24005b5aa6f07f1ebef733fd21793a9da9bee55ebdbbeddf5904a07f24c2f208",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000090",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1prxSfbgVJPrUiQaqUnpMxmVchh6srpooHgtup5GLnM9Bg4",
+   "pubkey": "0x2480b358bd8ca036478f7f811fa0b15808ee2264d29db75dd23a7354783c4161",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006560",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1px31SdBRqrpD3zgXJSrMBpv4f62c8e6Y82XPhARW17G6NN",
+   "pubkey": "0x2491cc0a318c767476a47d744f28f7beebd2b8928c88206136f27a3d3cde2244",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005380",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1rrb8U4GPrNudsur5mSvCCwsfcW4oJezxhPWyZxrvU2YxGM",
+   "pubkey": "0x2605f44f736300931e3b5a9403ae2e7b3d7ecabf3fa88d12d55064ee7936a271",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.001570",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1v95u8jUFw7wLjkpZfHhaZtm2DNYJk6cmBkpxPHPuw8mp3N",
+   "pubkey": "0x2887389de65268e78ee785ec3944f5293b45cd10ddb52889bbc199d3f3be1574",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000070",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1xNGPUgPUKygNskhVzojTbr3AEi2Zsjd823zjb97gKcCP7a",
+   "pubkey": "0x2a3a15272b26bb0a982201552a7bd0823bcce65ac2d491584d9a9369b85a2f5c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1yEmwtyptMHwCpXHZa2eBMMdZDFNDfsNTQk16MJEwUmo8uM",
+   "pubkey": "0x2ae41cfc3d1373c35108c2d8d2559c90e2ad5b9537261a98d79c460dcd6dd178",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006749",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1yMd2zh8jD2z2XjAd89rc9Yn7jUXRsC8JmM2hyqaq7yZ2kX",
+   "pubkey": "0x2afb28fa4faa368ada896797197542dbcd2e9c40f6f8ec46a89d39f600b75406",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "123rhwUszxtcofvvWFkepCh86SvSKrdhEsYN1VgGVKYTk2Ms",
+   "pubkey": "0x2e6a0c8fd2d9212f742b416484fbbea0c8bc2824806aadeeef25aa063d948f02",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000050",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12BmrtJ4ShvzyMb9bGgdBmh2NmzevxJfKZnntEtXt4AwYnXM",
+   "pubkey": "0x3473b33161fbea69920863ffaf7a47e87e810e2475d1a667657d761d80aa4c1f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005360",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12CEZiPQ4XRNFRygLp565VNgVZCWG31wsvFmqNiaoJq6yN6w",
+   "pubkey": "0x34cd97eea8d7958109c6db5e35eb407390555d9d07313768c374358cda816412",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12E2hnbCYzf4RiXaepQ2jPM6yMpUY1Uc6RSrBCkAozMZMm7D",
+   "pubkey": "0x362c283f5cad35422ec36c4e82ae587a821a5e0e2c666c130eeb359e5268a64a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006146",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12GScyod3WfX1HX7KiWxZuV37DYq1jiSX7G417LH8fzJox43",
+   "pubkey": "0x380329063444b0d709fe60a6bd0ee966c85ee1da8d62faf0bf33c58d8a15f93a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12KfV1k2QYjK6habRbrXFYacnBmkgMnW8TE6m78dDU7Pfwb1",
+   "pubkey": "0x3a78322c34cbf023c1421df2d56dc6d7d69eb9d034f92b6f0c96bb294e1ea74e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12NF9WNVwQKt3sLAccZ36QXs7LvGSmPmGcekqhqwE47mJ8JL",
+   "pubkey": "0x3c7002443b503086b33a4fee96fad56984f5b329b1de32ef35adda3e8c5d9d41",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003560",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12NqziCjUN2HYksaFm3ezu97KZg42AMCUJtkDC4iuyEVnQrB",
+   "pubkey": "0x3ce5519f6fb5808475e186d54423480f86cf34b6fc08f0058f90e397225d2601",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12Td1QpLuTtRQ2etU8z2iJd1gHEAMG8jpp1E9vrA66YiYfez",
+   "pubkey": "0x4089d31917c77e735b38cbb915b299b5ff16f33d162a567b699c16ed30b35677",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000019",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12UAnqzqtgnmsKRDK6TWKUdRb9kEmyXngJbCHkFVNc13J9fD",
+   "pubkey": "0x40f4d11f7d91f8a48ff3b3090fc35e96852adb3a5671acb27bf27d53b967fb62",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.002344",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12UD7YwzujGT9i8YmbFfYEWg5t4iKeZ65zLYdV2AAAQMxviJ",
+   "pubkey": "0x40fca29b22b07e0287315493b8061c714c52894d5502b5d25379a4d819de1933",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12WRKMtYGEBNitrdy8gU5vVLMaf8pZhyZWR3xCJwibSJ5SGe",
+   "pubkey": "0x42ac34fdd1c2d3fcb19874b19ada294422e1ca659a96e9f0d0aecb4ac878394f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12YqHULep3NeJsrqXkK4RWwRQ6YJEwt7sbxDqGNqmA7S7TGZ",
+   "pubkey": "0x4483611f4c5e97be655bf0525965acb9f7bea069ee64e74c551315758f390e35",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12Z66EzFu4gaadEu4mouD9uG7qmYLg7xTycZRftcTNbZLmDq",
+   "pubkey": "0x44b538dac1bbb9a3e70075a8e99d5c0538d034010f7e0ba90360073fa0e8e943",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12jiE3GLUiBr8J8xBvWnn4dqF47fWKS3HY6U2t8xfZth3HiF",
+   "pubkey": "0x4ccf50c5f7bd9990c60a8ef573e440c48430eb050a420f70c3b9f436338ffd18",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008708",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+   "pubkey": "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "21461.383955",
+   "reason": "multisig: receives the sweep"
+  },
+  {
+   "address": "12mxX6ARusgbGEAo2NFzQtB7LACy7cZSv4ERkDV3rLEJJJQc",
+   "pubkey": "0x4e85ec922262c7ac07202c7814bb7ef9d4a578bd785305b8217bcbe96f84f267",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000083",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12rcXHoQZEXZdcTD7K7Ax1wC7tZGmb6UqJvGGQp1SspuoGZY",
+   "pubkey": "0x5212d6369978bd3647d2478eb41f8af86ea403ddba82d96f69d4d6764c89d808",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12setrSnrHwD7XbsdH5rvEkbeaDJpVkxR1vkuhFTC8Eofktc",
+   "pubkey": "0x52de10f7629cb02135d91caef032b08079f270bfd1701b7f996b04f1dc7a417a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12snz1w1FNmqWt72FxYFb8rQWFaXNXzqkeDjWBGC82gZoFaa",
+   "pubkey": "0x52f94bdeaeae02b22b43f55e478e1b2c72dd5528c8c5c5d0ee6e8c044703016c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12xvNhQ22gyBQoaKYR5epDxpEU4aVchCtBoh1U19zMCAcJtN",
+   "pubkey": "0x56e26762fbdda09fd4f2838ace661ac037f826610e6300bc1960f829750fd021",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000091",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "133vgGZdxVRmGuCo7vMJy8wFHTgKPzyCffiEyyjDyCFRTGLN",
+   "pubkey": "0x5ab3a696ce688041995b1ee1938270c74df29ead352853c3f94a21f9c3baa762",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000299",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "134FPrXHvhhkeakyaNhBeqiRLpz1kvX5w4gJVi4codd7pXBL",
+   "pubkey": "0x5af2a862378bcb3cf635823a9edb81fa727473bafe40b5e5cca1005fde31c145",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003046",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "138KcGhxvhsqh3UaFnpVRiv6mVZ9pw3cxHCxwfkW596ibV1p",
+   "pubkey": "0x5e0dd3431d60e85584a30ceb6574ff8456df01af0ec7a2a205ac4d436efac27a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "139387B5sJ9Hm5rjcLeWRm6WXczZY6W26Ljcb3FRFwwor21X",
+   "pubkey": "0x5e99934016f2bcabd3458bae618877ba22beb27005db1e7b1346a6e2f53a8269",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008323",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Be13v6UV8pL9coZ2P6kWJadauM6gyFihtShFd6T3UDR9Et",
+   "pubkey": "0x60957a1ab0e5379324b8583e167b9f198e39c473b1c1f3dba423b9b37b8d5379",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.001000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13HNWD2bmRumQBeZJioWEC94W2LXE2ARy8u1YQF93joTjWuY",
+   "pubkey": "0x64f4c7e6a5f3f25b4d063e5461bf3882569aad883b6db400695ccfd7c6e6ef22",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000010",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Mjoe4Z6Mi6Eme4HFXzFYJAn2LxYFhBTkW3CykaSjEpSiQ5",
+   "pubkey": "0x6849776d03475ceadbf12a6f7f2747da0863604c8609017c116b4f96a60dd707",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.004634",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13RH1oVZRPE8JjkuoKW5hB9yKyBBmxGkXrLrVjGGCzmZfFhV",
+   "pubkey": "0x6afc43914fbfce834c016900cecde6a2cbefd67c5629b0097a692bcc5cfed681",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
+   "pubkey": "0x6d6f646c70792f74727372790000000000000000000000000000000000000000",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "106.891523",
+   "reason": "pallet or sovereign account (modl)"
+  },
+  {
+   "address": "13UWpvAQ3vwU5Zqog9xjruGHSnJfh3Br9vTHLSzGoajTWqKC",
+   "pubkey": "0x6d747f2066605005b59ac4d80d09489e1e3b0249993338625d379effbc69ce13",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13WFF3ThCSDJiQuis8zr6uM2JoH3ycdEBhVni2QwEqgnJVQr",
+   "pubkey": "0x6ec686dfae4e24b9c4d8c7bd64278572d5175adf360f5fd6f56ee83f47fdde78",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13XwLyHAQTP1wZoAzewG9emMuA5BZJyfbGF2zF8QZTUkCzDD",
+   "pubkey": "0x7010c4b00fae27dbfcfa37ee4aecfb3fdaf01ae875d381d3e7f1c9b04f985a19",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YQSxPdhstvU6EdgTTwoPDWgLK9uB1Y2hbu1SoRqvhNpLGh",
+   "pubkey": "0x706c0179a525c830c9aaab98fb6129b2a6d73d1742a6d144f5dfed6003b12013",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.007788",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13Yg21nLW79BKVye9L7rBcDgpY5KbJJzmChZL3rMQykU9gvK",
+   "pubkey": "0x70a06b415a5400fe82a76dd0c4ffeb2c357d8a5ef0a6a9ccbdb21948c8e4906d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000361",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YhfRh1Vehz2dASYVLbP28ADW9j7p6YoawM6Q2XPg3anxpq",
+   "pubkey": "0x70a5f4e786b47baf52d5a34742bb8312139cfe1c747fbeb3912c197d38c53332",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000095",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YoKEgge6aPvh5UiE2ruhtfENQoTfrhSokezjb9CETBuVus",
+   "pubkey": "0x70b8fb8f14e1d91fda9cf7f1ef258ea4e6f8d033399f32f24965bb73415ab063",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003407",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13YtC4ha95vcQxqWt9ePLxPgM1MJBjtVCcWcD8sTXeB3ngXu",
+   "pubkey": "0x70c965dbad78950676c4ebeec1ae4b0881c9d2033953c9c385012e2a24484f67",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13aVnfhvSoSZX1R78XhfG6T1DdNDQrkSaApwERijMPZDCrGH",
+   "pubkey": "0x720478e009bc75b4b4d1ac06a5e59f4b5cc42083903d2af456dfca902353a628",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13ah3QyvVsZ6LqJ7oc39ei2HiYAQUo852r6cgujMcW19i8Rh",
+   "pubkey": "0x722a5b79fb28f5eb44a8ba62aaa4f9c53a18d30d53802b8577278dbfb72ac540",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13gT1vNhGe8dzdDQjk2wkeiiADtZMAethsUZn8qxfj33T935",
+   "pubkey": "0x768e9d6956180cd37de7deef6882c5d36c7cfdb5c84c099d9d247abbb45c9f17",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13idWSJAaB2F2jZ2UZ6xjoumurpUS13DshyjvSWR8rXXMgtW",
+   "pubkey": "0x78386c7aee584bb44c3198712777acced496beffd1e688ebd110c629da9cc07d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13n9SZyN4qK93Jec7ywZpx7rT9eX7gM7ZJqXViNC4GPS1dzV",
+   "pubkey": "0x7ae6ecab487a0415d957bd101e0f0d7e030bd197aabba0011a7abc66a509de02",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.001164",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13rGSEBgdYxgHqioi4jD4bbJufgzzTkWpe14tJSc66JDXRuC",
+   "pubkey": "0x7e0b734dc537521396adfa3fb08f68db3344eeaad2fb64b70f73cc0c855e1e5f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "13sVc1F72be8V2nrQT9VjoY8bBcN1ReQxGtBgc8dAtCWEjNK",
+   "pubkey": "0x7efb0670b83607cf36e78b0c61244123437be75eeb517c5a090ec2b468297245",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003359",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "145m9EvMmHw9dGVT2ovUtjPqXrBY4hAsqEyPNFbPyPygeQYU",
+   "pubkey": "0x885647056b1f6b15518ffee828cfb4b82fe06fbb8393a148b7cac35d2e119408",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "145vVAZ2odHR8kGVoB4Xs2x7SVCRoE6TgbeQs5jsVvdvCtuL",
+   "pubkey": "0x8875bb054b7e9b35a2d84c19152d17947b1ff629edbf1759ddd9f04ce33b495b",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "148YNtYerci48bRZdAmtVyrePvF2PtPaba1m9pCqVHDx1p9p",
+   "pubkey": "0x8a750b3d652e455d24cae8b7459e5d1ca7f06a8bba6fd217fde0daa4a1301311",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003918",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "1498AhBhRxSkfCkwrku2137cUE2AFuTH3PcrgTiMQhsFRAuf",
+   "pubkey": "0x8ae6ca4eaffa00c9860e73a3059c5f3f011c66dc00fafa7c25379485901bcf2a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000001",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14DcqH5KJ4C9weKXyXJVpf6wwGF44zDY6mbogtYUuFUnNqvr",
+   "pubkey": "0x8e5444882bf7a3a27931b0635b49980c5e4dc333a4c7de298e50e3e6002f5073",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000086",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14GB3jpMFk5PUv1WRugc7HtbdzrxFtrQtKUn5SVwfS9dmbqt",
+   "pubkey": "0x9047340ec00b880cc67e81f27efb64f0f2061bca3247aa39aca1f78b1b07b237",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005730",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14K5m2xeiFop8DoBpdxwZH6Y7graBFHJT7qceyaW39gEfTrz",
+   "pubkey": "0x927f23779590db30e0c52143aa85de53c15acd97ecdd53a7cd0fa56a78e78560",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14KUTckG1FxbzuB3wMvo1KTCPphfKzPLQeNovQpjbA7d9Bd9",
+   "pubkey": "0x92cb8d7350d2f67402a5c9089507c61e0fc6f1637658ff9a0f426a8511399770",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14Pu2aiR84pJN3ay8ET8imQ6Ujn1RrVppcMcEiZztJZJyX2Z",
+   "pubkey": "0x962b3d1738b34881b0bc8dbfef6196f90d71025e634fd5767cb3974336e4de6b",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000092",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14TT46G8dyGUbtWJ97jS7iQBFvULkRvPmN9QY2fmdkVvVDNm",
+   "pubkey": "0x98e0c8b80253867d2823423971a1771123e29c1e185983bbcbf1016a22d4ee5e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14aDC3pEEVHYoCsptD1uhyCpQSkjAsdmQFY57Hmr1YLyCuhq",
+   "pubkey": "0x9e08d5e702dea8c14de9076c6716b4fffca3fbdf153d1c17c44e2ffdf900356f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000033",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14fiZ5n1qGiE8MsbBMnKj84FdpaE6caTr5rYQTGwfXUerzic",
+   "pubkey": "0xa23be7f49b43d413a2377d23cdf2d80a6dd3a7be52de522f3b8fa0a6644e2b70",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005140",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14i8gpddBnhky769M8Trsmjgf4eT8SX1Nij6fWGPC92ih9M4",
+   "pubkey": "0xa413a322bea10740629c5fdf0b69923f3625ec9f69e155925615fa868d89cd41",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000934",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14igk9GjMpGGor4Q9bGXDVEQJ25FdHf1D2gvFeLDdFakEAv6",
+   "pubkey": "0xa47f8d3726d3d7b02f8450338c1681cc3e3fb739aa8705279d88b8ce1968ec1d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.009239",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14oRT1kp24xvRmcUXbBqyBPfJKfg92EjtMSJChiTUreXDt8m",
+   "pubkey": "0xa81c4a3a0da5973f61b00ba4dc6e639087d62f2095c2f3fdcb5ff76b932d3c76",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14p7Q84NpJH351JbTJzmnDwxkLtJmyFzW69cigryvGsEjqEi",
+   "pubkey": "0xa8a2c62e0202ee82bc44d20c0d35ba5ca159327c7d1a2ea1526f50e77e496b7f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.009891",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14rfJrJdeztVeXD4MQfk21rKYxxwJpZ6VLHnPmDeeTLT1AZ2",
+   "pubkey": "0xaa94ae3af9a922783b98042aaf691aa35d5220942f5c78a2b637ab1521892375",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.002948",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "14wWCFn5ARyojGynCbdgEZAXiRuSrJ7xzf38FVDtUsU5nUrv",
+   "pubkey": "0xae463a6613cae63a77d1c391bb1e00a974ccd178ebd91e00268608f3a570f84f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "152b4dNq6t3Y7Tr5rQffVPyHAzmhFExCzU6JyxnyJXCBuS4c",
+   "pubkey": "0xb226d80c63a85fd4258dc0f480af879e466b008393681448b65cd619d457e348",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "152evCkpCfPtAfoMibj27kfY9kSeFZLJHRV4wWymKuSye5so",
+   "pubkey": "0xb233d1f79936c2806c6fd01e14bfa6a032653d0d4a4c6c7f9244374c266b586e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "153MxRnaWfPLiThG56S69cLY7L3mm2cLXaHP6rcbFYJ1gj2E",
+   "pubkey": "0xb2bdf7b5073bde9407975b243cc3286150e19b1954f8de979dea9826137b5404",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "155cdmW6XWNDtVDUuCJh3hJhAnfvEPVGxnEHv6u3fhFRhGwU",
+   "pubkey": "0xb475deb138f1598bd2409ee37ad479a3ac812ad58769deffc4ec8cb601cbbf23",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.006127",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "158oSGZg2jv1SCDHSSD7tLeyasLyeriYmdnroXSLPmQ5JyhU",
+   "pubkey": "0xb6e3f7cf967aa2df8544cc852e2dc8cd3f97a53c9331c5891c6124f73f48972a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000086",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "158uvkDyBS2f9QZKq5RzDEAyBsHKocdPPwuwz4Gy7cUz4Wr9",
+   "pubkey": "0xb6f9d18fdae37f30d6123fa566a14d346080c1e307ccf7205b9dbfc58dc3fb74",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15EACsWyTGE83d9tN5ACKVVWGntyAU6d3dsMhxJEdqCGJnE9",
+   "pubkey": "0xbafa1c190635040cd5b5b08ebd2cb27040fe55aa2213cf0e16f0a82f0d59ce6c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003663",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15Ghd7dbSkZjhdB54Lw2VQYqCuKy5p7seLLExKstxCHq9AuF",
+   "pubkey": "0xbcea5ce9dc9bc8e40907cd145929bf0add7bc9ef20a45d0c4173efc8e2f34c4d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15KG8VMjFKm29TimKQ411EwK2UqGSg4Nvk72qxnPMj8MLiNP",
+   "pubkey": "0xbede47be32742be1f2b30219abfd11d3219cb02eefd7f37c8a254f07f6287402",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003048",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15MHwVeUs3qZRHcHb27UUyMyPgRcKJewchAHsGqwcMUahU18",
+   "pubkey": "0xc06add91e8099fef627b4788e2dcde1b714bf4ec7d64059763cee1c6021ec632",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000687",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15MqdsotcMpqb1hQpjW5MVF5cuSghc2CR8Y31qU6pqRFF7T1",
+   "pubkey": "0xc0d59087e4e4073bbd700a46bb98c0ba063520b5ebd897c8a40626c691157340",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15QfmahxQ3SmqiVAfdeHamBLHq5QumSDoLJwjySX8Rp1baJ1",
+   "pubkey": "0xc2fe15c1d94dc26f396102556264826f7a197ba897ae75aa5e52d220153cb679",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000074",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15Ra8s9uXCgdqFmJxgLSuuqa6QLxNLKsrmuF4Fdozd7Rzpro",
+   "pubkey": "0xc3ae5e2dade8ef6a56004e0ff2eb3aa5e6dde26b4c94825dd216094f8182818c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "4.776441",
+   "reason": "likely pure proxy (Polkadex proxies set, nonce 0)"
+  },
+  {
+   "address": "15XYJXnz288QjBajeEYASmpR1HhDc5LdFjayMPkz1gFtw3ew",
+   "pubkey": "0xc83bab32181ce772142dda747403916a41bd9cc59d0abe6621636bef36ca8e32",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15XntiDR8ne6XSPHVT7Ryt6JGxj1wqBF7cTZYXAKUNtu6u4n",
+   "pubkey": "0xc86cc7dcab2125fa145b87936d9d52b5ce1b347b5b400398ea2214652feae76a",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.007845",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15cceN9MvD61KQv3oWKR8smhekvwQop5XvV8P1gSNkuaDhXz",
+   "pubkey": "0xcc1a831888a47a87ef0645b9e031d435e2a40baddecf15e028127158cdb3fe42",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008400",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15cwqbALMHXdJZjfjKaHHov8NqWGVEFVxbFhWVEvYNW8VTgt",
+   "pubkey": "0xcc5b1f8dbbc368a11d54d82774a61cd0c843f3d76e7c99b05564990399557e5e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15ijEoc3a2gXpJwJZvqziep1StHSprghnLGaNzJeR75SubYm",
+   "pubkey": "0xd0c42e5f8d7ae0d9a804da75f0d823268c9cd5718894f5f7568e11988d5cfd7d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000029",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15u9cc89C7jaLRsdvXT2HX5RQN84TS69sYYsq43FiErrAocA",
+   "pubkey": "0xd8b6b1182148b4c368811d09544f3bb4cae9b0d453c4e777f74e6b3799cfcb2f",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15vvAhHcmop8PjP5QNr3mXzX1oesv6vjun25iSgMe9YpDezv",
+   "pubkey": "0xda0feab49605a4b3cc1344b4d926d20852341d1796566a524d83781bb3111053",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.004656",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15ybR6y8acWMH4GGCUfgNN1sVZk1ypXqeLvtSPoB6rDjDzyY",
+   "pubkey": "0xdc1a8792b541b042c445b8f50e29e1a839cfbc944702fb5a90f3e4bdbbbb5a73",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "15zfP4NB3y1acMRPrVMTFu8yDdHfaakzzqhda5ibvv2kvr1n",
+   "pubkey": "0xdceb1f1ad55211728b9630d9f90c28ab340a68f4a59c35a4b64ab8aacdb09232",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167c4XhkkzLqtUQ7xJR4NeGTrFMQgAucQPxgCBwRmYHKU6Bj",
+   "pubkey": "0xe236aa3fd21150d94fdc5beb414d0366e57a453dc2dedcb01ff8d287a8f64d0e",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008929",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167fryHxZZYxdGkfu9qbqbU67jws3tfRWhhwn2MHVFqQpEjw",
+   "pubkey": "0xe2437599237cb0d7099c9c84fc66cd33cf76233cbe9d20f96fea4ef6af95ba51",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000001",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "167sADAzbVCNK9bejfPifyWauPCzaMPSnDA1AcZN6sXyNNvq",
+   "pubkey": "0xe2697d3e54d7fe0ffef3c71e629537bbf66a70e8fbfaee0d183c679fe1684535",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003118",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16DnMKP2AwaPwFNUagGGfmuetUbV84cRTV8WZxdYkGCEz4YB",
+   "pubkey": "0xe6ecc659af3b898f5d8bae16cb7f5815e3a17e4c932932ebe925543abcf9cc1c",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.002194",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16K7hsiF2iXhFnbP7FGD7WrKZ5nibXogzuWWHj8Yc8u8axXP",
+   "pubkey": "0xeafe2798d6488b7fd32b9e38d02b0736e250dfaa57f747e1dcd65ef83431857d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16MSMC5JjP7EyKRZ7t2AVafn8swGi9rvVVvwj11DbwwRBYw5",
+   "pubkey": "0xecc3679c51010b6ddaabc38fdc5ca58064891ed00bef6300b662908d9c82be03",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.005557",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16MfNGBxJetj7k4sbePCknMqVWNFxVghhyqJYKxKKj7sQwCZ",
+   "pubkey": "0xecef3a91c92840fb38e4cd3e20a604c75992cda08df8135416e5f4504e3d681d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16RqYSxTDz9uvK2bR6Gy9Ct6k42JVsRiVc9jGvtQTeNaPPYJ",
+   "pubkey": "0xf01e76ee79e4d830d417c8d2cc808a6331f15684889fbf9e30495b5c76a16b4d",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16VUhf6Wi7BcXYepZftxyXygMBVgg3wqqh4gAiu5Dqxjpzk3",
+   "pubkey": "0xf2e549d458b19ce6592354de5cbb112aa5286be962a9869ec6ec95edb3a39552",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008188",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16XgiwdWTS6WqgriQwDEoDeQXjjJxaeFcnmvFZ2PPBGgsBPf",
+   "pubkey": "0xf4943fd81d4cae678499448c36194c1b8a3be40594e399794b89fec50588d561",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.004081",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16Xo9ATjYgi4YPNwnv19Wza4AQyh6ft9gM32No7rZtH827Kd",
+   "pubkey": "0xf4a9da5d26550b485d4404ba0db488beba60788b737eeb80226d83cbe5350762",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000072",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16YBmyLNf1atar2xxvAR8e3wZKQjCw78xf6cS4WJFy6FHM1U",
+   "pubkey": "0xf4f60c445f794566a464b94ae9b697f1edf78b6e4a0683cfc0ede8134dd10379",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.004182",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16YESmFz1Qv1FT8XCPRcMs6AgLJKzrDPZcE8htnR4ByNtQz7",
+   "pubkey": "0xf4ff082fe9985446595684610764179a830b2b70e1cf3da3ef72f7f2fcddcd32",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003229",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16ZsY1ySp3vLqB89yMpHdWZa7zaTGkcTCcmRtXBHvgDERpz6",
+   "pubkey": "0xf63f22aa52f3c07dfdbf6155ae5726caf340f39bc326be4595a6c3dc30e7a318",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.008920",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16extHN5TBNws8HDku2jsXKBxiYpFdKLh3gFNkjqFeZFPK2u",
+   "pubkey": "0xfa215ec0aca2ccef1822a2e19d0f714220402c54c6856ae259185f004bf79206",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16fjgaZWNm7tgeSTRuw5suAAoDbaudLZSs3gZPbMuLThtGkq",
+   "pubkey": "0xfab82ca31b3d4630aef991755558d2a5fb7a8c1b021dadc5101e0b1d7d73d908",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16i5rNc8gXCccCCcFyBFutUPNRFGy4sfppQwe1g3uPRcU3cT",
+   "pubkey": "0xfc828f42734186bd716aadab8cefa77755ab9a1fcc1c932cffdca240c572664b",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "16kccCZ4Pq6ZeaRYbpyY2Bv9yuJZo2kFsKANhB3w847DexCq",
+   "pubkey": "0xfe7095464895fc31c8a041592fb13780bcd39e807dc83ab85a981015a7173e25",
+   "asset": "USDT",
+   "kind": "holder",
+   "amount": "0.003320",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12WRKMtYGEBNitrdy8gU5vVLMaf8pZhyZWR3xCJwibSJ5SGe",
+   "pubkey": "0x42ac34fdd1c2d3fcb19874b19ada294422e1ca659a96e9f0d0aecb4ac878394f",
+   "asset": "USDC",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12rfFM5rMy2kmDtT3o74EEGFDwaNWDCS4div9ZKetNSgaS8G",
+   "pubkey": "0x521c02a4787b05d9e563e64ea7d5266688ba6498bd10e45520804459db93ab45",
+   "asset": "USDC",
+   "kind": "holder",
+   "amount": "0.000000",
+   "reason": "below the Asset Hub minimum"
+  },
+  {
+   "address": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+   "pubkey": "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83",
+   "asset": "DED",
+   "kind": "holder",
+   "amount": "8384.4561696129",
+   "reason": "multisig: receives the sweep"
+  },
+  {
+   "address": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+   "pubkey": "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83",
+   "asset": "PINK",
+   "kind": "holder",
+   "amount": "93372.3459235240",
+   "reason": "multisig: receives the sweep"
+  },
+  {
+   "address": "15Ra8s9uXCgdqFmJxgLSuuqa6QLxNLKsrmuF4Fdozd7Rzpro",
+   "pubkey": "0xc3ae5e2dade8ef6a56004e0ff2eb3aa5e6dde26b4c94825dd216094f8182818c",
+   "asset": "PINK",
+   "kind": "holder",
+   "amount": "4995.8510670520",
+   "reason": "likely pure proxy (Polkadex proxies set, nonce 0)"
+  },
+  {
+   "address": "11213cHisernr95YvhFnsemWbcWcgp8oYu521ntTDrJve3k6",
+   "pubkey": "0x00c365946e140906f4bbf1126962637a59adc0e7c81d4768ab6dc9948576bb72",
+   "asset": "DOT",
+   "kind": "old_deposit",
+   "amount": "0.0060000000",
+   "reason": "below the Asset Hub minimum"
+  }
+ ],
+ "topups": [
+  "1jwyvgRHdpc5qm8gu4QyrszUZqcsR1q2DrAS6rUgctk4DQK",
+  "1qJhNd8YDZhcfsVimL5RxD986r3vBK7VKJruYNrYM7hW3vs",
+  "12LHrarW376Anx4QByobGuZKwQ8RcQVfyZivyYkgSFYigW8t",
+  "13W7VCjArbjpQiQaPUBXy4QYmzozeeYA7DsJ8LjwwUiJ3Ha3",
+  "13ovA6V7wMf2SC4tbo4rogrZ1Nb3e3gDxzVzyEEMQ8NMezgY",
+  "14GgntAj5AqGpeSEudfK9uCXww2efRTz9w32FtkiBvsXMc8C",
+  "14V1b5EML7Dk69JKiPCjngJJGW4xHHrBZZxcGSd6wphv5gkp",
+  "14dssyDJvjYQVFgBTcZQxHwybkrUnpcpusCcpH34iTDWcYR9",
+  "14i8gpddBnhky769M8Trsmjgf4eT8SX1Nij6fWGPC92ih9M4",
+  "15AZwrmpo6A6jEDyQQH5UBtKKakNp8PyaZYpGLxguGZjoaEp",
+  "15KHfpqKzGcttcWBBkZsp5iCgKthoPtGJjJvHH2cnUrZ9LjD",
+  "15oFVvKHChkSpjcrV8xt3eossJpfCbfvarHxgEsfn5mamhz2",
+  "15wHtJkkS2HBsfiduEYxRkWNck7H1tKPnysNaLitq1BipKC2",
+  "16D5MPCZXCJ2sY3qoYxLWNZbf7BZQQj1zXgofLheJ6kYfEue"
+ ],
+ "multisig_expected": {
+  "DOT": {
+   "units": "9824367540915",
+   "amount": "982.4367540915"
+  },
+  "USDT": {
+   "units": "21608329364",
+   "amount": "21608.329364"
+  },
+  "USDC": {
+   "units": "100002",
+   "amount": "0.100002"
+  },
+  "DED": {
+   "units": "84564571696131",
+   "amount": "8456.4571696131"
+  },
+  "PINK": {
+   "units": "983681969905763",
+   "amount": "98368.1969905763"
+  }
+ },
+ "dot_breakdown_12dec": {
+  "multisig_holder_share": "1008.646125298171",
+  "shortfall": "-26.197516025188",
+  "topups": "-0.140000000000",
+  "dust": "0.000000018462",
+  "excluded_shares": "0.128144800055",
+  "ed_left_in_sibling": "0.000000000000"
+ },
+ "weights": {
+  "scheduler_maximum": {
+   "refTime": "1600000000000",
+   "proofSize": "8388608"
+  },
+  "part_limit": {
+   "refTime": "800000000000",
+   "proofSize": "4194304"
+  },
+  "single_payout_call": {
+   "refTime": "349544753400",
+   "proofSize": "6662585"
+  },
+  "single_pct": {
+   "refTime": 21.84,
+   "proofSize": 79.42
+  },
+  "call_C": {
+   "refTime": "574689432",
+   "proofSize": "157625"
+  },
+  "block_weights_max": {
+   "refTime": 2000000000000,
+   "proofSize": 10485760
+  }
+ },
+ "parts": [
+  {
+   "part": 1,
+   "after": 1,
+   "lines": 881,
+   "sweeps": 0,
+   "assets": [
+    "DOT",
+    "USDT"
+   ],
+   "call_len": 35781,
+   "call_hash": "0x45ea548bf9e4b06a0feddd4810810834c84d8c073ef06fb39726a8584ba473fb",
+   "weight": {
+    "refTime": "210161402803",
+    "proofSize": "4190513"
+   },
+   "pct_of_max": {
+    "refTime": 13.13,
+    "proofSize": 49.95
+   }
+  },
+  {
+   "part": 2,
+   "after": 2,
+   "lines": 392,
+   "sweeps": 0,
+   "assets": [
+    "USDT",
+    "USDC",
+    "DED",
+    "PINK"
+   ],
+   "call_len": 16465,
+   "call_hash": "0x8a281a1907e122a6c3027af8e679a264a33c35ac86e1584d2fd39c758904facb",
+   "weight": {
+    "refTime": "135539707936",
+    "proofSize": "2433536"
+   },
+   "pct_of_max": {
+    "refTime": 8.47,
+    "proofSize": 29.01
+   }
+  },
+  {
+   "part": 3,
+   "after": 12,
+   "lines": 0,
+   "sweeps": 7,
+   "assets": [
+    "sweeps"
+   ],
+   "call_len": 301,
+   "call_hash": "0x0069a0d44b3f194a8e885e8178f6cdc08aea4149a3d0103d8acb67ca382d4302",
+   "weight": {
+    "refTime": "3874185781",
+    "proofSize": "38536"
+   },
+   "pct_of_max": {
+    "refTime": 0.24,
+    "proofSize": 0.45
+   }
+  }
+ ],
+ "priority": 63,
+ "relay": {
+  "call_hex_len": 309,
+  "call_hash": "0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b",
+  "num_inbound": 8,
+  "num_outbound": 10,
+  "deposit": "637.5850000000",
+  "deposit_planck": "6375850000000",
+  "dispatch_as": "dispatch_as_fallible",
+  "weight": {
+   "refTime": "7211772715",
+   "proofSize": "149163"
+  },
+  "para_account": {
+   "nonce": 0,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 410000000000,
+    "reserved": 1600000000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "manager": {
+   "nonce": 40,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 10000000000,
+    "reserved": 6375850000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "manager_other_reserves": {
+   "holds": [],
+   "reserves": [],
+   "freezes": [],
+   "locks": []
+  },
+  "manager_after_leg": {
+   "free": "10000000000",
+   "reserved": "0"
+  },
+  "deposit_moves": "in the relay leg: balances.force_unreserve(manager, 637.5850000000 DOT), then utility.dispatch_as_fallible(manager, balances.transfer_keep_alive(multisig, 637.5850000000 DOT))",
+  "expected_multisig": "838.5850000000",
+  "expected_multisig_planck": "8385850000000",
+  "expected_multisig_relay_leg": "838.5850000000",
+  "expected_multisig_relay_leg_planck": "8385850000000",
+  "xcm_version": 5,
+  "follow_up": {
+   "task_label": "para 2040 refund clean-up",
+   "task_name": "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
+   "after": 14400,
+   "runs_at": "relay block of the relay leg + 14401",
+   "retries": 24,
+   "retry_period": 600,
+   "priority": 63,
+   "origin": "Root (the relay leg schedules it)",
+   "call_hex": "0x4602f8070000",
+   "call_hash": "0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3",
+   "call_len": 6,
+   "weight": {
+    "refTime": "525198000",
+    "proofSize": "3927"
+   },
+   "call": "registrar.deregister(2040)",
+   "purpose": "clean-up: removes the stale Registrar.PendingRefunds(2040) entry; moves no DOT",
+   "expected_multisig": "0",
+   "why": "relay spec 2007001 records the deposit of a deregistered on-demand para in Registrar.PendingRefunds until the para is offboarded; the relay leg has already moved the deposit, and a second registrar.deregister by Root removes the entry, its unreserve finding nothing reserved on the manager"
+  }
+ },
+ "call": {
+  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+  "len": 52901,
+  "weight": {
+   "refTime": "574689432",
+   "proofSize": "157625"
+  }
+ },
+ "wrappers": {
+  "preimage": {
+   "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+   "len": 52901,
+   "deposit_note": "measured on the fork (Balances.Holds of the noter); preimage deposit constants are not in metadata"
+  },
+  "whitelisted": {
+   "track": 1,
+   "min_enactment": 100,
+   "weight_witness": {
+    "refTime": "1149378864",
+    "proofSize": "315250"
+   },
+   "weight_witness_headroom": 2,
+   "decision_deposit": "100000000000000",
+   "dispatch_whitelisted_call": {
+    "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
+    "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+    "len": 47
+   },
+   "enactment_weight": {
+    "refTime": "1475907281",
+    "proofSize": "371998"
+   },
+   "submit": {
+    "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
+    "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+    "len": 58
+   },
+   "fellowship_whitelist_call": {
+    "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+    "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+    "len": 34
+   }
+  },
+  "root": {
+   "track": 0,
+   "min_enactment": 14400,
+   "decision_deposit": "1000000000000000",
+   "enactment_weight": {
+    "refTime": "574689432",
+    "proofSize": "157625"
+   },
+   "submit": {
+    "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
+    "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+    "len": 46
+   }
+  },
+  "submission_deposit": "100000000000"
+ }
+}

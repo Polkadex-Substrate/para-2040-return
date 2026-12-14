@@ -1,0 +1,58 @@
+{
+ "call": {
+  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+  "len": 52901,
+  "weight": {
+   "refTime": "574689432",
+   "proofSize": "157625"
+  }
+ },
+ "heads": {
+  "polkadex": {
+   "number": 13667676,
+   "hash": "0xa30a34298c65360d477a859f8c86c19afabd8f54f300770c38d6c4590908f296",
+   "spec": 394,
+   "time": "2026-12-14 06:42:12 UTC"
+  },
+  "asset_hub": {
+   "number": 24381849,
+   "hash": "0xb46b497fa8822caa7be7fdc1597cce29bcc71fed4bb25bc1be935c438fa63ae1",
+   "spec": 2007001
+  },
+  "relay": {
+   "number": 34301381,
+   "hash": "0xed7b1cf068bd9597706b1fbf6644548a9e16ad2d16cc7e101e5f9c95aef1d69a",
+   "spec": 2007001
+  }
+ },
+ "runs": [
+  {
+   "mode": "whitelisted",
+   "passed": 41,
+   "total": 41,
+   "failed": []
+  },
+  {
+   "mode": "root",
+   "passed": 39,
+   "total": 39,
+   "failed": []
+  },
+  {
+   "mode": "negative",
+   "passed": 42,
+   "total": 42,
+   "failed": []
+  },
+  {
+   "mode": "deferred",
+   "passed": 46,
+   "total": 46,
+   "failed": []
+  }
+ ],
+ "determinism": {
+  "same": true,
+  "files": 11
+ }
+}

@@ -1,0 +1,202 @@
+[07:09:58.830] INFO: Polkadot RPC listening on http://127.0.0.1:8812 and ws://127.0.0.1:8812
+    app: "chopsticks"
+[5s] head {"head":"0xed7b1cf068bd9597706b1fbf6644548a9e16ad2d16cc7e101e5f9c95aef1d69a","deposit":"6375850000000","legs":{"inbound":8,"outbound":10,"deposit":"6375850000000"},"manager":{"nonce":40,"consumers":1,"providers":1,"sufficients":0,"data":{"free":10000000000,"reserved":6375850000000,"frozen":0,"flags":"0x80000000000000000000000000000000"}},"multisig":"0"}
+[07:10:04.111] INFO (block-builder): Polkadot building #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    extrinsics: []
+    umpCount: 1
+[07:10:07.664] INFO (block-builder): Polkadot new head #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    hash: "0xa3493f98b5be0d3fc5666142e53600619a06238d6edb109469aa2e25924df34a"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {
+      "1000": [
+        "0x05082f0000060200d5041a021c3c03f8…e164e5397e5d731ecf59ea1858020000"
+      ]
+    }
+[10s] ump block {"number":34301382,"events":[["Balances.Unreserved",["13YMK2eaQ9Mu3kQtDwn1GpxjhSq6vXLTDdLVewLtayoUaW61",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2ecbyxtm4cmFs31PqzWmQ7gWVboJSmXbcA56DB94xB9",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2eeopZtUNpeHnJ1Ws2HqMQG6Ts9PGCZYGyFbSYoZfcm",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2efD4gFWcgFw3FTuEJS2cj6PBjPageCoVJNn2ck1uz4",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2efovqo4yTgPvgeUnDeKWiLpGXkspJfhJo4YuiehJwG",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2egDAxA7DKJ3Be6s9VnWn3B6zQ15EkJxX8BjVnb9aTK",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2eYoAvStnzReuxBjMrAvPXmmdsURwZvc62PrdXimbNy",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2eaQ9Mu3kQtDwn1GpxjhSq6vXLTDdLVewLtayoUaW61",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2ecbyxtm4cmFs31PqzWmQ7gWVboJSmXbcA56DB94xB9",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2eeopZtUNpeHnJ1Ws2HqMQG6Ts9PGCZYGyFbSYoZfcm",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2efD4gFWcgFw3FTuEJS2cj6PBjPageCoVJNn2ck1uz4",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2efovqo4yTgPvgeUnDeKWiLpGXkspJfhJo4YuiehJwG",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2egDAxA7DKJ3Be6s9VnWn3B6zQ15EkJxX8BjVnb9aTK",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2ei1mSnnHfZRqweboFRPTzvQEo6xdjhdycF496KBnPg",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Balances.Unreserved",["13YMK2dzLWfnGZXSLuAxgZbBiNMHLfnPZ8itzwXryJ9FcWsE",100000000000],null],["Balances.Unreserved",["13YMK2ei1mSnnHfZRqweboFRPTzvQEo6xdjhdycF496KBnPg",100000000000],null],["Balances.Unreserved",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",100000000000],null],["Utility.ItemCompleted",[],null],["Registrar.Deregistered",[2040],null],["Utility.ItemCompleted",[],null],["Balances.Endowed",["12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",2010000000000],null],["Balances.Transfer",["13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne","12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",2010000000000],null],["Utility.DispatchedAs",[{"ok":null}],null],["Utility.ItemCompleted",[],null],["Balances.Unreserved",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",6375850000000],null],["Utility.ItemCompleted",[],null],["Balances.Transfer",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",6375850000000],null],["Utility.DispatchedAs",[{"ok":null}],null],["Utility.ItemCompleted",[],null],["Scheduler.Scheduled",[34315783,0],null],["Utility.ItemCompleted",[],null],["Scheduler.RetrySet",[[34315783,0],"0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",600,24],null],["Utility.ItemCompleted",[],null],["Utility.BatchCompleted",[],null]],"processed":[["0x6f5c2b9b4cf52889d13c8d0b05f218b9bdbe493f6ddfcd11a2480960c3f982e6",{"ump":{"para":1000}},{"refTime":7218363715,"proofSize":149163},true]]}
+[10s] after the leg {"pending":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"manager":{"nonce":40,"consumers":0,"providers":1,"sufficients":0,"data":{"free":10000000000,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"}},"multisig":8385850000000,"para_account":{"free":0,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"},"tasks":[[34315783,{"totalRetries":24,"remaining":24,"period":600}]]}
+[10s] relay: clean-up scheduled {"number":34301382,"session":14355,"lifecycle":"OffboardingParathread","pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":[34315783,0],"tasks":[{"when":34315783,"index":0,"named":true,"retry":{"totalRetries":24,"remaining":24,"period":600}}]}
+[07:10:08.212] INFO (block-builder): Polkadot building #34,315,782
+    app: "chopsticks"
+    number: 34315782
+    extrinsics: []
+    umpCount: 0
+[07:10:10.174] INFO (block-builder): Polkadot new head #34,315,782
+    app: "chopsticks"
+    number: 34315782
+    hash: "0x7972c2688119861e44a83080b4f6dce90cc304efc63f7ca323ddafab39c8b5e9"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:10:11.100] INFO (block-builder): Polkadot building #34,315,783
+    app: "chopsticks"
+    number: 34315783
+    extrinsics: []
+    umpCount: 0
+[15s] relay: clean-up before offboarding {"block":34315783,"skipped":[],"after":{"number":34315783,"session":14355,"lifecycle":"OffboardingParathread","pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":null,"tasks":[{"when":34316383,"index":0,"named":false,"retry":{"totalRetries":24,"remaining":23,"period":600}}]}}
+[07:10:12.957] INFO (block-builder): Polkadot new head #34,315,783
+    app: "chopsticks"
+    number: 34315783
+    hash: "0x4590582830cf594b36eeeaf1d6af3983bf695f4644fe16fa33209d6a8b1d0f3e"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:10:13.383] INFO (block-builder): Polkadot building #34,315,784
+    app: "chopsticks"
+    number: 34315784
+    extrinsics: []
+    umpCount: 0
+[240s] relay: session change 1 {"block":34315784,"sessions":[14355,14356],"seconds":225.223}
+[07:13:58.404] INFO (block-builder): Polkadot new head #34,315,784
+    app: "chopsticks"
+    number: 34315784
+    hash: "0x9793dc14b1576bd6078576502e9dd00c713cd00963e5fbb436a1bcc8a82d47d0"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:13:58.603] INFO (block-builder): Polkadot building #34,315,785
+    app: "chopsticks"
+    number: 34315785
+    extrinsics: []
+    umpCount: 0
+[247s] relay: session change 2 {"block":34315785,"sessions":[14356,14357],"seconds":6.482}
+[07:14:04.897] INFO (block-builder): Polkadot new head #34,315,785
+    app: "chopsticks"
+    number: 34315785
+    hash: "0x9705baec6fc555fad8bf51f40f2f01d085052e0b93e09ddf615520549cff03ef"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[248s] relay: after two session changes {"number":34315785,"session":14357,"lifecycle":null,"pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":null,"tasks":[{"when":34316383,"index":0,"named":false,"retry":{"totalRetries":24,"remaining":23,"period":600}}]}
+[07:14:05.899] INFO (block-builder): Polkadot building #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    extrinsics: []
+    umpCount: 0
+[07:14:08.068] INFO (block-builder): Polkadot new head #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    hash: "0x8977e276697fcb42d20ec276f05329e9fc2d60c5941dea9dd54a53720dced1d4"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:14:08.818] INFO (block-builder): Polkadot building #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    extrinsics: []
+    umpCount: 0
+[253s] relay: clean-up {"block":34316383,"skipped":[],"after":{"number":34316383,"session":14357,"lifecycle":null,"pending_refund":null,"lookup":null,"tasks":[]}}
+[253s] early events [["Scheduler.Dispatched",[[34315783,0],"0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",{"err":{"module":{"index":70,"error":"0x07000000"}}}],"Registrar.CannotDeregister"],["Scheduler.Scheduled",[34316383,0],null]]
+[253s] sessions [{"block":34315784,"sessions":[14355,14356],"seconds":225.223},{"block":34315785,"sessions":[14356,14357],"seconds":6.482}]
+[253s] clean-up events [["Balances.Unreserved",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",0],null],["Registrar.Deregistered",[2040],null],["Scheduler.Dispatched",[[34316383,0],null,{"ok":null}],null]]
+[253s] clean-up after {"pending":null,"tasks":[],"lookup":null,"manager":{"nonce":40,"consumers":0,"providers":1,"sufficients":0,"data":{"free":10000000000,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"}},"multisig":[8385850000000,8385850000000],"skipped":[]}
+[07:14:10.717] INFO (block-builder): Polkadot new head #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    hash: "0x874ef6bf69dea7cb420451e5c4fa157d7f5f90b0373adfbbf8b75c33ac897afa"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+2026-12-14 07:14:11        RPC-CORE: submitExtrinsic(extrinsic: Extrinsic): Hash:: 1010: {"invalid":{"payment":null}}
+[253s] A: manager signs as the account stands {"account":{"nonce":40,"consumers":0,"providers":1,"sufficients":0,"data":{"free":10000000000,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"}},"result":[{"rejected":"1010: {\"invalid\":{\"payment\":null}}"}]}
+[07:14:11.503] ERROR (ws): Error handling request
+    app: "chopsticks"
+    err: {
+      "type": "ResponseError",
+      "message": "{\"invalid\":{\"payment\":null}}",
+      "stack":
+          ResponseError: {"invalid":{"payment":null}}
+              at file:///<scripts>/node_modules/@acala-network/chopsticks-core/dist/esm/rpc/substrate/author.js:15:15
+              at async processRequest (file:///<scripts>/node_modules/@acala-network/chopsticks/dist/esm/server.js:212:30)
+              at async WebSocket.<anonymous> (file:///<scripts>/node_modules/@acala-network/chopsticks/dist/esm/server.js:276:30)
+      "code": 1010,
+      "name": "ResponseError"
+    }
+[07:14:11.928] INFO (block-builder): Polkadot building #34,315,786
+    app: "chopsticks"
+    number: 34315786
+    extrinsics: [
+      "0xb50184004caff14cba61316ff23ed05d…cdcdcdcdcdcd00a000004602f8070000"
+    ]
+    umpCount: 0
+[256s] A: manager signs after a 1 DOT top-up {"result":[{"submitted":"0xe52e1143287134ff1b34d7fc83bdf2942ec2ecb8b562488d352aed24585504a5"}],"block":34315786,"events":[["System.ExtrinsicSuccess",[{"weight":{"refTime":257724000,"proofSize":1493},"class":"Mandatory","paysFee":"Yes"}],null],["System.ExtrinsicSuccess",[{"weight":{"refTime":126045000,"proofSize":2},"class":"Mandatory","paysFee":"Yes"}],null],["Balances.Withdraw",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",127417358],null],["Balances.Unreserved",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",0],null],["Registrar.Deregistered",[2040],null],["Balances.Deposit",["13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",101933886],null],["Balances.BurnedDebt",[25483472],null],["TransactionPayment.TransactionFeePaid",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",127417358,0],null],["System.ExtrinsicSuccess",[{"weight":{"refTime":934921000,"proofSize":11113},"class":"Normal","paysFee":"Yes"}],null]],"pending":null,"manager":{"free":19872582642,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"},"multisig":8385850000000,"tasks":[34316383]}
+[07:14:13.946] INFO (block-builder): Polkadot new head #34,315,786
+    app: "chopsticks"
+    number: 34315786
+    hash: "0xfa08a9f96f88a990bee0f3cdbca2f93ecd6debd6245a5a4d10e48d607b6d0906"
+    extrinsics: [
+      "0xb50184004caff14cba61316ff23ed05d…cdcdcdcdcdcd00a000004602f8070000"
+    ]
+    pendingExtrinsics: []
+    ump: {}
+[07:14:14.064] INFO (block-builder): Polkadot building #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    extrinsics: []
+    umpCount: 0
+[07:14:15.681] INFO (block-builder): Polkadot new head #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    hash: "0x5e60020e46950239230c298b5f12d9b1f1b1b960f2bb9860d9748e780e49251a"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:14:16.444] INFO (block-builder): Polkadot building #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    extrinsics: []
+    umpCount: 0
+[260s] A: clean-up after the manager {"events":[["Registrar.Deregistered",[2040],null],["Scheduler.Dispatched",[[34316383,0],null,{"ok":null}],null]],"pending":null,"tasks":[],"manager":{"free":19872582642,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"},"multisig":[8385850000000,8385850000000],"skipped":[]}
+[07:14:17.913] INFO (block-builder): Polkadot new head #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    hash: "0xb941ae4eb0a6dad1da6d10a39c162437b9b142785c38e7b24f5d5cb0a8a27e44"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:14:18.362] INFO (block-builder): Polkadot building #34,315,786
+    app: "chopsticks"
+    number: 34315786
+    extrinsics: [
+      "0x3d0284004caff14cba61316ff23ed05d…4ccde39a5684e7a56da27d0000000000"
+    ]
+    umpCount: 0
+[262s] B: manager adds a proxy after a 30 DOT top-up {"result":[{"submitted":"0x49487c7d7146e19d3befa0f536ab06aac0d64f17e200400301f985df32060cde"}],"block":34315786,"events":[["System.ExtrinsicSuccess",[{"weight":{"refTime":257724000,"proofSize":1493},"class":"Mandatory","paysFee":"Yes"}],null],["System.ExtrinsicSuccess",[{"weight":{"refTime":126045000,"proofSize":2},"class":"Mandatory","paysFee":"Yes"}],null],["Balances.Withdraw",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",158269031],null],["Balances.Reserved",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",200410000000],null],["Proxy.ProxyAdded",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","15oF4uVJwmo4TdGW7VfQxNLavjCXviqxT9S1MgbjMNHr6Sp5","Any",0],null],["Balances.Deposit",["13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",126615224],null],["Balances.BurnedDebt",[31653807],null],["TransactionPayment.TransactionFeePaid",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",158269031,0],null],["System.ExtrinsicSuccess",[{"weight":{"refTime":538090123,"proofSize":11892},"class":"Normal","paysFee":"Yes"}],null]],"manager":{"free":119431730969,"reserved":200410000000,"frozen":0,"flags":"0x80000000000000000000000000000000"},"proxies":[[{"delegate":"15oF4uVJwmo4TdGW7VfQxNLavjCXviqxT9S1MgbjMNHr6Sp5","proxyType":"Any","delay":0}],200410000000],"tasks":[34316383]}
+[07:14:20.411] INFO (block-builder): Polkadot new head #34,315,786
+    app: "chopsticks"
+    number: 34315786
+    hash: "0x9f51475b3dee93d203466f737f4f1a7b8909e78e7d166116caefea88f5cb632a"
+    extrinsics: [
+      "0x3d0284004caff14cba61316ff23ed05d…4ccde39a5684e7a56da27d0000000000"
+    ]
+    pendingExtrinsics: []
+    ump: {}
+[07:14:20.584] INFO (block-builder): Polkadot building #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    extrinsics: []
+    umpCount: 0
+[07:14:22.155] INFO (block-builder): Polkadot new head #34,316,382
+    app: "chopsticks"
+    number: 34316382
+    hash: "0xba227d99675981e2c8c82cd780ff73f20d0f98c9aa40e99bdf73bb8cf0e07f5e"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[07:14:22.944] INFO (block-builder): Polkadot building #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    extrinsics: []
+    umpCount: 0
+[267s] B: clean-up with a new reserve {"events":[["Balances.Unreserved",["12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",200410000000],null],["Registrar.Deregistered",[2040],null],["Scheduler.Dispatched",[[34316383,0],null,{"ok":null}],null]],"pending":null,"manager":[{"free":119431730969,"reserved":200410000000,"frozen":0,"flags":"0x80000000000000000000000000000000"},{"free":319841730969,"reserved":0,"frozen":0,"flags":"0x80000000000000000000000000000000"}],"multisig":[8385850000000,8385850000000],"proxies":[[{"delegate":"15oF4uVJwmo4TdGW7VfQxNLavjCXviqxT9S1MgbjMNHr6Sp5","proxyType":"Any","delay":0}],200410000000]}
+[07:14:24.661] INFO (block-builder): Polkadot new head #34,316,383
+    app: "chopsticks"
+    number: 34316383
+    hash: "0xbaeb94abf8b29ad9334df8587f517e73ea383dd3c42c941861377b63d4a81470"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}

@@ -1,0 +1,273 @@
+// Copyright (C) 2026 The Polkadex Authors.
+// Rehearses the para 2040 call through a referendum on chopsticks forks of Asset Hub and the relay (xcm mode).
+// Usage: node rehearse.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred [--stop-after <step>]
+// Modes: whitelisted (the Fellowship whitelists before submission), root (Root track), negative (whitelisted, with two
+// lines broken just before enactment), deferred (the Fellowship whitelists only after enactment; a signed account
+// that is neither the proposer nor the Fellowship then dispatches the deferred call).
+// On the relay it then runs the clean-up of the stale refund entry: two session changes, then the clean-up's block
+// (relayleg.mjs).
+// Writes <call-dir>/rehearsal-<mode>/run.json (events, balances before and after, relay state); verdict.mjs judges it.
+import { readFileSync } from 'node:fs';
+import { stringToU8a, u8aToHex } from '@polkadot/util';
+import { blake2AsU8a } from '@polkadot/util-crypto';
+import { Driver, KEEP, log, relayState, startForks, stopForks } from './forks.mjs';
+import { followUpPhase, legState } from './relayleg.mjs';
+import {
+  ACCOUNTS, ASSET_ID, FELLOWSHIP_ORIGIN, MOCK_SIGNATURE, assert, hex, json, multi, parseArgs, readJson, writeOut,
+} from './lib.mjs';
+
+const DEV = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal dev account'), 256));   // a key nobody holds
+const DEV_FUNDS = 300_000n * 10n ** 10n;
+const RELAYER = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal relayer account'), 256));   // a key nobody holds
+const RELAYER_FUNDS = 10n * 10n ** 10n;
+const devAccount = (free) => ({ nonce: 0, consumers: 0, providers: 1, sufficients: 0,
+  data: { free, reserved: 0, frozen: 0, flags: '0x80000000000000000000000000000000' } });
+const assetId = (s) => ASSET_ID[s] ?? Number(s);   // the five by symbol, any other asset by its id
+
+// Mock-signs each [signer, tx] into the pool, builds one block, and returns each extrinsic's outcome.
+// Every extrinsic must succeed unless allowFail is set.
+async function signed(drv, label, txs, allowFail = false) {
+  const { api } = drv;
+  const nonces = {};
+  for (const [who, tx] of txs) {
+    nonces[who] ??= (await api.query.system.account(who)).nonce.toNumber();
+    tx.signFake(who, { nonce: nonces[who]++, genesisHash: api.genesisHash, blockHash: api.genesisHash, runtimeVersion: api.runtimeVersion });
+    tx.signature.set(MOCK_SIGNATURE);
+    await api.rpc.author.submitExtrinsic(tx);
+  }
+  const b = await drv.block(label);
+  const { block } = await api.rpc.chain.getBlock(b.hash);
+  const results = block.extrinsics.map((x, i) => [x, i]).filter(([x]) => x.isSigned).map(([x, i]) => {
+    const evs = b.events.filter((e) => e.phase?.applyExtrinsic === i);
+    const done = evs.find((e) => /^System\.Extrinsic(Success|Failed)$/.test(e.event));
+    return { call: `${x.method.section}.${x.method.method}`, ok: done?.event === 'System.ExtrinsicSuccess', error: done?.error ?? null, events: evs };
+  });
+  assert(results.length === txs.length && (allowFail || results.every((r) => r.ok)), `${label}: ${JSON.stringify(results.map((r) => [r.call, r.ok, r.error]))}`);
+  return { ...b, results };
+}
+
+// Free DOT and asset balances of [pubkey, asset] pairs at one block (asset accounts: balance and status).
+async function balancesAt(api, hash, pairs) {
+  const at = await api.at(hash);
+  const accts = [...new Set(pairs.map(([p]) => p))];
+  const sys = await multi(at.query.system.account, accts);
+  const sysMap = new Map(accts.map((a, i) => [a, sys[i]]));
+  const assetPairs = pairs.filter(([, s]) => s !== 'DOT');
+  const acc = await multi(at.query.assets.account, assetPairs.map(([p, s]) => [assetId(s), p]));
+  const out = {};
+  for (const [p, s] of pairs.filter(([, x]) => x === 'DOT')) {
+    const a = sysMap.get(p);
+    out[`${p}|DOT`] = { free: a.data.free.toBigInt(), reserved: a.data.reserved.toBigInt(), providers: a.providers.toNumber(), consumers: a.consumers.toNumber() };
+  }
+  assetPairs.forEach(([p, s], i) => {
+    out[`${p}|${s}`] = acc[i].isSome ? { balance: acc[i].unwrap().balance.toBigInt(), status: acc[i].unwrap().status.type } : { balance: 0n, status: 'none' };
+  });
+  return out;
+}
+
+// The sibling at one block: its System.Account and every asset account it holds, over all asset ids of the build.
+async function siblingState(api, hash, ids) {
+  const at = await api.at(hash);
+  const acc = await multi(at.query.assets.account, ids.map((id) => [id, ACCOUNTS.sibling]));
+  return { account: (await at.query.system.account(ACCOUNTS.sibling)).toJSON(), asset_ids_checked: ids.length,
+    asset_accounts: acc.map((a, i) => [ids[i], a]).filter(([, a]) => a.isSome).map(([id, a]) => ({ id, ...a.unwrap().toJSON() })) };
+}
+
+function readList(dir) {
+  const rows = readFileSync(`${dir}/list.csv`, 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
+  return rows.map(([address, pubkey, asset, amount, , kind]) => ({ address, pubkey, asset, amount: BigInt(amount), kind }));
+}
+
+// Puts the referendum into its confirming phase with a full aye tally, then lets the pallet confirm it on a Root nudge.
+async function pass(drv, index, track) {
+  const { api } = drv;
+  const st = (await api.query.referenda.referendumInfoFor(index)).unwrap().asOngoing.toJSON();
+  const total = (await api.query.balances.totalIssuance()).toBigInt();
+  const when = drv.now + 1;
+  st.deciding = { since: when - 1, confirming: when - 1 };
+  st.tally = { ayes: total, nays: 0, support: total };
+  const deciding = (await api.query.referenda.decidingCount(track)).toNumber();
+  await drv.set([[api.query.referenda.referendumInfoFor, [index], { Ongoing: st }], [api.query.referenda.decidingCount, [track], deciding + 1]]);
+  const b = await drv.run('nudge: referendum confirms', [{ origin: { system: 'Root' }, call: api.tx.referenda.nudgeReferendum(index) }]);
+  const confirmed = b.events.find((e) => e.event === 'Referenda.Confirmed' && e.data[0] === index);
+  const scheduled = b.events.filter((e) => e.event === 'Scheduler.Scheduled').map((e) => e.data);
+  assert(confirmed, 'Referenda.Confirmed');
+  return { block: b.number, now: b.now, scheduled, tally: st.tally };
+}
+
+// Deferred path, after the enactment block: the enactment only recorded a deferral (C was not whitelisted yet). A relayer
+// is refused while C is off the whitelist; the Fellowship whitelists; the relayer then dispatches C as Root, fee-free.
+// Returns the relayer's block and the relay block number C saw there.
+async function deferredDispatch(ah, m, en, siblingBefore, fellowshipWhitelists, step) {
+  const { api } = ah;
+  const hash = m.call.hash;
+  const entry = async () => (await api.query.whitelist.deferredDispatch(hash)).toJSON();
+  const sibFree = async (at) => (await (await api.at(at)).query.system.account(ACCOUNTS.sibling)).data.free.toBigInt();
+  step('deferred at enactment', { block: en.number, now: en.now, expire_at: await entry(),
+    dispatch_deferred: en.events.some((e) => e.event === 'Whitelist.DispatchDeferred' && e.data[0] === hash),
+    whitelisted_call_dispatched: en.events.some((e) => e.event === 'Whitelist.WhitelistedCallDispatched'),
+    scheduled: en.events.filter((e) => e.event === 'Scheduler.Scheduled').map((e) => e.data),
+    xcm_sent: en.events.some((e) => e.event === 'PolkadotXcm.Sent'),
+    sibling_free_before: BigInt(siblingBefore.account.data.free), sibling_free_after: await sibFree(en.hash) });
+
+  await ah.set([[api.query.system.account, [RELAYER], devAccount(RELAYER_FUNDS)]]);
+  const dispatchTx = () => api.tx(api.createType('Call', m.wrappers.whitelisted.dispatch_whitelisted_call.hex));
+  const early = await signed(ah, 'relayer dispatch before whitelisting', [[RELAYER, dispatchTx()]], true);
+  step('relayer before whitelisting', { block: early.number, ok: early.results[0].ok, error: early.results[0].error,
+    entry_kept: (await entry()) !== null, sibling_free_after: await sibFree(early.hash) });
+
+  await fellowshipWhitelists('whitelist.whitelistCall by the Fellowship origin, after enactment');
+  const free = async () => (await api.query.system.account(RELAYER)).data.free.toBigInt();
+  const freeBefore = await free();
+  const rel = await signed(ah, 'relayer dispatches the deferred call', [[RELAYER, dispatchTx()]]);
+  const when = (await (await api.at(rel.hash)).query.parachainSystem.lastRelayChainBlockNumber()).toNumber();
+  const ev = (name) => rel.events.filter((e) => e.event === name);
+  step('relayed', { block: rel.number, now: rel.now, relay_number: when, relayer: RELAYER, fee: freeBefore - (await free()),
+    dispatched: ev('Whitelist.WhitelistedCallDispatched').map((e) => ({ hash: e.data[0], result: e.data[1], error: e.error ?? null })),
+    executed: ev('Whitelist.DeferredDispatchExecuted').map((e) => e.data),
+    fee_events: rel.events.filter((e) => /^(TransactionPayment|AssetTxPayment|AssetConversionTxPayment)\./.test(e.event)).map((e) => [e.event, e.data]),
+    entry_after: await entry(), whitelisted_after: (await api.query.whitelist.whitelistedCall(hash)).isSome,
+    xcm_sent: ev('PolkadotXcm.Sent').length });
+  return { block: rel, when };
+}
+
+// Moves a scheduled task to the agenda of another relay block, keeping its name lookup (used for the Root track's 1-day wait).
+async function moveTask(drv, [when, index], to) {
+  const { api } = drv;
+  const agenda = (await api.query.scheduler.agenda(when)).toJSON();
+  const task = agenda[index];
+  agenda[index] = null;
+  const target = (await api.query.scheduler.agenda(to)).toJSON();
+  await drv.set([[api.query.scheduler.agenda, [when], agenda], [api.query.scheduler.agenda, [to], [...target, task]],
+    [api.query.scheduler.lookup, [task.maybeId], [to, target.length]]]);
+  return { from: [when, index], to: [to, target.length], id: task.maybeId };
+}
+
+// The two lines the negative run breaks: a DED recipient (provider, no DOT/PINK line, no DED account yet) is reaped,
+// and a USDT recipient's existing asset account is set to Blocked.
+async function breakTwo(drv, list, before) {
+  const { api } = drv;
+  const has = (p, s) => list.some((l) => l.pubkey === p && l.asset === s);
+  const ded = list.find((l) => l.asset === 'DED' && !has(l.pubkey, 'DOT') && !has(l.pubkey, 'PINK') && !has(l.pubkey, 'USDT')
+    && before[`${l.pubkey}|DOT`]?.providers > 0 && before[`${l.pubkey}|DED`]?.status === 'none');
+  const usdt = list.find((l) => l.asset === 'USDT' && l.kind === 'holder' && before[`${l.pubkey}|USDT`]?.status === 'Liquid'
+    && before[`${l.pubkey}|USDT`].balance > 0n);
+  assert(ded && usdt, 'negative-run candidates found');
+  const acc = (await api.query.assets.account(ASSET_ID.USDT, usdt.pubkey)).unwrap().toJSON();
+  await drv.set([[api.query.system.account, [ded.pubkey], null],
+    [api.query.assets.account, [ASSET_ID.USDT, usdt.pubkey], { ...acc, status: 'Blocked' }]]);
+  return { reaped_ded: ded, blocked_usdt: usdt };
+}
+
+async function main() {
+  const args = parseArgs();
+  const dir = args['call-dir'];
+  const mode = args.mode ?? 'whitelisted';
+  const stopAfter = args['stop-after'];
+  const m = readJson(`${dir}/manifest.json`);
+  const C = readFileSync(`${dir}/call.hex`, 'utf8').trim();
+  const list = readList(dir).filter((l) => l.kind !== 'sweep');
+  const out = `${dir}/rehearsal-${mode}`;
+  const run = { mode, call: m.call, heads: m.heads, started: new Date().toISOString(), steps: [], notes: [] };
+  const step = (name, data) => { run.steps.push({ name, ...data }); log(name, JSON.stringify(data, (_, x) => (typeof x === 'bigint' ? x.toString() : x)).slice(0, 300)); };
+  const t0 = Date.now();
+
+  const forks = await startForks(m.heads);
+  const { ahApi: api, relayApi } = forks;
+  try {
+    const L0 = (await api.query.parachainSystem.lastRelayChainBlockNumber()).toNumber();
+    const ah = new Driver('asset_hub', api, forks.ah.chain, L0);
+    const relay = new Driver('relay', relayApi, forks.relay.chain, null);
+    step('forks', { ah: m.heads.asset_hub.number, relay: m.heads.relay.number, relay_number_seen_by_ah: L0, incomplete_since: (await api.query.scheduler.incompleteSince()).toJSON() });
+
+    // Balances before (this also warms the fork's storage cache for every recipient).
+    const returns = (m.returns ?? []).flatMap((r) => [`${r.to_pubkey}|${r.id}`, `${hex(ACCOUNTS.sibling)}|${r.id}`]);
+    const pairs = [...new Set(list.map((l) => `${l.pubkey}|${l.asset}`)), ...['DOT', 'USDT', 'USDC', 'DED', 'PINK'].flatMap((s) => [`${hex(ACCOUNTS.multisig)}|${s}`, `${hex(ACCOUNTS.sibling)}|${s}`]), ...returns]
+      .filter((v, i, a) => a.indexOf(v) === i).map((k) => k.split('|'));
+    // DOT state of every account is needed for the negative run's candidate choice.
+    const allPairs = [...pairs, ...[...new Set(list.map((l) => l.pubkey))].map((p) => [p, 'DOT'])].filter((v, i, a) => a.findIndex((x) => x[0] === v[0] && x[1] === v[1]) === i);
+    const before = await balancesAt(api, m.heads.asset_hub.hash, allPairs);
+    const relayBefore = await relayState(relayApi, m.heads.relay.hash);
+    const legBefore = await legState(relayApi, m.heads.relay.hash, m.relay.follow_up.call_hex);
+    const ids = m.asset_hub.asset_ids;
+    const siblingBefore = await siblingState(api, m.heads.asset_hub.hash, ids);
+    step('balances before', { pairs: allPairs.length, sibling_asset_accounts: siblingBefore.asset_accounts.length, seconds: (Date.now() - t0) / 1000 });
+
+    await ah.set([[api.query.system.account, [DEV], devAccount(DEV_FUNDS)]]);
+    const noted = await signed(ah, 'preimage.notePreimage', [[DEV, api.tx.preimage.notePreimage(C)]]);
+    const holds = (await api.query.balances.holds(DEV)).toJSON();
+    const devAfter = (await api.query.system.account(DEV)).toJSON();
+    step('preimage noted', { block: noted.number, holds, preimage_status: (await api.query.preimage.requestStatusFor(m.call.hash)).toJSON(),
+      noted_event: noted.events.some((e) => e.event === 'Preimage.Noted' && e.data[0] === m.call.hash), dev_reserved: devAfter.data.reserved });
+    if (stopAfter === 'preimage') return;
+
+    const whitelisted = mode !== 'root';
+    const deferred = mode === 'deferred';
+    // The Fellowship's whitelist_call, run through the agenda with its XCM origin.
+    const fellowshipWhitelists = async (label) => {
+      const wl = await ah.run(label, [{ origin: FELLOWSHIP_ORIGIN, call: api.tx.whitelist.whitelistCall(m.call.hash) }]);
+      const disp = wl.events.find((e) => e.event === 'Scheduler.Dispatched');
+      step('whitelisted', { block: wl.number, now: wl.now, dispatched: disp?.data, error: disp?.error ?? null,
+        call_whitelisted: wl.events.some((e) => e.event === 'Whitelist.CallWhitelisted' && e.data[0] === m.call.hash),
+        stored: (await api.query.whitelist.whitelistedCall(m.call.hash)).isSome });
+    };
+    if (whitelisted && !deferred) await fellowshipWhitelists('whitelist.whitelistCall by the Fellowship origin');
+    const w = m.wrappers[whitelisted ? 'whitelisted' : 'root'];
+    const submitTx = api.tx(api.createType('Call', w.submit.hex));
+    const index = (await api.query.referenda.referendumCount()).toNumber();
+    const sub = await signed(ah, 'referenda.submit + placeDecisionDeposit', [[DEV, submitTx], [DEV, api.tx.referenda.placeDecisionDeposit(index)]]);
+    const info = (await api.query.referenda.referendumInfoFor(index)).unwrap().asOngoing.toJSON();
+    step('submitted', { block: sub.number, index, track: info.track, origin: info.origin, proposal: info.proposal, enactment: info.enactment,
+      decision_deposit: info.decisionDeposit, events: sub.events.filter((e) => e.event.startsWith('Referenda.')).map((e) => e.event) });
+    if (stopAfter === 'submit') return;
+
+    const confirmed = await pass(ah, index, w.track);
+    const enact = confirmed.scheduled.find(([when]) => when >= confirmed.now + w.min_enactment);
+    assert(enact, 'enactment scheduled after the minimum enactment period');
+    step('confirmed', { ...confirmed, enactment: enact });
+    let when = enact[0];
+    if (mode === 'root') {
+      const moved = await moveTask(ah, enact, ah.now + 1);
+      run.notes.push(`Root track: the enactment task was moved from relay block ${moved.from[0]} to ${moved.to[0]} in the agenda (the 14,400-block wait was skipped); the scheduler dispatched it.`);
+      step('enactment moved', moved);
+      when = moved.to[0];
+    }
+    while (ah.now < when) await ah.block('waiting for enactment');
+    if (mode === 'negative') step('negative: lines broken just before enactment', await breakTwo(ah, list, before));
+
+    // Enactment, then one block per scheduled part.
+    const en = await ah.block('enactment');
+    assert(en.now === when, `enactment serviced at ${en.now}`);
+    let dispatch = { block: en, when: en.now };   // the block in which C itself ran, and the relay number it saw
+    if (deferred) dispatch = await deferredDispatch(ah, m, en, siblingBefore, fellowshipWhitelists, step);
+    const parts = dispatch.block.events.filter((e) => e.event === 'Scheduler.Scheduled').map((e) => e.data).filter(([w2]) => w2 > dispatch.when);
+    step('enacted', { block: en.number, now: en.now, dispatch_block: dispatch.block.number, dispatch_when: dispatch.when, parts,
+      events: en.events.filter((e) => KEEP.test(e.event)).map((e) => [e.event, e.error ?? null]) });
+    await new Promise((r) => setTimeout(r, 3000));   // the UMP subscription hands the message to the relay pool
+    const rb = await relay.block('relay: UMP from Asset Hub');
+    step('relay block', { block: rb.number, events: rb.events.filter((e) => KEEP.test(e.event)).map((e) => [e.event, e.data, e.error ?? null]) });
+    const last = Math.max(...parts.map(([w2]) => w2), dispatch.when);
+    while (ah.now < last + 1) await ah.block('parts');
+    const rb2 = await relay.block('relay: next block');
+
+    const head = (await api.rpc.chain.getHeader()).hash.toHex();
+    const after = await balancesAt(api, head, allPairs);
+    const relayAfter = await relayState(relayApi, rb2.hash);
+    Object.assign(run, { ump: forks.ump, referendum: index, enactment_when: when, dispatch_when: dispatch.when, dispatch_block: dispatch.block.number,
+      parts_scheduled: parts, before, after, sibling_before: siblingBefore, sibling_after: await siblingState(api, head, ids),
+      relay_before: relayBefore, relay_after: relayAfter, relay_leg_before: legBefore, relay_leg_block: rb.number,
+      relay_leg_balance_events: rb.events.filter((e) => e.event.startsWith('Balances.')).map((e) => ({ event: e.event, data: e.data })),
+      ah_blocks: ah.blocks, relay_blocks: relay.blocks, relay_leg: {} });
+    // The clean-up on the relay (relayleg.mjs): two session changes, then the clean-up's block.
+    await followUpPhase(relay, rb.hash, m.relay.follow_up.call_hex, mode === 'negative', step, run.relay_leg);
+    run.relay_final = await relayState(relayApi, run.relay_leg.final.hash);
+    run.seconds = (Date.now() - t0) / 1000;
+    step('done', { seconds: run.seconds });
+  } finally {
+    run.finished = new Date().toISOString();
+    writeOut(`${out}/run.json`, json(run));
+    await stopForks(forks);
+  }
+}
+
+main().then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,51 @@
+{
+ "preimage": {
+  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+  "len": 52901,
+  "deposit_note": "measured on the fork (Balances.Holds of the noter); preimage deposit constants are not in metadata"
+ },
+ "whitelisted": {
+  "track": 1,
+  "min_enactment": 100,
+  "weight_witness": {
+   "refTime": "1149378864",
+   "proofSize": "315250"
+  },
+  "weight_witness_headroom": 2,
+  "decision_deposit": "100000000000000",
+  "dispatch_whitelisted_call": {
+   "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
+   "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+   "len": 47
+  },
+  "enactment_weight": {
+   "refTime": "1475907281",
+   "proofSize": "371998"
+  },
+  "submit": {
+   "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
+   "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+   "len": 58
+  },
+  "fellowship_whitelist_call": {
+   "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
+   "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+   "len": 34
+  }
+ },
+ "root": {
+  "track": 0,
+  "min_enactment": 14400,
+  "decision_deposit": "1000000000000000",
+  "enactment_weight": {
+   "refTime": "574689432",
+   "proofSize": "157625"
+  },
+  "submit": {
+   "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
+   "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+   "len": 46
+  }
+ },
+ "submission_deposit": "100000000000"
+}

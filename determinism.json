@@ -1,0 +1,75 @@
+{
+ "a": "out/call-13667676",
+ "b": "out/call-13667676-rebuild",
+ "snapshot_b": "rebuild/call-13667676/pdex-snapshot.json",
+ "same": true,
+ "files": [
+  {
+   "file": "call.hex",
+   "a": "c69db74bea0ef779f61ef0fea33e2e02997242e6247cdc5526a1609dbf356a80",
+   "b": "c69db74bea0ef779f61ef0fea33e2e02997242e6247cdc5526a1609dbf356a80",
+   "same": true
+  },
+  {
+   "file": "hashes.json",
+   "a": "c83f73bd84974e1500701dad45575009cb893d3aed010227837e8569499189b6",
+   "b": "c83f73bd84974e1500701dad45575009cb893d3aed010227837e8569499189b6",
+   "same": true
+  },
+  {
+   "file": "list.csv",
+   "a": "a7b8fed133c2e40eb3ed3d0e8ed64cc09f25ff1e78a637845d2585b41b06acf1",
+   "b": "a7b8fed133c2e40eb3ed3d0e8ed64cc09f25ff1e78a637845d2585b41b06acf1",
+   "same": true
+  },
+  {
+   "file": "manifest.json",
+   "a": "e0c799f068ed70fef290ed2306a384cfa20a1312e8cbd3534a0b20e8fb00626d",
+   "b": "e0c799f068ed70fef290ed2306a384cfa20a1312e8cbd3534a0b20e8fb00626d",
+   "same": true
+  },
+  {
+   "file": "part-1.hex",
+   "a": "c2816e391b030738b33afad93ee22942a9b5b48484a28e8853a43b295a9fa80c",
+   "b": "c2816e391b030738b33afad93ee22942a9b5b48484a28e8853a43b295a9fa80c",
+   "same": true
+  },
+  {
+   "file": "part-2.hex",
+   "a": "d25a8ae1377b5efc30b495a7b4346dea235a8b98dc74d9ae0248f8afe1373941",
+   "b": "d25a8ae1377b5efc30b495a7b4346dea235a8b98dc74d9ae0248f8afe1373941",
+   "same": true
+  },
+  {
+   "file": "part-3.hex",
+   "a": "29c469cb8fbac25dfd9ddf0de8b5cbae2fa482c4b748e7da234aa80584bbc59e",
+   "b": "29c469cb8fbac25dfd9ddf0de8b5cbae2fa482c4b748e7da234aa80584bbc59e",
+   "same": true
+  },
+  {
+   "file": "relay-call.hex",
+   "a": "7510c0d8a118a108ac8d2c459a9f7796077b034a2669e3d7ff31fc7876fa59fc",
+   "b": "7510c0d8a118a108ac8d2c459a9f7796077b034a2669e3d7ff31fc7876fa59fc",
+   "same": true
+  },
+  {
+   "file": "relay-follow-up.hex",
+   "a": "9100b27a94ca9f74f9e08e8b5dc0b702cffdf3c4250455959dfb801778654858",
+   "b": "9100b27a94ca9f74f9e08e8b5dc0b702cffdf3c4250455959dfb801778654858",
+   "same": true
+  },
+  {
+   "file": "wrappers.json",
+   "a": "c510cad519d7b2554713a509f05e762678fcae1ce868637a1d06e346ccc51bf7",
+   "b": "c510cad519d7b2554713a509f05e762678fcae1ce868637a1d06e346ccc51bf7",
+   "same": true
+  },
+  {
+   "file": "pdex-snapshot.json",
+   "a": "28ac7d3b0c91703a1330d044f3d5ce1cfca7b246f58c15757f16740f07c5aca7",
+   "b": "28ac7d3b0c91703a1330d044f3d5ce1cfca7b246f58c15757f16740f07c5aca7",
+   "same": true
+  }
+ ],
+ "only_in_b": []
+}

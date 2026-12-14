@@ -1,0 +1,14 @@
+<!-- Copyright (C) 2026 The Polkadex Authors. -->
+# Para 2040 referendum call: build and fork rehearsal
+
+List at Polkadex #13667676 (2026-12-14 06:42:12 UTC, spec 394). Forks: Asset Hub #24381849 (spec 2007001), relay #34301381 (spec 2007001).
+Call C: 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420, 52901 bytes, declared weight ref_time 574689432 proof_size 157625.
+
+## Runs
+
+| Run | Gates | Referendum | Seconds |
+|---|---|---|---|
+| whitelisted | 41/41 | 1981 | 1528 |
+| root | 39/39 | 1981 | 337 |
+| negative | 42/42 | 1981 | 623 |
+| deferred | 46/46 | 1981 | 650 |
