@@ -1,0 +1,9 @@
+Heads: Polkadex #13667676 (2026-12-14 06:42:12 UTC), Asset Hub #24381849 spec 2007001, relay #34301381 spec 2007001.
+C 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c (53017 bytes); relay call 0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d (353 bytes); clean-up 0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3 (6 bytes), task 0x068d9b… at +14401, 24 retries every 600.
+Whitelisted Caller proposal 0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1 (47 bytes), witness 2x C; whitelist_call 0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1 (34 bytes); Root submit 0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be (46 bytes).
+Parts: 1 at +1: 35781 bytes 0x45ea54… proof 49.95%; 2 at +2: 16465 bytes 0x8a281a… proof 29.01%; 3 at +12: 301 bytes 0x0069a0… proof 0.45%.
+Relay leg: sweeps 839.5850000000 DOT to the multisig on Asset Hub: +839.5443782414 there, +0 on the relay; fees 0.0406217586 (relay 0.0398000000, Asset Hub 0.0008217586); para account and manager reaped; clean-up moves 0. C sweeps the manager's 0.2284645348 DOT on Asset Hub, which keeps 0.0100000000. Smoke: 18/18.
+Gates: whitelisted 49/49, deferred 54/54, root 47/47, negative 50/50, spent 47/47.
+Determinism: byte-identical (11 files incl. snapshot).
+Against #13667676: DOT 489->489 lines, paid +0.0000000000, multisig +0.0000000000; USDT 583->583 lines, paid +0.000000, multisig +0.000000; USDC 2->2 lines, paid +0.000000, multisig +0.000000; DED 144->144 lines, paid +0.0000000000, multisig +0.0000000000; PINK 55->55 lines, paid +0.0000000000, multisig +0.0000000000.
+Diff: against 0x460046… 0 changed lines, all explained.

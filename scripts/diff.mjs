@@ -4,7 +4,8 @@
 // Usage: node diff.mjs --old out/call-<earlier block>[,<another earlier build>] --new out/call-<block>
 // Writes <new>/DIFF.md (one section per earlier build) and <new>/diff.json (the first comparison at the top level, all
 // of them under comparisons); exits 2 when a change is left unexplained.
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { ASSETS, ASSET_ID, ENDPOINTS, connect, json, parseArgs, parseUnits, readJson, ss58, units, writeOut } from './lib.mjs';
 
 const DEC = { DOT: 10, USDT: 6, USDC: 6, DED: 10, PINK: 10 };
@@ -97,7 +98,7 @@ async function main() {
   writeOut(`${N.dir}/diff.json`, json({ ...all[0].data, comparisons: all.map((c) => c.data) }));
   writeOut(`${N.dir}/DIFF.md`, md.join('\n'));
   const unexplained = all.flatMap((c) => c.data.unexplained);
-  console.log(all.map((c) => `diff against ${c.data.old_call.hash.slice(0, 10)}: ${c.data.rows.length} changed lines, ${c.data.unexplained.length} unexplained`).join('; ')
+  console.log(all.map((c) => `diff against ${c.data.old_call.hash.slice(0, 10)}: ${c.data.rows.length} changed lines, files changed: ${c.data.files.changed.join(' ') || 'none'}, ${c.data.unexplained.length} unexplained`).join('; ')
     + (unexplained.length ? `: ${unexplained.join('; ')}` : ''));
   process.exit(unexplained.length ? 2 : 0);
 }
@@ -137,18 +138,45 @@ async function compare(O, N) {
     ...per.filter((p) => !p.reconciles).map((p) => `${p.asset}: totals do not reconcile`),
     ...per.filter((p) => p.supply.old !== p.supply.new).map((p) => `${p.asset}: Polkadex supply ${units(p.supply.old, 12)} -> ${units(p.supply.new, 12)} (a burn or withdrawal since #${O.s.block})`),
     ...per.filter((p) => p.totals.held.old !== p.totals.held.new).map((p) => `${p.asset}: the sibling's holding on Asset Hub moved ${fmt(p.asset, p.totals.held.new - p.totals.held.old)}`)];
+  const files = fileChange(O, N);
+  unexplained.push(...files.unexplained);
   const sweepsOld = O.m.parts.at(-1).sweeps;
   const sweepsNew = N.m.parts.at(-1).sweeps;
-  return { data: { old: O.m.heads, new: N.m.heads, old_call: O.m.call, new_call: N.m.call, per, rows, unexplained, sweeps: { old: sweepsOld, new: sweepsNew } },
-    markdown: markdown(O, N, per, rows, unexplained, sweepsOld, sweepsNew) };
+  return { data: { old: O.m.heads, new: N.m.heads, old_call: O.m.call, new_call: N.m.call, per, rows, files, unexplained, sweeps: { old: sweepsOld, new: sweepsNew } },
+    markdown: markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew) };
 }
 
-// The relay leg against an earlier build: what the relay call does, its hash, and what the multisig receives. Three
+// The build files against an earlier build, by sha256. Built at the same heads from the same Polkadex snapshot, the
+// list, the parts and the clean-up task may not change at all, the relay call only with a change of the relay leg's
+// design, C only with the relay call or a part, and the wrappers and hashes only with C or the relay call.
+function fileChange(O, N) {
+  const sha = (p) => (existsSync(p) ? createHash('sha256').update(readFileSync(p)).digest('hex') : null);
+  const names = (X) => ['list.csv', ...X.m.parts.map((p) => `part-${p.part}.hex`), 'relay-follow-up.hex', 'relay-call.hex', 'call.hex', 'wrappers.json', 'hashes.json'];
+  const all = [...new Set([...names(O), ...names(N)])];
+  const changed = all.filter((f) => sha(`${O.dir}/${f}`) === null || sha(`${O.dir}/${f}`) !== sha(`${N.dir}/${f}`));
+  const same_inputs = JSON.stringify(O.m.heads) === JSON.stringify(N.m.heads) && sha(`${O.dir}/pdex-snapshot.json`) === sha(`${N.dir}/pdex-snapshot.json`);
+  const design = (X) => [X.m.relay.destination ?? 'relay_multisig', X.m.relay.deposit_moves ?? '', X.m.relay.follow_up?.call_hash ?? ''].join('|');
+  const has = (f) => changed.includes(f);
+  const offsets = (X) => X.m.parts.map((p) => p.after).join();
+  const unexplained = !same_inputs ? [] : [
+    ...changed.filter((f) => f === 'list.csv' || f === 'relay-follow-up.hex' || /^part-\d+\.hex$/.test(f)).map((f) => `${f} changed at the same heads and from the same snapshot`),
+    ...(has('relay-call.hex') && design(O) === design(N) ? ['relay-call.hex changed at the same heads with the same relay leg design'] : []),
+    ...(has('call.hex') && !has('relay-call.hex') && !changed.some((f) => f.startsWith('part-')) && offsets(O) === offsets(N) ? ['call.hex changed with the same relay call, parts and offsets'] : []),
+    ...(has('wrappers.json') && !has('call.hex') ? ['wrappers.json changed with the same C'] : []),
+    ...(has('hashes.json') && !has('call.hex') && !has('relay-call.hex') ? ['hashes.json changed with the same C and relay call'] : [])];
+  return { same_inputs, same: all.filter((f) => !changed.includes(f)), changed, unexplained };
+}
+
+// The relay leg against an earlier build: what the relay call does, its hash, and what the multisig receives. Five
 // designs so far: the deposit transferred in the relay leg (6 Dec), the deposit moved by a day-later follow-up (12 Dec,
-// option A), and the deposit force-unreserved and moved in the relay leg with a day-later clean-up (14 Dec).
+// option A), the deposit force-unreserved and moved in the relay leg with a day-later clean-up (14 Dec), the same
+// leg teleporting the DOT to the multisig on Asset Hub instead (14 Dec, RELAY_DOT_DESTINATION), and the same leg
+// sweeping everything on the relay, the manager's own DOT included, to the multisig on Asset Hub in one teleport whose
+// fees come out of the DOT, with C sweeping the manager's DOT on Asset Hub too (14 Dec, asset_hub_sweep).
 function relayChange(O, N) {
   const [o, n] = [O.m.relay, N.m.relay];
-  const L = [`- Relay call: ${o.call_hash} (${o.call_hex_len} bytes) -> ${n.call_hash} (${n.call_hex_len} bytes); deposit ${o.deposit} -> ${n.deposit} DOT, HRMP ${o.num_inbound}/${o.num_outbound} -> ${n.num_inbound}/${n.num_outbound}, multisig receives ${o.expected_multisig} -> ${n.expected_multisig} DOT on the relay.`];
+  const gets = (x) => `${x.expected_multisig} DOT on the relay${x.teleport ? ` and ${x.teleport.expected_multisig_asset_hub} DOT on Asset Hub` : ''}${x.sweep ? ` and ${x.sweep.to_multisig_dot} DOT on Asset Hub` : ''}`;
+  const L = [`- Relay call: ${o.call_hash} (${o.call_hex_len} bytes) -> ${n.call_hash} (${n.call_hex_len} bytes); deposit ${o.deposit} -> ${n.deposit} DOT, HRMP ${o.num_inbound}/${o.num_outbound} -> ${n.num_inbound}/${n.num_outbound}, multisig receives ${gets(o)} -> ${gets(n)}.`];
   const f = n.follow_up;
   const of = o.follow_up;
   if (f && !of) {
@@ -159,8 +187,25 @@ function relayChange(O, N) {
   } else if (f && of && of.call_hash !== f.call_hash) {
     L.push(`- Relay task: ${of.call_hash} -> ${f.call_hash}.`);
   }
+  const t = n.teleport;
+  if (t && !o.teleport) {
+    L.push(`- Relay leg: the DOT now goes to the Council multisig on Asset Hub by teleport, instead of to the multisig on the relay (decided 14 Dec, as none of the council signers holds DOT on the relay; the setting is RELAY_DOT_DESTINATION, ${N.m.relay_dot_destination.setting}, at the top of build.mjs). The para account's \`balances.transfer_all\` to the multisig becomes \`xcm_pallet.limited_teleport_assets\` of ${t.para_account.teleported} DOT to the multisig's 32 bytes on Asset Hub (para 1000), and the manager's \`balances.transfer_keep_alive\` of the ${n.deposit} DOT deposit becomes a teleport of ${t.manager.teleported} DOT, the deposit less a ${t.margin} DOT margin. Each sender keeps that margin because the relay takes its delivery fee after the teleported DOT, and the para account also keeps the ${t.relay_ed} DOT existential deposit. \`hrmp.force_clean_hrmp\`, \`registrar.deregister\`, \`balances.force_unreserve\` and the clean-up task are unchanged.`);
+    L.push(`- What the multisig receives: ${t.expected_multisig_asset_hub} DOT on Asset Hub (the ${t.teleported_total} DOT teleported, less ${t.fees.asset_hub_execution.join(' and ')} DOT of Asset Hub execution fees) and nothing on the relay, against ${o.expected_multisig} DOT on the relay before. The relay delivery fees are ${t.fees.relay_delivery.join(' and ')} DOT, ${t.fees_total} DOT of fees in all. On the relay the para account keeps ${t.left_on_relay.para_account} DOT and the manager ${t.left_on_relay.manager_over_its_own} DOT over its own; before, the para account was emptied and the manager kept exactly its own.`);
+  }
+  const sw = n.sweep;
+  if (sw && !o.sweep) {
+    L.push(`- Relay leg: everything the para account and the manager hold on the relay now goes to the Council multisig on Asset Hub in one teleport, and both accounts are reaped (decided 14 Dec; the setting is RELAY_DOT_DESTINATION, ${N.m.relay_dot_destination.setting}, at the top of build.mjs). ${o.teleport ? 'The two `xcm_pallet.limited_teleport_assets`, each keeping a margin on the relay for its delivery fee, are replaced' : 'The para account\'s `balances.transfer_all` to the multisig and the manager\'s `balances.transfer_keep_alive` of the deposit are replaced'} by two steps after \`balances.force_unreserve\` of the ${n.deposit} DOT deposit: \`utility.${n.dispatch_as}\` from the manager with \`balances.transfer_all\` (keep_alive false) of all it holds to the para account, then \`utility.${n.dispatch_as}\` from the para account with \`xcm_pallet.execute\` of one XCM program (WithdrawAsset, then InitiateTeleport to Asset Hub with BuyExecution and DepositAsset to the multisig; no PayFees, so the fees come out of the DOT itself). The program sweeps ${sw.amount_dot} DOT: the para account's ${sw.para_account_before} DOT and the deposit, which only Root can move, and the manager's own ${sw.manager_own_free_dot} DOT, the relay existential deposit, which the manager cannot move while the deposit is reserved. The \`batch_all\` still has seven calls; the deregister, the HRMP clean-up and the scheduled clean-up with its retries are unchanged.`);
+    L.push(`- What the multisig receives from the relay leg: ${sw.to_multisig_dot} DOT on Asset Hub and nothing on the relay, against ${o.teleport ? `${o.teleport.expected_multisig_asset_hub} DOT on Asset Hub` : `${o.expected_multisig} DOT on the relay`} before. Fees: relay delivery ${sw.relay_delivery_fee_dot} and Asset Hub execution ${sw.asset_hub_fee_dot} DOT, ${sw.fees_total_dot} DOT in all. Nothing stays on the relay${o.teleport ? '' : `, where the manager kept its own ${sw.manager_own_free_dot} DOT before`}.`);
+  }
+  const g = N.m.asset_hub_manager_sweep;
+  const addsMgr = !!g && !O.m.asset_hub_manager_sweep;
+  if (addsMgr) {
+    const sameParts = O.m.parts.map((p) => p.call_hash).join() === N.m.parts.map((p) => p.call_hash).join();
+    L.push(`- C gains a third item, the one added step on Asset Hub: after the scheduling of the parts and the XCM to the relay, \`utility.dispatch_as\` from the manager (${g.manager}) with \`balances.transfer_all\` (keep_alive false) to the multisig. At the build head it moves ${g.moved} of the manager's ${g.free_at_head} DOT to the multisig, and the manager keeps ${g.keeps} DOT: ${g.keeps_why}. \`dispatch_as\` returns Ok whatever the transfer does, and \`force_batch\` runs every item, so a failure there reverts neither the payouts nor anything else.${sameParts ? ' The parts are byte-identical to the old build\'s, so no payout changes.' : ''}`);
+  }
   if (O.m.call.hash !== N.m.call.hash) {
     const why = [...(o.call_hash !== n.call_hash ? ['the XCM to the relay carries the new relay call'] : []),
+      ...(addsMgr ? ['C gains a third item, the manager\'s sweep on Asset Hub'] : []),
       ...(O.m.parts.map((p) => p.after).join() !== N.m.parts.map((p) => p.after).join() ? ['the parts are scheduled at other offsets'] : []),
       ...(O.m.parts.map((p) => p.call_hash).join() !== N.m.parts.map((p) => p.call_hash).join() ? ['the parts changed'] : [])];
     L.push(`- C: ${O.m.call.hash} (${O.m.call.len} bytes) -> ${N.m.call.hash} (${N.m.call.len} bytes)${why.length ? `: ${why.join('; ')}` : ''}.`);
@@ -185,7 +230,7 @@ function scheduleChange(O, N) {
   return L;
 }
 
-function markdown(O, N, per, rows, unexplained, sweepsOld, sweepsNew) {
+function markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew) {
   const samePart = N.m.parts.filter((p, i) => O.m.parts[i]?.call_hash === p.call_hash).map((p) => p.part);
   const head = (k, label) => `| ${label} | #${O.m.heads[k].number} spec ${O.m.heads[k].spec} | #${N.m.heads[k].number} spec ${N.m.heads[k].spec} |`;
   const sgn = (sym, v) => `${v > 0n ? '+' : ''}${fmt(sym, v)}`;
@@ -207,6 +252,7 @@ function markdown(O, N, per, rows, unexplained, sweepsOld, sweepsNew) {
       ...rows.map((r) => `| ${r.address} | ${r.asset} | ${r.kind} | ${r.old === null ? '-' : fmt(r.asset, r.old)} | ${r.new === null ? '-' : fmt(r.asset, r.new)} | ${sgn(r.asset, r.delta)} | ${r.reason ?? 'UNEXPLAINED'} |`)]
       : [`None: every line pays the same account the same amount as in the old build.${samePart.length ? ` Part${samePart.length > 1 ? 's' : ''} ${samePart.length > 1 ? `${samePart.slice(0, -1).join(', ')} and ${samePart.at(-1)}` : samePart[0]} ${samePart.length > 1 ? 'have' : 'has'} the same hash as in the old build.` : ''}`]), '',
     '### Other changes', '',
+    `- Files${files.same_inputs ? ' (same heads, same Polkadex snapshot)' : ''}: ${files.changed.length ? `changed ${files.changed.join(', ')}` : 'none changed'}; byte-identical ${files.same.join(', ') || 'none'}.`,
     ...(sweepsOld !== sweepsNew ? [`- Sweep part: ${sweepsOld} -> ${sweepsNew} transfer_all calls. The added one, before the last DOT sweep, closes the last asset account the old build left in the sibling (the 6 Dec open point), so the sibling has no consumer left and the last DOT transfer_all reaps it. The 0.0100000000 DOT existential deposit that stayed in the sibling now reaches the multisig.`] : []),
     ...((O.m.late_withdrawal_payee?.decision ?? '') !== (N.m.late_withdrawal_payee?.decision ?? '') ? ['- Late withdrawal: the payee is unchanged (14QvqdDw…); its note now reads decided instead of provisional.'] : []),
     ...['asset_hub', 'relay'].filter((k) => O.m.heads[k].spec !== N.m.heads[k].spec).map((k) => `- ${k === 'asset_hub' ? 'Asset Hub' : 'Relay'} runtime upgraded from spec ${O.m.heads[k].spec} to ${N.m.heads[k].spec} between the heads; weights and checks are taken at the new head.`),

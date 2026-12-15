@@ -22,6 +22,7 @@ This build is pinned to Polkadex #13667676, Asset Hub #24381849 and relay #34301
 | determinism.json | The second build from a separately fetched snapshot, compared file by file |
 | summary.json | The build in short: the call, the heads, the rehearsal runs |
 | rehearsal-*.md, rehearsal-*/ | The fork rehearsal of each path, with its run and verdict |
+| variant-b/ | The relay leg run alone on fresh forks before the rehearsals, as a smoke test |
 | run-logs/ | The logs of the build and rehearsal runs |
 | scripts/ | The scripts that built and rehearsed the call |
 
@@ -33,6 +34,8 @@ sha256sum -c SHA256SUMS
 
 ## Rebuild and rehearse
 
-You need Python 3 with substrate-interface, and Node 22. In scripts/, run `npm ci`, then the three steps under "How to reproduce" in REVIEW.md from that folder. The scripts write to scripts/out/call-13667676/, so compare that folder with the files here. snapshot_pdex.py also reads scripts/out/late-deposits.json, whose sha256 is recorded in pdex-snapshot.json.
+You need Python 3 with substrate-interface, and Node 22. In scripts/, run `npm ci`, then the four steps under "How to reproduce" in REVIEW.md from that folder. The scripts write to scripts/out/call-13667676/, so compare that folder with the files here. snapshot_pdex.py also reads scripts/out/late-deposits.json, whose sha256 is recorded in pdex-snapshot.json.
 
 Copyright (C) 2026 The Polkadex Authors.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.

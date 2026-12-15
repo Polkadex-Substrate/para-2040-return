@@ -1,9 +1,10 @@
 // Copyright (C) 2026 The Polkadex Authors.
 // Judges one rehearsal run: PASS or FAIL per gate, from the run's events, balances and relay state.
-// Usage: node verdict.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred
+// Usage: node verdict.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred|spent
 // Writes <call-dir>/rehearsal-<mode>/verdict.json and <call-dir>/rehearsal-<mode>-<ah block>.md; exit 0 only on all PASS.
 import { readFileSync } from 'node:fs';
 import { ACCOUNTS, ASSETS, hex, json, parseArgs, readJson, units, writeOut } from './lib.mjs';
+import { sweepGates, teleportGates } from './relayleg.mjs';
 
 const RC_DAY = 14_400;   // relay blocks per day (6 s blocks)
 
@@ -86,7 +87,7 @@ function deltaGates(run, m, list, extra) {
   const ms = hex(ACCOUNTS.multisig);
   const msBad = ASSETS.map(([s]) => [s, BigInt(m.multisig_expected[s].units) + (extra.multisigAdd[s] ?? 0n), val(run.after, `${ms}|${s}`) - val(run.before, `${ms}|${s}`)])
     .filter(([, w, g]) => w !== g);
-  gates.push([`multisig deltas equal the expected sweep (${ASSETS.map(([s]) => `${s} ${units(BigInt(m.multisig_expected[s].units) + (extra.multisigAdd[s] ?? 0n), DEC[s])}`).join(', ')})`,
+  gates.push([`multisig deltas equal the expected sweep${extra.teleport ? `, DOT with the ${/DOT/.test(extra.teleport) ? extra.teleport : `${extra.teleport} DOT the relay leg teleports to it`}` : ''} (${ASSETS.map(([s]) => `${s} ${units(BigInt(m.multisig_expected[s].units) + (extra.multisigAdd[s] ?? 0n), DEC[s])}`).join(', ')})`,
     msBad.length === 0, msBad.map(([s, w, g]) => `${s}: want ${units(w, DEC[s])} got ${units(g, DEC[s])}`).join('; ')]);
   return gates;
 }
@@ -123,9 +124,32 @@ const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
 const free = (x) => BigInt(x?.data?.free ?? 0);
 const reserved = (x) => BigInt(x?.data?.reserved ?? 0);
 
+// The manager's DOT on Asset Hub: C's third item, utility.dispatch_as of transfer_all to the multisig, ran in C's block
+// (Utility.DispatchedAs), and the manager's free DOT went from what it held before C to what pallet-balances keeps (the
+// existential deposit while its other asset accounts keep it open). In the spent run the baseline is the manager's
+// account as the override left it (the spent step's record, read after the override): it is already at that floor,
+// so nothing moves.
+function managerAhGate(run, g, dispatchBlock, spent) {
+  const da = (dispatchBlock?.events ?? []).filter((e) => e.event === 'Utility.DispatchedAs');
+  const override = spent ? run.steps.find((x) => x.name.startsWith('spent'))?.asset_hub : null;
+  const base = spent ? override?.after : run.ah_manager?.before_c;
+  const b = BigInt(base?.data?.free ?? -1);
+  const e = BigInt(run.ah_manager?.end?.data?.free ?? -1);
+  const keeps = BigInt(g.keeps_planck);
+  const moved = spent ? 0n : BigInt(g.moved_planck);
+  const atFloor = !spent || (b === BigInt(override?.existential_deposit ?? -2) && BigInt(run.ah_manager?.before_c?.data?.free ?? -1) === b);
+  return [`Asset Hub: C's utility.dispatch_as(manager, balances.transfer_all(multisig)) ran (Utility.DispatchedAs) and moved ${units(moved, 10)} DOT to the multisig${spent ? ', the manager being at its floor after the override' : ''}; the manager keeps ${units(keeps, 10)} DOT (the existential deposit: its other asset accounts keep the account open)`,
+    da.length === 1 && b - e === moved && e === keeps && atFloor,
+    `${da.map((x) => JSON.stringify(x.data)).join('; ') || 'no Utility.DispatchedAs'}; manager free ${units(b, 10)} -> ${units(e, 10)}${spent ? ` (override ${units(BigInt(override?.before?.data?.free ?? 0), 10)} -> ${units(b, 10)} before enactment)` : ''}`];
+}
+
 // The relay leg in its block: HRMP cleaned, 2040 deregistered and offboarding, the para account's DOT and the manager's
 // deposit at the multisig (the deposit moved once), the manager left with its free balance and nothing reserved, the
-// stale PendingRefunds entry, and one clean-up task with its retries.
+// stale PendingRefunds entry, and one clean-up task with its retries. With the teleport (relayleg.mjs teleportGates):
+// the two teleports, their fees and what stays with each sender, nothing at the multisig on the relay; then on Asset
+// Hub the two messages, each processed, and exactly the expected DOT at the multisig there. With the sweep
+// (relayleg.mjs sweepGates): the manager's DOT into the para account, the one teleport with its fees, both accounts
+// reaped; then on Asset Hub the one message and exactly the expected DOT at the multisig.
 function relayLegGates(run, m) {
   const ump = run.relay_blocks.find((b) => b.label === 'relay: UMP from Asset Hub');
   const evs = ump?.events ?? [];
@@ -147,18 +171,22 @@ function relayLegGates(run, m) {
   const unres = bal.filter((e) => e.event === 'Balances.Unreserved' && e.data[0] === ACCOUNTS.manager);
   const fromMgr = bal.filter((e) => e.event === 'Balances.Transfer' && e.data[0] === ACCOUNTS.manager);
   const toMs = bal.filter((e) => e.event === 'Balances.Transfer' && e.data[1] === ACCOUNTS.multisig);
+  const leg = { events: evs, balances: bal, before: b, after: a, dmp: run.teleport };
+  const teleport = r.teleport ? teleportGates(m, leg) : r.sweep ? sweepGates(m, leg) : null;
   return [
     ['relay: UMP message processed with success', processed.length > 0 && processed.every((e) => e.data[3] === true), JSON.stringify(processed.map((e) => e.data))],
     ['relay: HRMP ingress and egress indexes of 2040 empty', a.ingress.length === 0 && a.egress.length === 0, `ingress ${b.ingress.length}->${a.ingress.length}, egress ${b.egress.length}->${a.egress.length}`],
     ['relay: Registrar.Paras(2040) gone and Registrar.Deregistered fired; 2040 offboarding', a.registrar === null && evs.some((e) => e.event === 'Registrar.Deregistered') && a.lifecycle === 'OffboardingParathread', `lifecycle ${JSON.stringify(a.lifecycle)}`],
-    ['relay: para account 201 DOT moved', free(a.para_account) + reserved(a.para_account) === 0n && free(b.para_account) + reserved(b.para_account) === 2010000000000n,
-      `before ${units(free(b.para_account), 10)} free + ${units(reserved(b.para_account), 10)} reserved, after ${units(free(a.para_account) + reserved(a.para_account), 10)}`],
-    [`relay leg: Council multisig +${r.expected_multisig_relay_leg} DOT (the para account's DOT and the ${r.deposit} DOT deposit)`, msLeg === BigInt(r.expected_multisig_relay_leg_planck), `got +${units(msLeg, 10)}`],
-    [`relay leg: the deposit moved once: one Balances.Unreserved of ${r.deposit} DOT on the manager, one Balances.Transfer of ${r.deposit} DOT from the manager to the multisig, two transfers to the multisig in all`,
-      unres.length === 1 && BigInt(unres[0].data[1]) === deposit && fromMgr.length === 1 && fromMgr[0].data[1] === ACCOUNTS.multisig && BigInt(fromMgr[0].data[2]) === deposit && toMs.length === 2,
-      [...unres, ...toMs].map(show).join('; ').slice(0, 300)],
-    [`relay leg: the manager keeps its ${units(free(b.manager), 10)} DOT free and has nothing reserved`,
-      !!mgr && mgr.providers >= 1 && free(mgr) === free(b.manager) && reserved(mgr) === 0n, `free ${units(free(mgr), 10)}, reserved ${units(reserved(mgr), 10)} (before: ${units(free(b.manager), 10)} free, ${units(reserved(b.manager), 10)} reserved)`],
+    ...(teleport ? teleport.relay : [
+      ['relay: para account 201 DOT moved', free(a.para_account) + reserved(a.para_account) === 0n && free(b.para_account) + reserved(b.para_account) === 2010000000000n,
+        `before ${units(free(b.para_account), 10)} free + ${units(reserved(b.para_account), 10)} reserved, after ${units(free(a.para_account) + reserved(a.para_account), 10)}`],
+      [`relay leg: Council multisig +${r.expected_multisig_relay_leg} DOT (the para account's DOT and the ${r.deposit} DOT deposit)`, msLeg === BigInt(r.expected_multisig_relay_leg_planck), `got +${units(msLeg, 10)}`],
+      [`relay leg: the deposit moved once: one Balances.Unreserved of ${r.deposit} DOT on the manager, one Balances.Transfer of ${r.deposit} DOT from the manager to the multisig, two transfers to the multisig in all`,
+        unres.length === 1 && BigInt(unres[0].data[1]) === deposit && fromMgr.length === 1 && fromMgr[0].data[1] === ACCOUNTS.multisig && BigInt(fromMgr[0].data[2]) === deposit && toMs.length === 2,
+        [...unres, ...toMs].map(show).join('; ').slice(0, 300)],
+      [`relay leg: the manager keeps its ${units(free(b.manager), 10)} DOT free and has nothing reserved`,
+        !!mgr && mgr.providers >= 1 && free(mgr) === free(b.manager) && reserved(mgr) === 0n, `free ${units(free(mgr), 10)}, reserved ${units(reserved(mgr), 10)} (before: ${units(free(b.manager), 10)} free, ${units(reserved(b.manager), 10)} reserved)`],
+    ]),
     [`relay leg: Registrar.PendingRefunds(2040) records the manager and ${r.deposit} DOT, with nothing reserved behind it (stale until the clean-up)`,
       pr?.manager === ACCOUNTS.manager && BigInt(pr?.deposit ?? -1) === deposit && reserved(mgr) === 0n, JSON.stringify(pr)],
     [`relay leg: one task scheduled, at relay ${when} (relay leg block + ${f.after + 1}): named ${f.task_name.slice(0, 10)}…, Root, priority ${f.priority}, no period, the clean-up call inline`,
@@ -167,6 +195,7 @@ function relayLegGates(run, m) {
       `tasks ${JSON.stringify((s1.tasks ?? []).map((x) => [x.when, x.index, x.agenda_size]))}, new agenda blocks ${JSON.stringify(added)}`],
     [`relay leg: retries set on the task, ${f.retries} every ${f.retry_period} blocks`,
       same(t?.retry, { totalRetries: f.retries, remaining: f.retries, period: f.retry_period }) && same(retrySet, [[[t.when, t.index], f.task_name, f.retry_period, f.retries]]), JSON.stringify(t?.retry ?? null)],
+    ...(teleport ? teleport.assetHub : []),
   ];
 }
 
@@ -208,14 +237,30 @@ function followUpGates(run, m, negative) {
     fin.block === target && !!d && !d.error && d.data[2]?.ok !== undefined && d.data[1] === (negative ? null : f.task_name), d?.error ?? (d ? '' : 'no dispatch')]);
   gates.push(['clean-up: Registrar.PendingRefunds(2040) cleared, Registrar.Deregistered fired',
     fin.after?.pending_refund === null && fe.some((x) => x.event === 'Registrar.Deregistered'), JSON.stringify(fin.after?.pending_refund ?? '?')]);
-  gates.push(['clean-up: no DOT moved (the only balance event is an Unreserved of 0 on the manager); manager, multisig and para account unchanged; no task left',
+  gates.push([`clean-up: no DOT moved (${r.sweep ? 'no balance event but at most an Unreserved of 0 on the manager, which has no account left' : 'the only balance event is an Unreserved of 0 on the manager'}); manager, multisig and para account unchanged; no task left`,
     bal.length === zero.length && zero.length <= 1 && same(fin.after?.manager, fin.before?.manager) && same(fin.after?.multisig, fin.before?.multisig)
       && same(fin.after?.para_account, fin.before?.para_account) && (fin.after?.tasks ?? [null]).length === 0 && fin.after?.lookup === null,
     bal.map((x) => `${x.event} ${JSON.stringify(x.data)}`).join('; ').slice(0, 300)]);
-  gates.push([`relay: Council multisig +${r.expected_multisig} DOT in all, the deposit counted once`, free(run.relay_final?.multisig) - free(before.multisig) === BigInt(r.expected_multisig_planck),
-    `got +${units(free(run.relay_final?.multisig) - free(before.multisig), 10)}`]);
-  gates.push(['relay: the manager account is still alive with its 1 DOT and nothing reserved',
-    !!mgr && mgr.providers >= 1 && free(mgr) === free(before.manager) && reserved(mgr) === 0n, `free ${units(free(mgr), 10)}, reserved ${units(reserved(mgr), 10)}, providers ${mgr?.providers}`]);
+  const T = r.teleport;
+  if (r.sweep) {
+    const gone = (x) => !!x && Number(x.providers) === 0 && Number(x.consumers) === 0 && free(x) === 0n && reserved(x) === 0n;
+    gates.push(['relay: the Council multisig on the relay unchanged from the head to the end (it receives nothing there)', same(run.relay_final?.multisig, before.multisig),
+      `free ${units(free(before.multisig), 10)} -> ${units(free(run.relay_final?.multisig), 10)}`]);
+    gates.push(['relay: nothing stays on the relay at the end: the para account and the manager hold no DOT and have no account',
+      gone(run.relay_final?.para_account) && gone(mgr), `para account ${JSON.stringify(run.relay_final?.para_account)}; manager ${JSON.stringify(mgr)}`.slice(0, 300)]);
+  } else if (T) {
+    const para = run.relay_final?.para_account;
+    gates.push(['relay: the Council multisig on the relay unchanged from the head to the end (it receives nothing there)', same(run.relay_final?.multisig, before.multisig),
+      `free ${units(free(before.multisig), 10)} -> ${units(free(run.relay_final?.multisig), 10)}`]);
+    gates.push([`relay: what stays on the relay at the end: the para account ${T.para_account.keeps} DOT (the existential deposit and the margin less its fee; nobody holds its key), the manager ${T.manager.keeps} DOT (its own ${T.manager.own_free_before} DOT and ${T.left_on_relay.manager_over_its_own} DOT of the margin), nothing reserved`,
+      free(para) === BigInt(T.para_account.keeps_planck) && reserved(para) === 0n && !!mgr && mgr.providers >= 1 && free(mgr) === BigInt(T.manager.keeps_planck) && reserved(mgr) === 0n,
+      `para account ${units(free(para), 10)} free + ${units(reserved(para), 10)} reserved; manager ${units(free(mgr), 10)} free + ${units(reserved(mgr), 10)} reserved, providers ${mgr?.providers}`]);
+  } else {
+    gates.push([`relay: Council multisig +${r.expected_multisig} DOT in all, the deposit counted once`, free(run.relay_final?.multisig) - free(before.multisig) === BigInt(r.expected_multisig_planck),
+      `got +${units(free(run.relay_final?.multisig) - free(before.multisig), 10)}`]);
+    gates.push(['relay: the manager account is still alive with its 1 DOT and nothing reserved',
+      !!mgr && mgr.providers >= 1 && free(mgr) === free(before.manager) && reserved(mgr) === 0n, `free ${units(free(mgr), 10)}, reserved ${units(reserved(mgr), 10)}, providers ${mgr?.providers}`]);
+  }
   const skipped = [...(leg.early?.skipped ?? []), ...(fin.skipped ?? [])];
   const pruned = ss.map((x) => x.included_pruned ?? { sessions: [] });
   gates.push(['relay fork shortcuts: the block jumps passed over no other relay agenda task; each session change pruned the sessions whose Included entries were marked deleted',
@@ -234,6 +279,8 @@ function main() {
   const list = readList(dir);
   const step = (name) => run.steps.find((s) => s.name === name) ?? {};
   const negative = mode === 'negative';
+  const spent = mode === 'spent';
+  const rootTrack = mode === 'root' || spent;
   const gates = [];
   const allAh = run.ah_blocks.flatMap((b) => b.events);
   gates.push(['preimage noted by a real preimage.notePreimage', step('preimage noted').noted_event === true, `deposit ${units(BigInt(step('preimage noted').holds?.[0]?.amount ?? 0), 10)} DOT`]);
@@ -242,17 +289,17 @@ function main() {
     const w = step('whitelisted');
     gates.push([label, w.call_whitelisted && w.stored && w.dispatched?.[2]?.ok !== undefined, w.error ?? '']);
   };
-  if (mode !== 'root' && !deferred) wlGate('whitelist.whitelistCall dispatched with the Fellowship XCM origin');
+  if (!rootTrack && !deferred) wlGate('whitelist.whitelistCall dispatched with the Fellowship XCM origin');
   const sub = step('submitted');
-  const wr = m.wrappers[mode === 'root' ? 'root' : 'whitelisted'];
+  const wr = m.wrappers[rootTrack ? 'root' : 'whitelisted'];
   gates.push([`referenda.submit on track ${wr.track} with placeDecisionDeposit`, sub.track === wr.track && !!sub.decision_deposit, `referendum ${sub.index}`]);
   const conf = step('confirmed');
   gates.push(['Referenda.Confirmed and the pallet scheduled the enactment', !!conf.enactment && conf.enactment[0] === conf.now + wr.min_enactment,
-    `confirmed at relay ${conf.now}, enactment at ${conf.enactment?.[0]} (+${wr.min_enactment})${mode === 'root' ? '; then moved, see notes' : ''}`]);
+    `confirmed at relay ${conf.now}, enactment at ${conf.enactment?.[0]} (+${wr.min_enactment})${rootTrack ? '; then moved, see notes' : ''}`]);
   const enBlock = run.ah_blocks.find((b) => b.label === 'enactment');
   const enSched = enBlock.events.find((e) => e.event === 'Scheduler.Dispatched' && e.data[0][0] === run.enactment_when);
   gates.push(['enactment: Scheduler.Dispatched Ok', !!enSched && enSched.data[2].ok !== undefined, enSched?.error ?? '']);
-  if (mode !== 'root' && !deferred) {
+  if (!rootTrack && !deferred) {
     const wd = enBlock.events.find((e) => e.event === 'Whitelist.WhitelistedCallDispatched');
     gates.push(['enactment: Whitelist.WhitelistedCallDispatched Ok', !!wd && wd.data[0] === m.call.hash && wd.data[1].ok !== undefined, wd?.error ?? '']);
   }
@@ -287,6 +334,18 @@ function main() {
       extra.multisigAdd[f.asset] = (extra.multisigAdd[f.asset] ?? 0n) + f.amount;
     }
     gates.push(['negative: every other item completed', items.filter((it) => it.ok).length === items.length - 2, `${items.length} items`]);
+  }
+  if (m.relay.teleport) {   // the relay leg's teleports reach the same multisig on Asset Hub
+    extra.multisigAdd.DOT = (extra.multisigAdd.DOT ?? 0n) + BigInt(m.relay.teleport.expected_multisig_asset_hub_planck);
+    extra.teleport = m.relay.teleport.expected_multisig_asset_hub;
+  }
+  if (m.relay.sweep) {   // the relay leg's sweep, and C's sweep of the manager's DOT on Asset Hub, reach the same multisig
+    const g = m.asset_hub_manager_sweep;
+    const add = BigInt(m.relay.sweep.to_multisig) + (spent ? 0n : BigInt(g.moved_planck));
+    extra.multisigAdd.DOT = (extra.multisigAdd.DOT ?? 0n) + add;
+    extra.teleport = spent ? `${units(add, 10)} DOT the relay leg sweeps to it (C moves nothing from the manager's account there, which the override left at its floor)`
+      : `${units(add, 10)} DOT the relay leg sweeps to it and C moves from the manager's account there`;
+    gates.push(managerAhGate(run, g, dispatchBlock, spent));
   }
   gates.push(...deltaGates(run, m, list, extra));
   gates.push(...relayLegGates(run, m), ...followUpGates(run, m, negative));

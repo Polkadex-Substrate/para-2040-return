@@ -1,11 +1,11 @@
 {
  "mode": "root",
  "call": {
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
+  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+  "len": 53017,
   "weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   }
  },
  "heads": {
@@ -26,7 +26,7 @@
    "spec": 2007001
   }
  },
- "started": "2026-12-14T07:55:29.408Z",
+ "started": "2026-12-14T15:25:15.697Z",
  "steps": [
   {
    "name": "forks",
@@ -39,7 +39,7 @@
    "name": "balances before",
    "pairs": 1608,
    "sibling_asset_accounts": 5,
-   "seconds": 12.243
+   "seconds": 11.108
   },
   {
    "name": "preimage noted",
@@ -49,20 +49,20 @@
      "id": {
       "preimage": "Preimage"
      },
-     "amount": 9296500000
+     "amount": 9308100000
     }
    ],
    "preimage_status": {
     "unrequested": {
      "ticket": [
       "16WpJK2xLmhnKsy9tNnU5nUevyoyYTu6tzhioo2CGcqD9DQE",
-      9296500000
+      9308100000
      ],
-     "len": 52901
+     "len": 53017
     }
    },
    "noted_event": true,
-   "dev_reserved": 9296500000
+   "dev_reserved": 9308100000
   },
   {
    "name": "submitted",
@@ -76,8 +76,8 @@
    },
    "proposal": {
     "lookup": {
-     "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-     "len": 52901
+     "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+     "len": 53017
     }
    },
    "enactment": {
@@ -206,6 +206,14 @@
      null
     ],
     [
+     "Utility.DispatchedAs",
+     null
+    ],
+    [
+     "Utility.ItemCompleted",
+     null
+    ],
+    [
      "Utility.BatchCompleted",
      null
     ],
@@ -237,6 +245,11 @@
      null
     ],
     [
+     "Utility.ItemCompleted",
+     [],
+     null
+    ],
+    [
      "Utility.DispatchedAs",
      [
       {
@@ -251,8 +264,50 @@
      null
     ],
     [
-     "Utility.ItemCompleted",
-     [],
+     "XcmPallet.Sent",
+     [
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "accountId32": {
+           "network": {
+            "polkadot": null
+           },
+           "id": "0x70617261f8070000000000000000000000000000000000000000000000000000"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "parachain": 1000
+         }
+        ]
+       }
+      },
+      [],
+      "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+     ],
+     null
+    ],
+    [
+     "XcmPallet.Attempted",
+     [
+      {
+       "complete": {
+        "used": {
+         "refTime": 579194000,
+         "proofSize": 7165
+        }
+       }
+      }
+     ],
      null
     ],
     [
@@ -308,20 +363,37 @@
     [
      "MessageQueue.Processed",
      [
-      "0xbe4e41f16d03e2c790694ad5e6e70dc3194308f482ae4398897b980b6f8378bc",
+      "0x26aa49cce376360fe626918ab96b5302c7c86c6b9c871ff463fae38f8be29777",
       {
        "ump": {
         "para": 1000
        }
       },
       {
-       "refTime": 7219053715,
-       "proofSize": 149163
+       "refTime": 9998911715,
+       "proofSize": 182880
       },
       true
      ],
      null
     ]
+   ]
+  },
+  {
+   "name": "downward messages delivered",
+   "relay_block": 34301382,
+   "messages": 1,
+   "asset_hub_block": 24381856,
+   "now": 34301383,
+   "processed": [
+    [
+     24381856,
+     true
+    ]
+   ],
+   "multisig": [
+    "2284645348",
+    "8397728427762"
    ]
   },
   {
@@ -358,7 +430,7 @@
     14355,
     14356
    ],
-   "seconds": 232.679
+   "seconds": 217.106
   },
   {
    "name": "relay: session change 2",
@@ -367,7 +439,7 @@
     14356,
     14357
    ],
-   "seconds": 3.788
+   "seconds": 3.797
   },
   {
    "name": "relay: after two session changes",
@@ -411,7 +483,7 @@
   },
   {
    "name": "done",
-   "seconds": 337.104
+   "seconds": 316.951
   }
  ],
  "notes": [
@@ -422,8 +494,8 @@
    "ah_block": 24381855,
    "messages": [
     {
-     "len": 352,
-     "hex": "0x050c2f0000060200d5041a021c3c03f8070000080000000a0000004602f80700001a07000170617261f80700000000000000000000000000000000000000000000000000000504004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c690503004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f830b803e467ecc050105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea18580200002cbe4e41f16d03e2c790694ad5e6e70dc3194308f482ae4398897b980b6f8378bc"
+     "len": 396,
+     "hex": "0x050c2f000006020085051a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905040070617261f8070000000000000000000000000000000000000000000000000000001a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b8026a8cfa20711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea18580200002c26aa49cce376360fe626918ab96b5302c7c86c6b9c871ff463fae38f8be29777"
     }
    ]
   }
@@ -11416,7 +11488,7 @@
    "consumers": 2
   },
   "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83|DOT": {
-   "free": "9824367540915",
+   "free": "18222095968677",
    "reserved": "0",
    "providers": 1,
    "consumers": 2
@@ -16736,12 +16808,12 @@
    }
   },
   "manager": {
-   "nonce": 40,
+   "nonce": 0,
    "consumers": 0,
-   "providers": 1,
+   "providers": 0,
    "sufficients": 0,
    "data": {
-    "free": 10000000000,
+    "free": 0,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
@@ -16750,10 +16822,10 @@
   "multisig": {
    "nonce": 0,
    "consumers": 0,
-   "providers": 1,
+   "providers": 0,
    "sufficients": 0,
    "data": {
-    "free": 8385850000000,
+    "free": 0,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
@@ -17037,21 +17109,6 @@
    ]
   },
   {
-   "event": "Balances.Endowed",
-   "data": [
-    "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
-    2010000000000
-   ]
-  },
-  {
-   "event": "Balances.Transfer",
-   "data": [
-    "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
-    "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
-    2010000000000
-   ]
-  },
-  {
    "event": "Balances.Unreserved",
    "data": [
     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
@@ -17062,16 +17119,178 @@
    "event": "Balances.Transfer",
    "data": [
     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
-    "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
-    6375850000000
+    "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+    6385850000000
+   ]
+  },
+  {
+   "event": "Balances.Withdraw",
+   "data": [
+    "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+    8395850000000
+   ]
+  },
+  {
+   "event": "Balances.BurnedDebt",
+   "data": [
+    8395452000000
+   ]
+  },
+  {
+   "event": "Balances.Deposit",
+   "data": [
+    "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
+    398000000
    ]
   }
  ],
+ "teleport": {
+  "relay_block": 34301382,
+  "queued_earlier": 0,
+  "messages": [
+   {
+    "sentAt": 34301382,
+    "msg": "0x051402040100000b0027efb7a2070a130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f832c48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+   }
+  ],
+  "sent_ids": [
+   "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+  ],
+  "multisig_before": "2284645348",
+  "processed": [
+   {
+    "id": "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+    "block": 24381856,
+    "now": 34301383,
+    "success": true,
+    "weight": {
+     "refTime": 390566000,
+     "proofSize": 10861
+    },
+    "events": [
+     {
+      "event": "Balances.Burned",
+      "data": [
+       "13UVJyLnbVp9x5XDyJv8g8r3UddNwBrdaH7AADCmw9XQWvYW",
+       8395452000000
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Issued",
+      "data": [
+       8395452000000
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Deposit",
+      "data": [
+       "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+       8395443782414
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Deposit",
+      "data": [
+       "13UVJyLkAxdQn6zM3Gz49SmCLi8SZW3bdtm7DTY29ScavqW2",
+       8217586
+      ],
+      "error": null
+     },
+     {
+      "event": "MessageQueue.Processed",
+      "data": [
+       "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+       {
+        "parent": null
+       },
+       {
+        "refTime": 390566000,
+        "proofSize": 10861
+       },
+       true
+      ],
+      "error": null
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "blocks": [
+   24381856
+  ],
+  "delivered": {
+   "block": 24381856,
+   "now": 34301383,
+   "events": [
+    [
+     "ParachainSystem.DownwardMessagesReceived",
+     [
+      1
+     ]
+    ],
+    [
+     "ParachainSystem.DownwardMessagesProcessed",
+     [
+      {
+       "refTime": 1359416998,
+       "proofSize": 3517
+      },
+      "0x04dbf87ac281ca429a0f118f0892d212755ae4388b682ed462e834f8341ec14a"
+     ]
+    ]
+   ]
+  },
+  "multisig_after": {
+   "block": 24381856,
+   "free": "8397728427762"
+  }
+ },
+ "ah_manager": {
+  "head": {
+   "nonce": 0,
+   "consumers": 2,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 2384645348,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "before_c": {
+   "nonce": 0,
+   "consumers": 2,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 2384645348,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "end": {
+   "nonce": 0,
+   "consumers": 2,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 100000000,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  }
+ },
  "ah_blocks": [
   {
    "label": "preimage.notePreimage",
    "number": 24381850,
-   "hash": "0x53b1fbd548a2b5a2190052b0a237928b73575262af6e74769a26617dc3510e1d",
+   "hash": "0x42e81661389a386c4295d06fb95f93dacaabf501ef04f260b1729f66181a4d7d",
    "now": 34301377,
    "counts": {
     "System.ExtrinsicSuccess": 3,
@@ -17091,7 +17310,7 @@
      },
      "event": "Preimage.Noted",
      "data": [
-      "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420"
+      "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c"
      ]
     }
    ]
@@ -17099,7 +17318,7 @@
   {
    "label": "referenda.submit + placeDecisionDeposit",
    "number": 24381851,
-   "hash": "0xd082c5419614a29cc0b39211bb05766103fcdfe2e2fef6b151b72d7ba7600ea8",
+   "hash": "0xa65f9cbbb4e9c1300fdec96f45b2211a839377d6911d62d04113eb72577b1228",
    "now": 34301378,
    "counts": {
     "System.ExtrinsicSuccess": 4,
@@ -17137,8 +17356,8 @@
       0,
       {
        "lookup": {
-        "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-        "len": 52901
+        "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+        "len": 53017
        }
       }
      ]
@@ -17182,7 +17401,7 @@
   {
    "label": "nudge: referendum confirms (wait)",
    "number": 24381852,
-   "hash": "0xbb46fe4eb55c5e1ea4430e5e5851e03a78bb572cb91cc58200f4f09ed293dccd",
+   "hash": "0x0d8fbcb083f37463c1704a6738431e8ce607afbb67f0fd18f58b819c4da9ad84",
    "now": 34301379,
    "counts": {
     "Balances.Minted": 3,
@@ -17194,7 +17413,7 @@
   {
    "label": "nudge: referendum confirms",
    "number": 24381853,
-   "hash": "0x459b7a9224be02c10b74c87952d70e6b8f3a22fd31b20a07da1f07f7d8d204b2",
+   "hash": "0x92813930e43339c3c7030fc35e776d6296b25398b26131251f4a48788addd1ef",
    "now": 34301380,
    "counts": {
     "Scheduler.Scheduled": 2,
@@ -17233,7 +17452,7 @@
      },
      "event": "Preimage.Requested",
      "data": [
-      "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420"
+      "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c"
      ]
     },
     {
@@ -17273,7 +17492,7 @@
   {
    "label": "waiting for enactment",
    "number": 24381854,
-   "hash": "0xa739322d04d25f1bb1a644271c7be7390a2250365cef4b75b8b73a14a085fc1c",
+   "hash": "0x5bcf4cf899716801e32fbf7831165a6aa1b6c06d11d87fa643fc3d1988ae322e",
    "now": 34301381,
    "counts": {
     "Scheduler.Dispatched": 1,
@@ -17302,15 +17521,19 @@
   {
    "label": "enactment",
    "number": 24381855,
-   "hash": "0xa458ea1a56c588887fb3cdd2e33ac562de4a368ffbdc942c71483fae6337a564",
+   "hash": "0x4ff311ed20e24004632ec667910aed1d8546f9bb8c8540c600a7745f53c493bd",
    "now": 34301382,
    "counts": {
     "Preimage.Noted": 3,
     "Scheduler.Scheduled": 3,
-    "Utility.ItemCompleted": 5,
+    "Utility.ItemCompleted": 6,
     "Utility.BatchCompleted": 2,
     "ParachainSystem.UpwardMessageSent": 1,
     "PolkadotXcm.Sent": 1,
+    "System.NewAccount": 1,
+    "Balances.Endowed": 1,
+    "Balances.Transfer": 1,
+    "Utility.DispatchedAs": 1,
     "Scheduler.Dispatched": 1,
     "Balances.Minted": 3,
     "Dap.IssuanceMinted": 1,
@@ -17427,7 +17650,7 @@
      },
      "event": "ParachainSystem.UpwardMessageSent",
      "data": [
-      "0xb788bc4ef1bae6fe6f78a8b24d845e8487b793be7f07713afc0672e81c6b6f59"
+      "0x73becef80572d9024d2baeeb01a63e563a50e3f6868e57fffc68030ec25f6548"
      ]
     },
     {
@@ -17463,12 +17686,32 @@
          "originKind": "Superuser",
          "fallbackMaxWeight": null,
          "call": {
-          "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700001a07000170617261f80700000000000000000000000000000000000000000000000000000504004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c690503004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f830b803e467ecc050105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
+          "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905040070617261f8070000000000000000000000000000000000000000000000000000001a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b8026a8cfa20711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
          }
         }
        }
       ],
-      "0xbe4e41f16d03e2c790694ad5e6e70dc3194308f482ae4398897b980b6f8378bc"
+      "0x26aa49cce376360fe626918ab96b5302c7c86c6b9c871ff463fae38f8be29777"
+     ]
+    },
+    {
+     "block": 24381855,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 24381855,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.DispatchedAs",
+     "data": [
+      {
+       "ok": null
+      }
      ]
     },
     {
@@ -17507,22 +17750,71 @@
    ]
   },
   {
-   "label": "parts",
+   "label": "downward messages from the relay",
    "number": 24381856,
-   "hash": "0x292c1d8f51fc3306e192d90bccfbfbe11dcb0a5f5441a95cfa555c9ce25a27ea",
+   "hash": "0x82b13e7a7ddb81506e71054296f28e9b3f92243350ad44a2f591dd8db6b9727b",
    "now": 34301383,
    "counts": {
-    "System.ExtrinsicSuccess": 2
+    "System.ExtrinsicSuccess": 2,
+    "ParachainSystem.DownwardMessagesReceived": 1,
+    "ParachainSystem.DownwardMessagesProcessed": 1,
+    "Balances.Burned": 1,
+    "Balances.Issued": 1,
+    "Balances.Deposit": 2,
+    "MessageQueue.Processed": 1
    },
-   "events": []
+   "events": [
+    {
+     "block": 24381856,
+     "phase": {
+      "applyExtrinsic": 1
+     },
+     "event": "ParachainSystem.DownwardMessagesReceived",
+     "data": [
+      1
+     ]
+    },
+    {
+     "block": 24381856,
+     "phase": {
+      "applyExtrinsic": 1
+     },
+     "event": "ParachainSystem.DownwardMessagesProcessed",
+     "data": [
+      {
+       "refTime": 1359416998,
+       "proofSize": 3517
+      },
+      "0x04dbf87ac281ca429a0f118f0892d212755ae4388b682ed462e834f8341ec14a"
+     ]
+    },
+    {
+     "block": 24381856,
+     "phase": {
+      "finalization": null
+     },
+     "event": "MessageQueue.Processed",
+     "data": [
+      "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+      {
+       "parent": null
+      },
+      {
+       "refTime": 390566000,
+       "proofSize": 10861
+      },
+      true
+     ]
+    }
+   ]
   },
   {
    "label": "parts",
    "number": 24381857,
-   "hash": "0x10205ae02b31bbbe0f3d0cd684fa9f1c528a1502b2479d6d1654bf9313ba9fd1",
+   "hash": "0xecec8df3b875b85cd9c06b8445e106ace61c5f073d4f35c2b7f2c4d8411c2751",
    "now": 34301384,
    "counts": {
-    "Balances.Transfer": 489,
+    "Balances.Transfer": 490,
     "Utility.ItemCompleted": 881,
     "System.NewAccount": 156,
     "Balances.Endowed": 108,
@@ -17531,7 +17823,8 @@
     "Utility.BatchCompleted": 1,
     "Utility.DispatchedAs": 1,
     "Scheduler.Dispatched": 1,
-    "System.ExtrinsicSuccess": 2
+    "System.ExtrinsicSuccess": 2,
+    "Dap.StagingDrained": 1
    },
    "events": [
     {
@@ -24624,7 +24917,7 @@
   {
    "label": "parts",
    "number": 24381858,
-   "hash": "0xf2c64bba2f70f1f777eb245134ff191a8da100faa2d414f3b69e277f090f4182",
+   "hash": "0x4cc2d0487c33ad492400899718fd9d88aee18722c1f53f20ece8715e969a3b8c",
    "now": 34301385,
    "counts": {
     "System.NewAccount": 32,
@@ -27817,7 +28110,7 @@
   {
    "label": "parts",
    "number": 24381859,
-   "hash": "0xfdb4a65ab97735ab9e135253a795a9c7319ec6b1f1a79467e669cb5959d441d0",
+   "hash": "0x1ddbfd6d66aa7376ec9f19e8b37b15027385ed2f137c911b0bdd1376a46c1c08",
    "now": 34301386,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27827,7 +28120,7 @@
   {
    "label": "parts",
    "number": 24381860,
-   "hash": "0x26553b405d8882d90d6988f6eec0adce91ea46e3358910893d67a32eafb81ef9",
+   "hash": "0x596c649939684ad7e19503742123907c2d92527cf58e1bd604cbc91adb496bd9",
    "now": 34301387,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27837,7 +28130,7 @@
   {
    "label": "parts",
    "number": 24381861,
-   "hash": "0x4b702e1f2698992eb3d1465e8be63bc375c90ef418cd3ed28ad99596f61d1dfa",
+   "hash": "0x5199e8ed178f7f756903c11ab1f8da46d1c0efde5138b79677fcfadf13bce127",
    "now": 34301388,
    "counts": {
     "Balances.Minted": 3,
@@ -27849,7 +28142,7 @@
   {
    "label": "parts",
    "number": 24381862,
-   "hash": "0xb5238772a426bcdf58978f8bd83c27458f6034514241cad60c1bdd6edc3344e3",
+   "hash": "0x6778c1b483dee5852526df828e83de177b4eccaa4145e2aff8fecd44b225d08f",
    "now": 34301389,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27859,7 +28152,7 @@
   {
    "label": "parts",
    "number": 24381863,
-   "hash": "0xc2ef0fabf80c91a18348733f2066b5ca694405dcf6ed899b82e19c2be2a6a4ed",
+   "hash": "0x1ad9f1a45e445201da31d8145fc8b04fa8b4cb689588477fc4762689018a22a0",
    "now": 34301390,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27869,7 +28162,7 @@
   {
    "label": "parts",
    "number": 24381864,
-   "hash": "0x093b901e475868f0e73eda6f5c5391abe8bd468759ba30e93e141e1cf150d41c",
+   "hash": "0xfc7a32416dc7639a9385937ff9b047b4292e33dc0bde3027bc4a21cabffab94b",
    "now": 34301391,
    "counts": {
     "Balances.Minted": 3,
@@ -27881,7 +28174,7 @@
   {
    "label": "parts",
    "number": 24381865,
-   "hash": "0x4a6656f926ae37de6767ee0907b8891e81f4e5193c8218196fdf29aea3fac04a",
+   "hash": "0x74ce42cc58bf2092cd82559d38517229b394338c486de3c4066a6ef55acde7ac",
    "now": 34301392,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27891,7 +28184,7 @@
   {
    "label": "parts",
    "number": 24381866,
-   "hash": "0x26c1ce6bb1e8d19ffdcf871a868e1c3ebbc9859be13cb03c58b62f7ef929af67",
+   "hash": "0x14d4348b2c71ac4d5bd3cfe28d8cef062f633846f601ba8fd0fd477f09b5d25d",
    "now": 34301393,
    "counts": {
     "System.ExtrinsicSuccess": 2
@@ -27901,7 +28194,7 @@
   {
    "label": "parts",
    "number": 24381867,
-   "hash": "0x1d661cc4034258177b545ab01ffce64d1632526b554ea7dcb3940ab8a72b95e3",
+   "hash": "0xdb1fa71593b96b137ac64b741478b573217c1d1976eacc560c5a530492e65139",
    "now": 34301394,
    "counts": {
     "Balances.Minted": 3,
@@ -27913,11 +28206,9 @@
   {
    "label": "parts",
    "number": 24381868,
-   "hash": "0x8ca2433774eae66621da5a9df5b0a7b1aaf4f1c6fce9ef0642565e3080723f80",
+   "hash": "0x7dbb5426fa8e369214729e235b09cd87253658d2e21e54a6ecbefbbd9856f6ae",
    "now": 34301395,
    "counts": {
-    "System.NewAccount": 1,
-    "Balances.Endowed": 1,
     "Balances.Transfer": 2,
     "Utility.ItemCompleted": 7,
     "Assets.Transferred": 5,
@@ -28036,11 +28327,14 @@
     "Balances.Unreserved": 33,
     "Utility.ItemCompleted": 7,
     "Registrar.Deregistered": 1,
-    "System.KilledAccount": 1,
-    "System.NewAccount": 1,
-    "Balances.Endowed": 1,
-    "Balances.Transfer": 2,
+    "System.KilledAccount": 2,
+    "Balances.Transfer": 1,
     "Utility.DispatchedAs": 2,
+    "Balances.Withdraw": 1,
+    "Balances.BurnedDebt": 1,
+    "Balances.Deposit": 1,
+    "XcmPallet.Sent": 1,
+    "XcmPallet.Attempted": 1,
     "Scheduler.Scheduled": 1,
     "Scheduler.RetrySet": 1,
     "Utility.BatchCompleted": 1,
@@ -28079,6 +28373,14 @@
      "phase": {
       "initialization": null
      },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301382,
+     "phase": {
+      "initialization": null
+     },
      "event": "Utility.DispatchedAs",
      "data": [
       {
@@ -28099,8 +28401,53 @@
      "phase": {
       "initialization": null
      },
-     "event": "Utility.ItemCompleted",
-     "data": []
+     "event": "XcmPallet.Sent",
+     "data": [
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "accountId32": {
+           "network": {
+            "polkadot": null
+           },
+           "id": "0x70617261f8070000000000000000000000000000000000000000000000000000"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "parachain": 1000
+         }
+        ]
+       }
+      },
+      [],
+      "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+     ]
+    },
+    {
+     "block": 34301382,
+     "phase": {
+      "initialization": null
+     },
+     "event": "XcmPallet.Attempted",
+     "data": [
+      {
+       "complete": {
+        "used": {
+         "refTime": 579194000,
+         "proofSize": 7165
+        }
+       }
+      }
+     ]
     },
     {
      "block": 34301382,
@@ -28180,15 +28527,15 @@
      },
      "event": "MessageQueue.Processed",
      "data": [
-      "0xbe4e41f16d03e2c790694ad5e6e70dc3194308f482ae4398897b980b6f8378bc",
+      "0x26aa49cce376360fe626918ab96b5302c7c86c6b9c871ff463fae38f8be29777",
       {
        "ump": {
         "para": 1000
        }
       },
       {
-       "refTime": 7219053715,
-       "proofSize": 149163
+       "refTime": 9998911715,
+       "proofSize": 182880
       },
       true
      ]
@@ -28201,6 +28548,7 @@
    "hash": "0x90c309c9a8d4feb74503e96d637bfde2038489761a585e7572d2c296f6bd89fc",
    "now": null,
    "counts": {
+    "Treasury.UpdatedInactive": 1,
     "System.ExtrinsicSuccess": 2
    },
    "events": []
@@ -28248,7 +28596,6 @@
    "hash": "0x8d9d5f5f38e0eb712dbb227891e5a7a8ebd3acf5d3f730bdf72df542deb9799a",
    "now": null,
    "counts": {
-    "Balances.Unreserved": 1,
     "Registrar.Deregistered": 1,
     "Scheduler.Dispatched": 1,
     "System.ExtrinsicSuccess": 2
@@ -28340,12 +28687,12 @@
     }
    },
    "manager": {
-    "nonce": 40,
+    "nonce": 0,
     "consumers": 0,
-    "providers": 1,
+    "providers": 0,
     "sufficients": 0,
     "data": {
-     "free": 10000000000,
+     "free": 0,
      "reserved": 0,
      "frozen": 0,
      "flags": "0x80000000000000000000000000000000"
@@ -28354,10 +28701,10 @@
    "multisig": {
     "nonce": 0,
     "consumers": 0,
-    "providers": 1,
+    "providers": 0,
     "sufficients": 0,
     "data": {
-     "free": 8385850000000,
+     "free": 0,
      "reserved": 0,
      "frozen": 0,
      "flags": "0x80000000000000000000000000000000"
@@ -28370,7 +28717,7 @@
     "hash": "0xc57200de574000813f65fc010f6b637aeb62747f98e832f867f04c558a93341c",
     "epoch_start_slot": "299538963",
     "session_before": 14355,
-    "seconds": 232.679,
+    "seconds": 217.106,
     "session_after": 14356,
     "included_pruned": {
      "sessions": [
@@ -28399,7 +28746,7 @@
     "hash": "0x62dc3f6b8a108a0391ff744982785779f63cd7618ed7d9b7ca90f1bc3ea94148",
     "epoch_start_slot": "299541363",
     "session_before": 14356,
-    "seconds": 3.788,
+    "seconds": 3.797,
     "session_after": 14357,
     "included_pruned": {
      "sessions": [
@@ -28475,12 +28822,12 @@
     }
    },
    "manager": {
-    "nonce": 40,
+    "nonce": 0,
     "consumers": 0,
-    "providers": 1,
+    "providers": 0,
     "sufficients": 0,
     "data": {
-     "free": 10000000000,
+     "free": 0,
      "reserved": 0,
      "frozen": 0,
      "flags": "0x80000000000000000000000000000000"
@@ -28489,10 +28836,10 @@
    "multisig": {
     "nonce": 0,
     "consumers": 0,
-    "providers": 1,
+    "providers": 0,
     "sufficients": 0,
     "data": {
-     "free": 8385850000000,
+     "free": 0,
      "reserved": 0,
      "frozen": 0,
      "flags": "0x80000000000000000000000000000000"
@@ -28559,12 +28906,12 @@
      }
     },
     "manager": {
-     "nonce": 40,
+     "nonce": 0,
      "consumers": 0,
-     "providers": 1,
+     "providers": 0,
      "sufficients": 0,
      "data": {
-      "free": 10000000000,
+      "free": 0,
       "reserved": 0,
       "frozen": 0,
       "flags": "0x80000000000000000000000000000000"
@@ -28573,10 +28920,10 @@
     "multisig": {
      "nonce": 0,
      "consumers": 0,
-     "providers": 1,
+     "providers": 0,
      "sufficients": 0,
      "data": {
-      "free": 8385850000000,
+      "free": 0,
       "reserved": 0,
       "frozen": 0,
       "flags": "0x80000000000000000000000000000000"
@@ -28605,12 +28952,12 @@
      }
     },
     "manager": {
-     "nonce": 40,
+     "nonce": 0,
      "consumers": 0,
-     "providers": 1,
+     "providers": 0,
      "sufficients": 0,
      "data": {
-      "free": 10000000000,
+      "free": 0,
       "reserved": 0,
       "frozen": 0,
       "flags": "0x80000000000000000000000000000000"
@@ -28619,10 +28966,10 @@
     "multisig": {
      "nonce": 0,
      "consumers": 0,
-     "providers": 1,
+     "providers": 0,
      "sufficients": 0,
      "data": {
-      "free": 8385850000000,
+      "free": 0,
       "reserved": 0,
       "frozen": 0,
       "flags": "0x80000000000000000000000000000000"
@@ -28631,14 +28978,6 @@
    },
    "skipped": [],
    "events": [
-    {
-     "event": "Balances.Unreserved",
-     "data": [
-      "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
-      0
-     ],
-     "error": null
-    },
     {
      "event": "Registrar.Deregistered",
      "data": [
@@ -28709,12 +29048,12 @@
    }
   },
   "manager": {
-   "nonce": 40,
+   "nonce": 0,
    "consumers": 0,
-   "providers": 1,
+   "providers": 0,
    "sufficients": 0,
    "data": {
-    "free": 10000000000,
+    "free": 0,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
@@ -28723,16 +29062,16 @@
   "multisig": {
    "nonce": 0,
    "consumers": 0,
-   "providers": 1,
+   "providers": 0,
    "sufficients": 0,
    "data": {
-    "free": 8385850000000,
+    "free": 0,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
    }
   }
  },
- "seconds": 337.104,
- "finished": "2026-12-14T08:01:06.513Z"
+ "seconds": 316.951,
+ "finished": "2026-12-14T15:30:32.648Z"
 }

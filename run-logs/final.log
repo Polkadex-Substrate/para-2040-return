@@ -1,0 +1,16 @@
+relay probe: RUNNING 2026-12-14T07:09:55Z node/ ... DONE 2026-12-14T07:14:25Z 2026-12-14T14:57:51Z
+build rc=0: call 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c len 53017 parts 3 lines 1273; relay leg sweeps 839.5850000000 DOT, the multisig receives 839.5443782414 DOT on Asset Hub, fees 0.0406217586 DOT; C sweeps the manager's 0.2284645348 DOT on Asset Hub -> out/call-13667676 2026-12-14T14:58:51Z
+rebuild rc=0: call 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c len 53017 parts 3 lines 1273; relay leg sweeps 839.5850000000 DOT, the multisig receives 839.5443782414 DOT on Asset Hub, fees 0.0406217586 DOT; C sweeps the manager's 0.2284645348 DOT on Asset Hub -> out/call-13667676-rebuild 2026-12-14T14:59:37Z
+determinism rc=0: determinism: byte-identical; call.hex same, hashes.json same, list.csv same, manifest.json same, part-1.hex same, part-2.hex same, part-3.hex same, relay-call.hex same, relay-follow-up.hex same, wrappers.json same, pdex-snapshot.json same 2026-12-14T14:59:52Z
+diff rc=0: diff against 0x460046fc: 0 changed lines, files changed: relay-call.hex call.hex wrappers.json hashes.json, 0 unexplained 2026-12-14T15:00:07Z
+relay call and C as predicted: 0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d 353 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c 53017 2026-12-14T15:00:07Z
+smoke rc=0:     ump: {} 2026-12-14T15:00:53Z
+stage whitelisted rehearse rc=0 verdict rc=0: whitelisted: 49/49 PASS 2026-12-14T15:12:55Z
+stage deferred rehearse rc=0 verdict rc=0: deferred: 54/54 PASS 2026-12-14T15:25:12Z
+stage root rehearse rc=0 verdict rc=0: root: 47/47 PASS 2026-12-14T15:30:58Z
+stage negative rehearse rc=0 verdict rc=0: negative: 50/50 PASS 2026-12-14T15:42:30Z
+stage spent rehearse rc=0 verdict rc=0: spent: 47/47 PASS 2026-12-14T15:48:17Z
+report rc=0 2026-12-14T15:48:32Z
+review rc=0: REVIEW.md written, out/HANDBACK.txt; relay probe as expected 2026-12-14T15:48:48Z
+prose check: clean 2026-12-14T15:48:50Z
+done 2026-12-14T15:48:50Z

@@ -1,10 +1,10 @@
 {
  "call": {
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
+  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+  "len": 53017,
   "weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   }
  },
  "heads": {
@@ -28,26 +28,32 @@
  "runs": [
   {
    "mode": "whitelisted",
-   "passed": 41,
-   "total": 41,
+   "passed": 49,
+   "total": 49,
    "failed": []
   },
   {
    "mode": "root",
-   "passed": 39,
-   "total": 39,
+   "passed": 47,
+   "total": 47,
    "failed": []
   },
   {
    "mode": "negative",
-   "passed": 42,
-   "total": 42,
+   "passed": 50,
+   "total": 50,
    "failed": []
   },
   {
    "mode": "deferred",
-   "passed": 46,
-   "total": 46,
+   "passed": 54,
+   "total": 54,
+   "failed": []
+  },
+  {
+   "mode": "spent",
+   "passed": 47,
+   "total": 47,
    "failed": []
   }
  ],

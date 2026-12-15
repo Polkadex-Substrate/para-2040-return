@@ -1,35 +1,35 @@
 {
  "preimage": {
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
+  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+  "len": 53017,
   "deposit_note": "measured on the fork (Balances.Holds of the noter); preimage deposit constants are not in metadata"
  },
  "whitelisted": {
   "track": 1,
   "min_enactment": 100,
   "weight_witness": {
-   "refTime": "1149378864",
-   "proofSize": "315250"
+   "refTime": "1738340070",
+   "proofSize": "322746"
   },
   "weight_witness_headroom": 2,
   "decision_deposit": "100000000000000",
   "dispatch_whitelisted_call": {
-   "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
-   "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+   "hex": "0x40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab21300",
+   "hash": "0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1",
    "len": 47
   },
   "enactment_weight": {
-   "refTime": "1475907281",
-   "proofSize": "371998"
+   "refTime": "2064998059",
+   "proofSize": "379610"
   },
   "submit": {
-   "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
-   "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+   "hex": "0x3e003f0d01bc40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab213000164000000",
+   "hash": "0xa02b93f4225920a9f7cff84c1f88272a8efaa7f21222ebefb8867b1d01a989e8",
    "len": 58
   },
   "fellowship_whitelist_call": {
-   "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-   "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+   "hex": "0x40005c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+   "hash": "0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1",
    "len": 34
   }
  },
@@ -38,12 +38,12 @@
   "min_enactment": 14400,
   "decision_deposit": "1000000000000000",
   "enactment_weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   },
   "submit": {
-   "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
-   "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+   "hex": "0x3e000000025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf00000140380000",
+   "hash": "0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be",
    "len": 46
   }
  },

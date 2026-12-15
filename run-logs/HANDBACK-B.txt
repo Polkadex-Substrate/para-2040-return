@@ -1,9 +1,0 @@
-Heads: Polkadex #13667676 (2026-12-14 06:42:12 UTC), Asset Hub #24381849 spec 2007001, relay #34301381 spec 2007001.
-C 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420 (52901 bytes); relay call 0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b (309 bytes); clean-up 0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3 (6 bytes), task 0x068d9b… at +14401, 24 retries every 600.
-Whitelisted Caller proposal 0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b (47 bytes), witness 2x C; whitelist_call 0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d (34 bytes); Root submit 0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9 (46 bytes).
-Parts: 1 at +1: 35781 bytes 0x45ea54… proof 49.95%; 2 at +2: 16465 bytes 0x8a281a… proof 29.01%; 3 at +12: 301 bytes 0x0069a0… proof 0.45%.
-Relay leg: multisig +838.5850000000 DOT, manager left 1.0000000000 free / 0 reserved; clean-up moves 0.
-Gates: whitelisted 41/41, deferred 46/46, root 39/39, negative 42/42.
-Determinism: byte-identical (11 files incl. snapshot).
-Against #13653721: DOT 489->489 lines, paid +0.0000000000, multisig +0.0000000000; USDT 583->583 lines, paid +0.000000, multisig +0.000000; USDC 2->2 lines, paid +0.000000, multisig +0.000000; DED 144->144 lines, paid +0.0000000000, multisig +0.0000000000; PINK 55->55 lines, paid +0.0000000000, multisig +0.0000000000.
-Diff: against 0x03c037… 0 changed lines, all explained.

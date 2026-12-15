@@ -31,6 +31,84 @@
   "setting": "relay_destination",
   "decision": "decided 6 Dec: the relay destination 14QvqdDw5j2AbkBtcBFEoxED6kSzyBrrB9MfCQrgmJuCfbw"
  },
+ "relay_dot_destination": {
+  "setting": "asset_hub_sweep",
+  "decision": "decided 14 Dec: everything the para account and the manager hold on the relay, the manager's own DOT included, goes to the Council multisig 12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK on Asset Hub in one teleport, its fees paid out of the DOT itself, and both accounts are reaped; C also sweeps the manager's DOT on Asset Hub to the multisig (the manager's funds were raised for the project and belong to no individual)"
+ },
+ "asset_hub_manager_sweep": {
+  "call": "utility.dispatch_as(manager, balances.transfer_all(multisig, keep_alive false)), the third item of C (utility.force_batch)",
+  "why": "dispatch_as returns Ok whatever the transfer does, and force_batch runs every item, so a failure there reverts neither the payouts nor anything else",
+  "manager": "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+  "account_at_head": {
+   "nonce": 0,
+   "consumers": 2,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 2384645348,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "free_at_head": "0.2384645348",
+  "moved": "0.2284645348",
+  "moved_planck": "2284645348",
+  "keeps": "0.0100000000",
+  "keeps_planck": "100000000",
+  "other_accounts": [
+   {
+    "asset": "DED",
+    "amount": "93927.2831893260"
+   },
+   {
+    "foreign_asset": {
+     "parents": 1,
+     "interior": {
+      "x1": [
+       {
+        "parachain": 3369
+       }
+      ]
+     }
+    },
+    "balance": "12000000000000000000"
+   }
+  ],
+  "keeps_why": "pallet-balances keeps the existential deposit while the account has consumer references (2): its other asset accounts, listed in other_accounts",
+  "call_hex": "0x280300014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c690a04004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8300",
+  "dry_run_events": [
+   {
+    "event": "system.NewAccount",
+    "data": [
+     "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+    ]
+   },
+   {
+    "event": "balances.Endowed",
+    "data": [
+     "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+     2284645348
+    ]
+   },
+   {
+    "event": "balances.Transfer",
+    "data": [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+     2284645348
+    ]
+   },
+   {
+    "event": "utility.DispatchedAs",
+    "data": [
+     {
+      "ok": null
+     }
+    ]
+   }
+  ]
+ },
  "asset_hub": {
   "existential_deposit": "0.0100000000",
   "assets": {
@@ -3817,8 +3895,8 @@
    "proofSize": 79.42
   },
   "call_C": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   },
   "block_weights_max": {
    "refTime": 2000000000000,
@@ -3890,16 +3968,17 @@
  ],
  "priority": 63,
  "relay": {
-  "call_hex_len": 309,
-  "call_hash": "0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b",
+  "destination": "asset_hub_sweep",
+  "call_hex_len": 353,
+  "call_hash": "0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d",
   "num_inbound": 8,
   "num_outbound": 10,
   "deposit": "637.5850000000",
   "deposit_planck": "6375850000000",
   "dispatch_as": "dispatch_as_fallible",
   "weight": {
-   "refTime": "7211772715",
-   "proofSize": "149163"
+   "refTime": "9991630715",
+   "proofSize": "182880"
   },
   "para_account": {
    "nonce": 0,
@@ -3932,15 +4011,83 @@
    "locks": []
   },
   "manager_after_leg": {
-   "free": "10000000000",
+   "free": "0",
    "reserved": "0"
   },
-  "deposit_moves": "in the relay leg: balances.force_unreserve(manager, 637.5850000000 DOT), then utility.dispatch_as_fallible(manager, balances.transfer_keep_alive(multisig, 637.5850000000 DOT))",
-  "expected_multisig": "838.5850000000",
-  "expected_multisig_planck": "8385850000000",
-  "expected_multisig_relay_leg": "838.5850000000",
-  "expected_multisig_relay_leg_planck": "8385850000000",
+  "deposit_moves": "in the relay leg: balances.force_unreserve(manager, 637.5850000000 DOT), then utility.dispatch_as_fallible(manager, balances.transfer_all(para account, keep_alive false)) with all else the manager holds, then the para account's one teleport of everything to the multisig on Asset Hub",
+  "expected_multisig": "0.0000000000",
+  "expected_multisig_planck": "0",
+  "expected_multisig_relay_leg": "0.0000000000",
+  "expected_multisig_relay_leg_planck": "0",
   "xcm_version": 5,
+  "sweep": {
+   "call": "balances.force_unreserve of the deposit; utility.dispatch_as_fallible(manager, balances.transfer_all(para account, keep_alive false)); utility.dispatch_as_fallible(para account, xcm_pallet.execute(program, max_weight)) for 839.5850000000 DOT",
+   "program": "WithdrawAsset of the amount, then InitiateTeleport of all of it to Asset Hub (para 1000) with BuyExecution offering 10.0000000000 DOT and DepositAsset of everything to the multisig's 32 bytes (XCM v5); no PayFees and no jit_withdraw, so the relay takes its delivery fee out of the teleported DOT",
+   "to": {
+    "chain": "Asset Hub (para 1000)",
+    "account": "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+   },
+   "amount": "8395850000000",
+   "amount_dot": "839.5850000000",
+   "para_account_before": "201.0000000000",
+   "deposit": "637.5850000000",
+   "manager_own_free": "10000000000",
+   "manager_own_free_dot": "1.0000000000",
+   "why": "the para account's 201.0000000000 DOT and the 637.5850000000 DOT deposit, which only Root can move, and the manager's own 1.0000000000 DOT, the relay existential deposit: while the deposit is reserved the reserve holds a consumer reference, so reducible_balance leaves the manager its ED and the key holder cannot move it (the build checks the manager holds exactly the ED free). The manager's transfer_all moves all it holds into the para account, whose program then withdraws the amount",
+   "asset_hub_fees_offered": "10.0000000000",
+   "program_weight": {
+    "refTime": "579194000",
+    "proofSize": "7165"
+   },
+   "max_weight": {
+    "refTime": "2895970000",
+    "proofSize": "35825"
+   },
+   "max_weight_headroom": "5 times the program's weight",
+   "withdrawn": "8395850000000",
+   "withdrawn_dot": "839.5850000000",
+   "relay_delivery_fee": "398000000",
+   "relay_delivery_fee_dot": "0.0398000000",
+   "relay_delivery_fee_to": "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
+   "to_asset_hub": "8395452000000",
+   "to_asset_hub_dot": "839.5452000000",
+   "asset_hub_fee": "8217586",
+   "asset_hub_fee_dot": "0.0008217586",
+   "asset_hub_fee_to": [
+    "13UVJyLkAxdQn6zM3Gz49SmCLi8SZW3bdtm7DTY29ScavqW2"
+   ],
+   "to_multisig": "8395443782414",
+   "to_multisig_dot": "839.5443782414",
+   "fees_total": "406217586",
+   "fees_total_dot": "0.0406217586",
+   "message_hex": "0x051402040100000b0027efb7a2070a130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f832c48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+   "message_len": 99,
+   "dry_run_topic": "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+   "relay_execution": {
+    "ok": {
+     "actualWeight": {
+      "refTime": 9991630715,
+      "proofSize": 182880
+     },
+     "paysFee": "Yes"
+    }
+   },
+   "asset_hub_execution": {
+    "complete": {
+     "used": {
+      "refTime": 390566000,
+      "proofSize": 10861
+     }
+    }
+   },
+   "left_on_relay": "nothing: the para account and the manager are both reaped. If anyone sends DOT to the manager or the para account before the leg, that DOT is not swept: 1 DOT or more stays on the para account, where only Root can move it; less than the relay's 1 DOT existential deposit is lost as dust when the para account is reaped",
+   "asset_hub_check_account": {
+    "address": "13UVJyLnbVp9x5XDyJv8g8r3UddNwBrdaH7AADCmw9XQWvYW",
+    "free_at_head": "321927.7934996475",
+    "note": "Asset Hub takes each teleport from the relay out of this account; the build checks it holds at least the swept DOT"
+   },
+   "topic_note": "The message ends with SetTopic(id); the gates compare it with the dry run's without those 32 bytes."
+  },
   "follow_up": {
    "task_label": "para 2040 refund clean-up",
    "task_name": "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
@@ -3964,45 +4111,45 @@
   }
  },
  "call": {
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
+  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+  "len": 53017,
   "weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   }
  },
  "wrappers": {
   "preimage": {
-   "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-   "len": 52901,
+   "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+   "len": 53017,
    "deposit_note": "measured on the fork (Balances.Holds of the noter); preimage deposit constants are not in metadata"
   },
   "whitelisted": {
    "track": 1,
    "min_enactment": 100,
    "weight_witness": {
-    "refTime": "1149378864",
-    "proofSize": "315250"
+    "refTime": "1738340070",
+    "proofSize": "322746"
    },
    "weight_witness_headroom": 2,
    "decision_deposit": "100000000000000",
    "dispatch_whitelisted_call": {
-    "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
-    "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+    "hex": "0x40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab21300",
+    "hash": "0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1",
     "len": 47
    },
    "enactment_weight": {
-    "refTime": "1475907281",
-    "proofSize": "371998"
+    "refTime": "2064998059",
+    "proofSize": "379610"
    },
    "submit": {
-    "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
-    "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+    "hex": "0x3e003f0d01bc40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab213000164000000",
+    "hash": "0xa02b93f4225920a9f7cff84c1f88272a8efaa7f21222ebefb8867b1d01a989e8",
     "len": 58
    },
    "fellowship_whitelist_call": {
-    "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-    "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+    "hex": "0x40005c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+    "hash": "0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1",
     "len": 34
    }
   },
@@ -4011,12 +4158,12 @@
    "min_enactment": 14400,
    "decision_deposit": "1000000000000000",
    "enactment_weight": {
-    "refTime": "574689432",
-    "proofSize": "157625"
+    "refTime": "869170035",
+    "proofSize": "161373"
    },
    "submit": {
-    "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
-    "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+    "hex": "0x3e000000025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf00000140380000",
+    "hash": "0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be",
     "len": 46
    }
   },

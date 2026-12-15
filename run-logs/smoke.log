@@ -1,0 +1,57 @@
+[15:00:13.275] INFO: Polkadot Asset Hub RPC listening on http://127.0.0.1:8811 and ws://127.0.0.1:8811
+    app: "chopsticks"
+[15:00:13.959] INFO: Polkadot RPC listening on http://127.0.0.1:8810 and ws://127.0.0.1:8810
+    app: "chopsticks"
+[15:00:25.353] INFO (block-builder): Polkadot Asset Hub building #24,381,850
+    app: "chopsticks"
+    number: 24381850
+    extrinsics: []
+    umpCount: 0
+[15:00:30.787] INFO (block-builder): Polkadot Asset Hub new head #24,381,850
+    app: "chopsticks"
+    number: 24381850
+    hash: "0x40af37319b2ca8d38c83aee54efddbfeb3e1fdc49f4da737111ef08cba644171"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[15:00:31.079] INFO (block-builder): Polkadot Asset Hub building #24,381,851
+    app: "chopsticks"
+    number: 24381851
+    extrinsics: []
+    umpCount: 0
+[15:00:34.186] INFO (block-builder): Polkadot Asset Hub new head #24,381,851
+    app: "chopsticks"
+    number: 24381851
+    hash: "0xa7af3da75de4a6357e10aef93ddccd85900e9970a1167248f1d0f8fd8ede233c"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[15:00:37.585] INFO (block-builder): Polkadot building #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    extrinsics: []
+    umpCount: 1
+[15:00:40.960] INFO (block-builder): Polkadot new head #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    hash: "0xa3493f98b5be0d3fc5666142e53600619a06238d6edb109469aa2e25924df34a"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {
+      "1000": [
+        "0x050c2f000006020085051a021c3c03f8…a0305c3f72c765abee47653fe06e74bd"
+      ]
+    }
+[15:00:42.239] INFO (block-builder): Polkadot Asset Hub building #24,381,852
+    app: "chopsticks"
+    number: 24381852
+    extrinsics: []
+    umpCount: 0
+variant B: 18/18 checks
+[15:00:45.113] INFO (block-builder): Polkadot Asset Hub new head #24,381,852
+    app: "chopsticks"
+    number: 24381852
+    hash: "0x4fe317c37373d3e098e703a684b5b1ff16c9d7cddb498a76424fd59d7a14be90"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}

@@ -1,22 +1,36 @@
 // Copyright (C) 2026 The Polkadex Authors.
 // Rehearses the para 2040 call through a referendum on chopsticks forks of Asset Hub and the relay (xcm mode).
-// Usage: node rehearse.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred [--stop-after <step>]
+// Usage: node rehearse.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred|spent [--stop-after <step>]
 // Modes: whitelisted (the Fellowship whitelists before submission), root (Root track), negative (whitelisted, with two
 // lines broken just before enactment), deferred (the Fellowship whitelists only after enactment; a signed account
-// that is neither the proposer nor the Fellowship then dispatches the deferred call).
+// that is neither the proposer nor the Fellowship then dispatches the deferred call), spent (Root track, with the
+// manager's DOT on Asset Hub set to its floor, the existential deposit its other asset accounts keep, just before
+// enactment, as if the holder of its key had spent all it can there; the relay is left as it is, since the manager
+// cannot move its last DOT there while the deposit is reserved).
 // On the relay it then runs the clean-up of the stale refund entry: two session changes, then the clean-up's block
-// (relayleg.mjs).
+// (relayleg.mjs). When the relay leg teleports or sweeps the DOT to Asset Hub, the relay's downward messages go into the
+// next Asset Hub block, before the parts' first relay number.
 // Writes <call-dir>/rehearsal-<mode>/run.json (events, balances before and after, relay state); verdict.mjs judges it.
 import { readFileSync } from 'node:fs';
 import { stringToU8a, u8aToHex } from '@polkadot/util';
 import { blake2AsU8a } from '@polkadot/util-crypto';
 import { Driver, KEEP, log, relayState, startForks, stopForks } from './forks.mjs';
-import { followUpPhase, legState } from './relayleg.mjs';
+import { deliverDownward, followUpPhase, legState, trackDownward } from './relayleg.mjs';
 import {
   ACCOUNTS, ASSET_ID, FELLOWSHIP_ORIGIN, MOCK_SIGNATURE, assert, hex, json, multi, parseArgs, readJson, writeOut,
 } from './lib.mjs';
 
 const DEV = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal dev account'), 256));   // a key nobody holds
+
+// The spent run: the manager's free DOT on Asset Hub set to the existential deposit, the floor its other asset
+// accounts (consumer references) keep it at, everything else in the account as it was, as if the holder of its key had
+// spent all it can there before enactment. The relay is not touched.
+async function spendManager(ah, api) {
+  const ed = api.consts.balances.existentialDeposit.toBigInt();
+  const before = (await api.query.system.account(ACCOUNTS.manager)).toJSON();
+  await ah.set([[api.query.system.account, [ACCOUNTS.manager], { ...before, data: { ...before.data, free: ed } }]]);
+  return { asset_hub: { existential_deposit: ed.toString(), before, after: (await api.query.system.account(ACCOUNTS.manager)).toJSON() } };
+}
 const DEV_FUNDS = 300_000n * 10n ** 10n;
 const RELAYER = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal relayer account'), 256));   // a key nobody holds
 const RELAYER_FUNDS = 10n * 10n ** 10n;
@@ -188,6 +202,8 @@ async function main() {
     const allPairs = [...pairs, ...[...new Set(list.map((l) => l.pubkey))].map((p) => [p, 'DOT'])].filter((v, i, a) => a.findIndex((x) => x[0] === v[0] && x[1] === v[1]) === i);
     const before = await balancesAt(api, m.heads.asset_hub.hash, allPairs);
     const relayBefore = await relayState(relayApi, m.heads.relay.hash);
+    const managerAh = async () => (await api.query.system.account(ACCOUNTS.manager)).toJSON();
+    const ahManager = { head: await managerAh() };
     const legBefore = await legState(relayApi, m.heads.relay.hash, m.relay.follow_up.call_hex);
     const ids = m.asset_hub.asset_ids;
     const siblingBefore = await siblingState(api, m.heads.asset_hub.hash, ids);
@@ -201,7 +217,8 @@ async function main() {
       noted_event: noted.events.some((e) => e.event === 'Preimage.Noted' && e.data[0] === m.call.hash), dev_reserved: devAfter.data.reserved });
     if (stopAfter === 'preimage') return;
 
-    const whitelisted = mode !== 'root';
+    const rootTrack = mode === 'root' || mode === 'spent';
+    const whitelisted = !rootTrack;
     const deferred = mode === 'deferred';
     // The Fellowship's whitelist_call, run through the agenda with its XCM origin.
     const fellowshipWhitelists = async (label) => {
@@ -226,7 +243,7 @@ async function main() {
     assert(enact, 'enactment scheduled after the minimum enactment period');
     step('confirmed', { ...confirmed, enactment: enact });
     let when = enact[0];
-    if (mode === 'root') {
+    if (rootTrack) {
       const moved = await moveTask(ah, enact, ah.now + 1);
       run.notes.push(`Root track: the enactment task was moved from relay block ${moved.from[0]} to ${moved.to[0]} in the agenda (the 14,400-block wait was skipped); the scheduler dispatched it.`);
       step('enactment moved', moved);
@@ -234,6 +251,8 @@ async function main() {
     }
     while (ah.now < when) await ah.block('waiting for enactment');
     if (mode === 'negative') step('negative: lines broken just before enactment', await breakTwo(ah, list, before));
+    if (mode === 'spent') step('spent: the manager\'s DOT on Asset Hub set to its floor (the existential deposit) just before enactment', await spendManager(ah, api));
+    ahManager.before_c = await managerAh();   // after the spent run's override
 
     // Enactment, then one block per scheduled part.
     const en = await ah.block('enactment');
@@ -247,17 +266,25 @@ async function main() {
     const rb = await relay.block('relay: UMP from Asset Hub');
     step('relay block', { block: rb.number, events: rb.events.filter((e) => KEEP.test(e.event)).map((e) => [e.event, e.data, e.error ?? null]) });
     const last = Math.max(...parts.map(([w2]) => w2), dispatch.when);
-    while (ah.now < last + 1) await ah.block('parts');
+    let dmp = null;
+    if (m.relay.teleport || m.relay.sweep) {
+      assert(ah.now < Math.min(...parts.map(([w2]) => w2)), 'the downward messages go in before the first part');
+      dmp = await deliverDownward(ah, relayApi, rb);
+      step('downward messages delivered', { relay_block: dmp.relay_block, messages: dmp.messages.length, asset_hub_block: dmp.delivered.block, now: dmp.delivered.now,
+        processed: dmp.processed.map((p) => [p.block, p.success]), multisig: [dmp.multisig_before, dmp.multisig_after?.free ?? null] });
+    }
+    while (ah.now < last + 1) await trackDownward(api, dmp, await ah.block('parts'));
     const rb2 = await relay.block('relay: next block');
 
     const head = (await api.rpc.chain.getHeader()).hash.toHex();
     const after = await balancesAt(api, head, allPairs);
+    ahManager.end = await managerAh();
     const relayAfter = await relayState(relayApi, rb2.hash);
     Object.assign(run, { ump: forks.ump, referendum: index, enactment_when: when, dispatch_when: dispatch.when, dispatch_block: dispatch.block.number,
       parts_scheduled: parts, before, after, sibling_before: siblingBefore, sibling_after: await siblingState(api, head, ids),
       relay_before: relayBefore, relay_after: relayAfter, relay_leg_before: legBefore, relay_leg_block: rb.number,
       relay_leg_balance_events: rb.events.filter((e) => e.event.startsWith('Balances.')).map((e) => ({ event: e.event, data: e.data })),
-      ah_blocks: ah.blocks, relay_blocks: relay.blocks, relay_leg: {} });
+      ...(dmp ? { teleport: dmp } : {}), ah_manager: ahManager, ah_blocks: ah.blocks, relay_blocks: relay.blocks, relay_leg: {} });
     // The clean-up on the relay (relayleg.mjs): two session changes, then the clean-up's block.
     await followUpPhase(relay, rb.hash, m.relay.follow_up.call_hex, mode === 'negative', step, run.relay_leg);
     run.relay_final = await relayState(relayApi, run.relay_leg.final.hash);

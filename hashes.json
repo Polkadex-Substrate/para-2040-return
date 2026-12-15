@@ -1,11 +1,11 @@
 {
  "preimage_C": {
   "file": "call.hex",
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
+  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+  "len": 53017,
   "weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
+   "refTime": "869170035",
+   "proofSize": "161373"
   }
  },
  "parts": [
@@ -59,16 +59,16 @@
  },
  "xcm_send": {
   "file": null,
-  "hash": "0x0c471caf1c41e1bd6543cdb9643cebdc7d0a16f72adcf500ae7d648de5520f55",
-  "len": 324
+  "hash": "0xe172b24b76fe8240a0030a362ca75899189aad6c5f0f481f4fa4aa331fcf4aa0",
+  "len": 368
  },
  "relay_call": {
   "file": "relay-call.hex",
-  "hash": "0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b",
-  "len": 309,
+  "hash": "0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d",
+  "len": 353,
   "weight": {
-   "refTime": "7211772715",
-   "proofSize": "149163"
+   "refTime": "9991630715",
+   "proofSize": "182880"
   }
  },
  "relay_follow_up": {
@@ -84,25 +84,25 @@
  },
  "whitelisted_caller": {
   "dispatch_whitelisted_call": {
-   "hex": "0x4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d1300",
-   "hash": "0x4e9f7a90c4380e7fb40cf5968ef576e176ccac0e64d90bfa3036c4e7f50f845b",
+   "hex": "0x40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab21300",
+   "hash": "0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1",
    "len": 47
   },
   "submit": {
-   "hex": "0x3e003f0d01bc4002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000330218244ca3d13000164000000",
-   "hash": "0x79d77e9180283fd94ee262af8ebcfe630a6bbbe443b3ee1e81c04aa341866b64",
+   "hex": "0x3e003f0d01bc40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab213000164000000",
+   "hash": "0xa02b93f4225920a9f7cff84c1f88272a8efaa7f21222ebefb8867b1d01a989e8",
    "len": 58
   },
   "fellowship_whitelist_call": {
-   "hex": "0x4000460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-   "hash": "0xa4253af1c0285a8b418981ef02a2958908da4fcdde4b1eaf6b7b094f9de45c1d",
+   "hex": "0x40005c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
+   "hash": "0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1",
    "len": 34
   }
  },
  "root": {
   "submit": {
-   "hex": "0x3e00000002460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420a5ce00000140380000",
-   "hash": "0x9d8c301f5eb19af52eea90a33b704cbf50eee2da149933a092ad79969db9c8b9",
+   "hex": "0x3e000000025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf00000140380000",
+   "hash": "0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be",
    "len": 46
   }
  }

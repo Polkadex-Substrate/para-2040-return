@@ -6,14 +6,14 @@
  "files": [
   {
    "file": "call.hex",
-   "a": "c69db74bea0ef779f61ef0fea33e2e02997242e6247cdc5526a1609dbf356a80",
-   "b": "c69db74bea0ef779f61ef0fea33e2e02997242e6247cdc5526a1609dbf356a80",
+   "a": "3591d9385d97fbf3743558b9a7443d4e37538e50182c29a6172c1377217000a2",
+   "b": "3591d9385d97fbf3743558b9a7443d4e37538e50182c29a6172c1377217000a2",
    "same": true
   },
   {
    "file": "hashes.json",
-   "a": "c83f73bd84974e1500701dad45575009cb893d3aed010227837e8569499189b6",
-   "b": "c83f73bd84974e1500701dad45575009cb893d3aed010227837e8569499189b6",
+   "a": "633ffb88b1d93b4a9e474fa0605e54ce734df6f5e618698fe02d7531e59ec017",
+   "b": "633ffb88b1d93b4a9e474fa0605e54ce734df6f5e618698fe02d7531e59ec017",
    "same": true
   },
   {
@@ -24,8 +24,8 @@
   },
   {
    "file": "manifest.json",
-   "a": "e0c799f068ed70fef290ed2306a384cfa20a1312e8cbd3534a0b20e8fb00626d",
-   "b": "e0c799f068ed70fef290ed2306a384cfa20a1312e8cbd3534a0b20e8fb00626d",
+   "a": "c78a7d8cc5b0fbaf5aeb9d67a624bd71d18990bb95bca48ed426425d3dac98f8",
+   "b": "c78a7d8cc5b0fbaf5aeb9d67a624bd71d18990bb95bca48ed426425d3dac98f8",
    "same": true
   },
   {
@@ -48,8 +48,8 @@
   },
   {
    "file": "relay-call.hex",
-   "a": "7510c0d8a118a108ac8d2c459a9f7796077b034a2669e3d7ff31fc7876fa59fc",
-   "b": "7510c0d8a118a108ac8d2c459a9f7796077b034a2669e3d7ff31fc7876fa59fc",
+   "a": "896a93d536227b793cfedbdc369bc6ba11dea1d4600eb037523b463f158c0bf3",
+   "b": "896a93d536227b793cfedbdc369bc6ba11dea1d4600eb037523b463f158c0bf3",
    "same": true
   },
   {
@@ -60,8 +60,8 @@
   },
   {
    "file": "wrappers.json",
-   "a": "c510cad519d7b2554713a509f05e762678fcae1ce868637a1d06e346ccc51bf7",
-   "b": "c510cad519d7b2554713a509f05e762678fcae1ce868637a1d06e346ccc51bf7",
+   "a": "68695110be3230424e284d00de24c08e90846a176afa1e023113a29a0d74bc3f",
+   "b": "68695110be3230424e284d00de24c08e90846a176afa1e023113a29a0d74bc3f",
    "same": true
   },
   {
