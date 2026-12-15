@@ -140,10 +140,40 @@ async function compare(O, N) {
     ...per.filter((p) => p.totals.held.old !== p.totals.held.new).map((p) => `${p.asset}: the sibling's holding on Asset Hub moved ${fmt(p.asset, p.totals.held.new - p.totals.held.old)}`)];
   const files = fileChange(O, N);
   unexplained.push(...files.unexplained);
+  const snapshot = snapshotChange(O, N);
+  unexplained.push(...snapshot.unexplained);
+  const exclusions = exclusionChange(O, N);
   const sweepsOld = O.m.parts.at(-1).sweeps;
   const sweepsNew = N.m.parts.at(-1).sweeps;
-  return { data: { old: O.m.heads, new: N.m.heads, old_call: O.m.call, new_call: N.m.call, per, rows, files, unexplained, sweeps: { old: sweepsOld, new: sweepsNew } },
-    markdown: markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew) };
+  return { data: { old: O.m.heads, new: N.m.heads, old_call: O.m.call, new_call: N.m.call, per, rows, files, snapshot, exclusions, unexplained,
+    sweeps: { old: sweepsOld, new: sweepsNew } },
+    markdown: markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew, snapshot, exclusions) };
+}
+
+// The Polkadex snapshot against the earlier one: fields added or dropped, and the fields both have, compared. At the
+// same block the balances, accounts and old deposits may not change.
+function snapshotChange(O, N) {
+  const [a, b] = [O.s, N.s];
+  const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+  const added = keys.filter((k) => !(k in a));
+  const dropped = keys.filter((k) => !(k in b));
+  const changed = keys.filter((k) => k in a && k in b && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+  const same = keys.filter((k) => k in a && k in b && !changed.includes(k));
+  const sameBlock = a.block === b.block && a.hash === b.hash;
+  const unexplained = sameBlock ? changed.filter((k) => ['holders', 'assets', 'accounts', 'old_deposits', 'decimals'].includes(k))
+    .map((k) => `the Polkadex snapshot's ${k} changed at the same block`) : [];
+  const text = `- Polkadex snapshot${sameBlock ? ` (the same block, #${b.block})` : ''}: ${added.length ? `fields added: ${added.join(', ')}` : 'no field added'}${dropped.length ? `; dropped: ${dropped.join(', ')}` : ''}${changed.length ? `; changed: ${changed.join(', ')}` : ''}; the same: ${same.join(', ') || 'none'}.`;
+  return { added, dropped, changed, same, unexplained, text };
+}
+
+// Exclusions against the earlier build, counted by reason (manifest.json exclusions, one entry per claim).
+function exclusionChange(O, N) {
+  const by = (X) => X.m.exclusions.reduce((m, e) => ({ ...m, [e.reason]: (m[e.reason] ?? 0) + 1 }), {});
+  const [a, b] = [by(O), by(N)];
+  const reasons = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();
+  const moved = reasons.filter((r) => (a[r] ?? 0) !== (b[r] ?? 0)).map((r) => ({ reason: r, old: a[r] ?? 0, new: b[r] ?? 0 }));
+  const text = moved.length ? `- Exclusions, by reason (old -> new; ${O.m.exclusions.length} -> ${N.m.exclusions.length} in all): ${moved.map((x) => `"${x.reason}" ${x.old} -> ${x.new}`).join('; ')}.` : '- Exclusions: the same, reason for reason.';
+  return { old: O.m.exclusions.length, new: N.m.exclusions.length, moved, text };
 }
 
 // The build files against an earlier build, by sha256. Built at the same heads from the same Polkadex snapshot, the
@@ -158,21 +188,24 @@ function fileChange(O, N) {
   const design = (X) => [X.m.relay.destination ?? 'relay_multisig', X.m.relay.deposit_moves ?? '', X.m.relay.follow_up?.call_hash ?? ''].join('|');
   const has = (f) => changed.includes(f);
   const offsets = (X) => X.m.parts.map((p) => p.after).join();
+  const rows = (X) => readFileSync(`${X.dir}/list.csv`, 'utf8').trim().split('\n').slice(1).sort().join('\n');
+  const listReordered = changed.includes('list.csv') && rows(O) === rows(N);
   const unexplained = !same_inputs ? [] : [
     ...changed.filter((f) => f === 'list.csv' || f === 'relay-follow-up.hex' || /^part-\d+\.hex$/.test(f)).map((f) => `${f} changed at the same heads and from the same snapshot`),
     ...(has('relay-call.hex') && design(O) === design(N) ? ['relay-call.hex changed at the same heads with the same relay leg design'] : []),
     ...(has('call.hex') && !has('relay-call.hex') && !changed.some((f) => f.startsWith('part-')) && offsets(O) === offsets(N) ? ['call.hex changed with the same relay call, parts and offsets'] : []),
     ...(has('wrappers.json') && !has('call.hex') ? ['wrappers.json changed with the same C'] : []),
     ...(has('hashes.json') && !has('call.hex') && !has('relay-call.hex') ? ['hashes.json changed with the same C and relay call'] : [])];
-  return { same_inputs, same: all.filter((f) => !changed.includes(f)), changed, unexplained };
+  return { same_inputs, same: all.filter((f) => !changed.includes(f)), changed, list_reordered: listReordered, unexplained };
 }
 
-// The relay leg against an earlier build: what the relay call does, its hash, and what the multisig receives. Five
+// The relay leg against an earlier build: what the relay call does, its hash, and what the multisig receives. Six
 // designs so far: the deposit transferred in the relay leg (6 Dec), the deposit moved by a day-later follow-up (12 Dec,
 // option A), the deposit force-unreserved and moved in the relay leg with a day-later clean-up (14 Dec), the same
-// leg teleporting the DOT to the multisig on Asset Hub instead (14 Dec, RELAY_DOT_DESTINATION), and the same leg
+// leg teleporting the DOT to the multisig on Asset Hub instead (14 Dec, RELAY_DOT_DESTINATION), the same leg
 // sweeping everything on the relay, the manager's own DOT included, to the multisig on Asset Hub in one teleport whose
-// fees come out of the DOT, with C sweeping the manager's DOT on Asset Hub too (14 Dec, asset_hub_sweep).
+// fees come out of the DOT, with C sweeping the manager's DOT on Asset Hub too (14 Dec, asset_hub_sweep), and that
+// sweep with the manager sending exactly the deposit and keeping its own DOT (15 Dec).
 function relayChange(O, N) {
   const [o, n] = [O.m.relay, N.m.relay];
   const gets = (x) => `${x.expected_multisig} DOT on the relay${x.teleport ? ` and ${x.teleport.expected_multisig_asset_hub} DOT on Asset Hub` : ''}${x.sweep ? ` and ${x.sweep.to_multisig_dot} DOT on Asset Hub` : ''}`;
@@ -194,8 +227,12 @@ function relayChange(O, N) {
   }
   const sw = n.sweep;
   if (sw && !o.sweep) {
-    L.push(`- Relay leg: everything the para account and the manager hold on the relay now goes to the Council multisig on Asset Hub in one teleport, and both accounts are reaped (decided 14 Dec; the setting is RELAY_DOT_DESTINATION, ${N.m.relay_dot_destination.setting}, at the top of build.mjs). ${o.teleport ? 'The two `xcm_pallet.limited_teleport_assets`, each keeping a margin on the relay for its delivery fee, are replaced' : 'The para account\'s `balances.transfer_all` to the multisig and the manager\'s `balances.transfer_keep_alive` of the deposit are replaced'} by two steps after \`balances.force_unreserve\` of the ${n.deposit} DOT deposit: \`utility.${n.dispatch_as}\` from the manager with \`balances.transfer_all\` (keep_alive false) of all it holds to the para account, then \`utility.${n.dispatch_as}\` from the para account with \`xcm_pallet.execute\` of one XCM program (WithdrawAsset, then InitiateTeleport to Asset Hub with BuyExecution and DepositAsset to the multisig; no PayFees, so the fees come out of the DOT itself). The program sweeps ${sw.amount_dot} DOT: the para account's ${sw.para_account_before} DOT and the deposit, which only Root can move, and the manager's own ${sw.manager_own_free_dot} DOT, the relay existential deposit, which the manager cannot move while the deposit is reserved. The \`batch_all\` still has seven calls; the deregister, the HRMP clean-up and the scheduled clean-up with its retries are unchanged.`);
-    L.push(`- What the multisig receives from the relay leg: ${sw.to_multisig_dot} DOT on Asset Hub and nothing on the relay, against ${o.teleport ? `${o.teleport.expected_multisig_asset_hub} DOT on Asset Hub` : `${o.expected_multisig} DOT on the relay`} before. Fees: relay delivery ${sw.relay_delivery_fee_dot} and Asset Hub execution ${sw.asset_hub_fee_dot} DOT, ${sw.fees_total_dot} DOT in all. Nothing stays on the relay${o.teleport ? '' : `, where the manager kept its own ${sw.manager_own_free_dot} DOT before`}.`);
+    L.push(`- Relay leg: what only Root can move on the relay now goes to the Council multisig on Asset Hub in one teleport, and the para account is reaped (the setting is RELAY_DOT_DESTINATION, ${N.m.relay_dot_destination.setting}, at the top of build.mjs). ${o.teleport ? 'The two `xcm_pallet.limited_teleport_assets`, each keeping a margin on the relay for its delivery fee, are replaced' : 'The para account\'s `balances.transfer_all` to the multisig and the manager\'s `balances.transfer_keep_alive` of the deposit to the multisig are replaced'} by two steps after \`balances.force_unreserve\` of the ${n.deposit} DOT deposit: \`utility.${n.dispatch_as}\` from the manager with \`balances.transfer_keep_alive\` of exactly the deposit to the para account, then \`utility.${n.dispatch_as}\` from the para account with \`xcm_pallet.execute\` of one XCM program (WithdrawAsset, then InitiateTeleport to Asset Hub with BuyExecution and DepositAsset to the multisig; no PayFees, so the fees come out of the DOT itself). The program sweeps ${sw.amount_dot} DOT: the para account's ${sw.para_account_before} DOT and the deposit. The manager keeps its own ${sw.manager_keeps_dot} DOT. The \`batch_all\` still has seven calls; the deregister, the HRMP clean-up and the scheduled clean-up with its retries are unchanged.`);
+    L.push(`- What the multisig receives from the relay leg: ${sw.to_multisig_dot} DOT on Asset Hub and nothing on the relay, against ${o.teleport ? `${o.teleport.expected_multisig_asset_hub} DOT on Asset Hub` : `${o.expected_multisig} DOT on the relay`} before. Fees: relay delivery ${sw.relay_delivery_fee_dot} and Asset Hub execution ${sw.asset_hub_fee_dot} DOT, ${sw.fees_total_dot} DOT in all.`);
+  }
+  if (sw && o.sweep && o.sweep.manager_own_free_dot !== undefined && sw.manager_keeps_dot !== undefined) {
+    L.push(`- Relay leg, the manager's step (changed 15 Dec, after review): \`balances.transfer_all\` (keep_alive false) of all the manager held to the para account becomes \`balances.transfer_keep_alive\` of exactly the ${n.deposit} DOT deposit, and the program withdraws ${sw.amount_dot} DOT instead of ${o.sweep.amount_dot} (the para account's ${sw.para_account_before} DOT and the deposit). The manager keeps its own ${sw.manager_keeps_dot} DOT on the relay instead of being emptied and reaped. Before, a reserve the manager's key holder took on before the leg (a proxy, after DOT was sent to the manager) kept its last DOT out of the transfer, so the fixed withdrawal failed and \`batch_all\` reverted the whole leg. Now the leg moves only amounts that Root controls, so nothing the manager does can revert it; the variant-b-proxy-old and variant-b-proxy smokes and the proxy path run that case.`);
+    L.push(`- What the multisig receives from the relay leg: ${o.sweep.to_multisig_dot} -> ${sw.to_multisig_dot} DOT on Asset Hub, the manager's own ${o.sweep.manager_own_free_dot} DOT less; fees ${o.sweep.fees_total_dot} -> ${sw.fees_total_dot} DOT.`);
   }
   const g = N.m.asset_hub_manager_sweep;
   const addsMgr = !!g && !O.m.asset_hub_manager_sweep;
@@ -206,7 +243,7 @@ function relayChange(O, N) {
   if (O.m.call.hash !== N.m.call.hash) {
     const why = [...(o.call_hash !== n.call_hash ? ['the XCM to the relay carries the new relay call'] : []),
       ...(addsMgr ? ['C gains a third item, the manager\'s sweep on Asset Hub'] : []),
-      ...(O.m.parts.map((p) => p.after).join() !== N.m.parts.map((p) => p.after).join() ? ['the parts are scheduled at other offsets'] : []),
+      ...(N.m.parts_chain && !O.m.parts_chain ? ['the parts are chained, so C schedules only part 1'] : O.m.parts.map((p) => p.after).join() !== N.m.parts.map((p) => p.after).join() ? ['the parts are scheduled at other offsets'] : []),
       ...(O.m.parts.map((p) => p.call_hash).join() !== N.m.parts.map((p) => p.call_hash).join() ? ['the parts changed'] : [])];
     L.push(`- C: ${O.m.call.hash} (${O.m.call.len} bytes) -> ${N.m.call.hash} (${N.m.call.len} bytes)${why.length ? `: ${why.join('; ')}` : ''}.`);
   }
@@ -217,7 +254,10 @@ function relayChange(O, N) {
 function scheduleChange(O, N) {
   const L = [];
   const offs = (X) => X.m.parts.map((p) => `+${p.after}`).join(', ');
-  if (offs(O) !== offs(N)) {
+  if (N.m.parts_chain && !O.m.parts_chain) {
+    const runs = (X) => X.m.parts.map((p) => p.after + 1).join(', ');
+    L.push(`- Parts chained (15 Dec, after review). Before, C scheduled all ${O.m.parts.length} parts at once, with \`schedule_after\` ${offs(O).replace(/\+/g, '')}, so they ran ${runs(O)} relay blocks after C, and their order was a margin: a postponed payout part could run after the next one, or after the sweep. Now C schedules part 1, and each payout part is a \`utility.batch_all\` of its \`dispatch_as\` and the \`schedule_after(${N.m.part_after})\` of the next part, so a part exists only once the part before it has run. The lines are regrouped so no part needs another: ${N.m.parts.filter((p) => p.lines > 0).map((p) => `part ${p.part} pays ${p.assets.map((a) => (a === 'DOT top-up' ? 'the top-ups' : a)).join(', ')} (${p.lines} lines)`).join(', ')}. Before: ${O.m.parts.filter((p) => p.lines > 0).map((p) => `part ${p.part} ${p.lines} lines (${(p.assets ?? []).join(', ')})`).join(', ')}.`);
+  } else if (offs(O) !== offs(N)) {
     const gap = N.m.parts.length > 1 ? N.m.parts.at(-1).after - N.m.parts.at(-2).after : 0;
     L.push(`- Part offsets (relay blocks after C runs): ${offs(O)} -> ${offs(N)}. The sweep part now runs ${gap} relay blocks after the last payout part, so a payout part the scheduler postpones has that many blocks to run before the sweep.`);
   }
@@ -230,7 +270,7 @@ function scheduleChange(O, N) {
   return L;
 }
 
-function markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew) {
+function markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew, snapshot, exclusions) {
   const samePart = N.m.parts.filter((p, i) => O.m.parts[i]?.call_hash === p.call_hash).map((p) => p.part);
   const head = (k, label) => `| ${label} | #${O.m.heads[k].number} spec ${O.m.heads[k].spec} | #${N.m.heads[k].number} spec ${N.m.heads[k].spec} |`;
   const sgn = (sym, v) => `${v > 0n ? '+' : ''}${fmt(sym, v)}`;
@@ -252,7 +292,8 @@ function markdown(O, N, per, rows, files, unexplained, sweepsOld, sweepsNew) {
       ...rows.map((r) => `| ${r.address} | ${r.asset} | ${r.kind} | ${r.old === null ? '-' : fmt(r.asset, r.old)} | ${r.new === null ? '-' : fmt(r.asset, r.new)} | ${sgn(r.asset, r.delta)} | ${r.reason ?? 'UNEXPLAINED'} |`)]
       : [`None: every line pays the same account the same amount as in the old build.${samePart.length ? ` Part${samePart.length > 1 ? 's' : ''} ${samePart.length > 1 ? `${samePart.slice(0, -1).join(', ')} and ${samePart.at(-1)}` : samePart[0]} ${samePart.length > 1 ? 'have' : 'has'} the same hash as in the old build.` : ''}`]), '',
     '### Other changes', '',
-    `- Files${files.same_inputs ? ' (same heads, same Polkadex snapshot)' : ''}: ${files.changed.length ? `changed ${files.changed.join(', ')}` : 'none changed'}; byte-identical ${files.same.join(', ') || 'none'}.`,
+    `- Files${files.same_inputs ? ' (same heads, same Polkadex snapshot)' : ''}: ${files.changed.length ? `changed ${files.changed.join(', ')}` : 'none changed'}; byte-identical ${files.same.join(', ') || 'none'}.${files.list_reordered ? ' list.csv has the same rows as before, in a new order: the order of the parts.' : ''}`,
+    snapshot.text, exclusions.text,
     ...(sweepsOld !== sweepsNew ? [`- Sweep part: ${sweepsOld} -> ${sweepsNew} transfer_all calls. The added one, before the last DOT sweep, closes the last asset account the old build left in the sibling (the 6 Dec open point), so the sibling has no consumer left and the last DOT transfer_all reaps it. The 0.0100000000 DOT existential deposit that stayed in the sibling now reaches the multisig.`] : []),
     ...((O.m.late_withdrawal_payee?.decision ?? '') !== (N.m.late_withdrawal_payee?.decision ?? '') ? ['- Late withdrawal: the payee is unchanged (14QvqdDw…); its note now reads decided instead of provisional.'] : []),
     ...['asset_hub', 'relay'].filter((k) => O.m.heads[k].spec !== N.m.heads[k].spec).map((k) => `- ${k === 'asset_hub' ? 'Asset Hub' : 'Relay'} runtime upgraded from spec ${O.m.heads[k].spec} to ${N.m.heads[k].spec} between the heads; weights and checks are taken at the new head.`),

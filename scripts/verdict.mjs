@@ -1,9 +1,9 @@
 // Copyright (C) 2026 The Polkadex Authors.
 // Judges one rehearsal run: PASS or FAIL per gate, from the run's events, balances and relay state.
-// Usage: node verdict.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred|spent
+// Usage: node verdict.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred|spent|proxy|crowded|extra
 // Writes <call-dir>/rehearsal-<mode>/verdict.json and <call-dir>/rehearsal-<mode>-<ah block>.md; exit 0 only on all PASS.
 import { readFileSync } from 'node:fs';
-import { ACCOUNTS, ASSETS, hex, json, parseArgs, readJson, units, writeOut } from './lib.mjs';
+import { ACCOUNTS, ASSETS, hex, json, parseArgs, parseUnits, readJson, units, writeOut } from './lib.mjs';
 import { sweepGates, teleportGates } from './relayleg.mjs';
 
 const RC_DAY = 14_400;   // relay blocks per day (6 s blocks)
@@ -29,41 +29,60 @@ function segment(block, task) {
 const ok = (e) => e && (e.data?.[2]?.ok !== undefined || e.data?.[0]?.ok !== undefined || e.data?.[1]?.ok !== undefined) && !e.error;
 const count = (events, name) => events.filter((e) => e.event === name).length;
 
-function partGates(run, m, list, negative) {
+// The chain of parts (rehearse.mjs followParts): part 1 scheduled by C and each later part by the part before it, for
+// the relay number `after` + 1 past the one at which that one ran, as the bytes of part-<k>.hex; each part dispatched Ok
+// at that number (the crowded run: part 1 one number later, postponed behind the crowded task), its dispatch_as Ok and,
+// but in the negative run, every line and sweep completed; each payout part's batch_all scheduled the next part.
+// Returns the gates and the result of every line and sweep, in call order.
+function partGates(run, m, list, mode) {
   const gates = [];
-  const byNow = new Map(run.ah_blocks.map((b) => [b.now, b]));
-  const items = [];                       // every Utility item result of the parts, in call order
-  const ran = [];                         // per part: its relay number and the Asset Hub block it ran in
+  const items = [];
+  const chain = run.parts_chain ?? [];
+  const byNumber = new Map(run.ah_blocks.map((b) => [b.number, b]));
+  const n = m.parts.length;
   for (const [k, p] of m.parts.entries()) {
-    const sched = run.parts_scheduled.find(([w]) => w === (run.dispatch_when ?? run.enactment_when) + p.after + 1);
-    const block = sched && byNow.get(sched[0]);
-    const seg = block && segment(block, sched);
     const name = `part ${k + 1}`;
-    if (!seg) { gates.push([`${name}: dispatched in its own block (relay ${sched?.[0]})`, false, 'no Scheduler.Dispatched for the task in that block (postponed or missing)']); continue; }
-    ran.push({ part: k + 1, relay: sched[0], block: block.number });
-    const asEv = seg.events.find((e) => e.event === 'Utility.DispatchedAs');
-    const failed = seg.events.filter((e) => e.event === 'Utility.ItemFailed');
-    const done = count(seg.events, 'Utility.ItemCompleted');
-    seg.events.filter((e) => /^Utility\.Item(Completed|Failed)$/.test(e.event)).forEach((e) => items.push({ part: k + 1, ok: e.event === 'Utility.ItemCompleted', error: e.error ?? null }));
+    const c = chain.find((x) => x.part === k + 1);
+    const by = k === 0 ? 'C' : `part ${k}`;
+    const ranAt = k === 0 ? run.dispatch_when : chain.find((x) => x.part === k)?.dispatched_now;
+    const due = ranAt + p.after + 1;
+    gates.push([`${name}: scheduled by ${by} for relay ${due} (${p.after + 1} after the relay number ${by} ran at), Root, priority ${m.priority}, as part-${k + 1}.hex (Lookup ${p.call_hash.slice(0, 10)}…, ${p.call_len} bytes)`,
+      !!c && c.scheduled_by === by && c.when === due && c.hash === p.call_hash && c.len === p.call_len && c.priority === m.priority && same(c.origin, { system: { root: null } }),
+      c ? `scheduled in AH #${c.scheduled_block} at relay ${c.scheduled_now} by ${c.scheduled_by}, for relay ${c.when}` : 'not scheduled']);
+    if (!c || c.dispatched_block === undefined) { gates.push([`${name}: dispatched`, false, 'no Scheduler.Dispatched for the task']); continue; }
+    const seg = segment(byNumber.get(c.dispatched_block), [c.when, c.index]);
+    const late = c.dispatched_now - c.when;
+    const postponed = mode === 'crowded' && k === 0;
+    gates.push([`${name}: Scheduler.Dispatched Ok at relay ${c.dispatched_now} (AH #${c.dispatched_block}), ${postponed ? 'one relay number after it was due (postponed behind the crowded task)' : 'the relay number it was due'}`,
+      !!seg && ok(seg.dispatched) && seg.dispatched.data[2].ok !== undefined && late === (postponed ? 1 : 0), `${seg?.dispatched?.error ?? ''}${late ? `ran ${late} relay number(s) after it was due` : ''}`]);
+    if (!seg) continue;
+    const at = seg.events.findIndex((e) => e.event === 'Utility.DispatchedAs');
+    const inner = at < 0 ? [] : seg.events.slice(0, at);
+    const outer = at < 0 ? [] : seg.events.slice(at + 1);
+    inner.filter((e) => /^Utility\.Item(Completed|Failed)$/.test(e.event)).forEach((e) => items.push({ part: k + 1, ok: e.event === 'Utility.ItemCompleted', error: e.error ?? null }));
+    gates.push([`${name}: Utility.DispatchedAs Ok`, at >= 0 && seg.events[at].data[0].ok !== undefined, at >= 0 ? (seg.events[at].error ?? '') : 'no Utility.DispatchedAs']);
+    const failed = inner.filter((e) => e.event === 'Utility.ItemFailed');
+    const done = count(inner, 'Utility.ItemCompleted');
     const expectItems = p.lines + p.sweeps;
-    gates.push([`${name}: Scheduler.Dispatched Ok at relay ${sched[0]} (AH #${block.number})`, ok(seg.dispatched) && seg.dispatched.data[2].ok !== undefined, seg.dispatched.error ?? '']);
-    gates.push([`${name}: Utility.DispatchedAs Ok`, !!asEv && asEv.data[0].ok !== undefined, asEv?.error ?? '']);
-    if (!negative) {
-      gates.push([`${name}: BatchCompleted, ${done}/${expectItems} items, 0 ItemFailed`, count(seg.events, 'Utility.BatchCompleted') === 1 && failed.length === 0 && done === expectItems,
+    if (mode !== 'negative') {
+      gates.push([`${name}: BatchCompleted, ${done}/${expectItems} items, 0 ItemFailed`, count(inner, 'Utility.BatchCompleted') === 1 && failed.length === 0 && done === expectItems,
         failed.map((f) => f.error).join('; ')]);
     }
+    if (k < n - 1) {
+      const next = outer.filter((e) => e.event === 'Scheduler.Scheduled');
+      const nextDue = c.dispatched_now + m.parts[k + 1].after + 1;
+      gates.push([`${name}: its batch_all completed and scheduled part ${k + 2} (Scheduler.Scheduled for relay ${nextDue})`,
+        count(outer, 'Utility.BatchCompleted') === 1 && next.length === 1 && next[0].data[0] === nextDue, next.map((e) => JSON.stringify(e.data)).join('; ') || 'no Scheduler.Scheduled']);
+    }
   }
-  if (m.parts.length > 1) {
-    const n = m.parts.length;
-    const sweep = ran.find((x) => x.part === n);
-    const pays = ran.filter((x) => x.part < n);
-    gates.push([`part ${n} (the sweep) ran after every payout part, scheduled ${m.parts[n - 1].after - m.parts[n - 2].after} relay blocks after part ${n - 1}`,
-      !!sweep && pays.length === n - 1 && pays.every((x) => x.block < sweep.block), ran.map((x) => `part ${x.part} relay ${x.relay} AH #${x.block}`).join(', ')]);
-  }
+  const ran = chain.filter((c) => c.dispatched_block !== undefined).sort((a, b) => a.part - b.part);
+  gates.push([`part ${n} (the sweep) ran after every payout part, each part after the one that scheduled it`,
+    ran.length === n && ran.every((c, i) => i === 0 || c.dispatched_block > ran[i - 1].dispatched_block),
+    ran.map((c) => `part ${c.part} relay ${c.dispatched_now} AH #${c.dispatched_block}`).join(', ')]);
   return { gates, items };
 }
 
-function deltaGates(run, m, list, extra) {
+function deltaGates(run, m, list, extra, mode) {
   const want = new Map();
   for (const l of list.filter((x) => x.kind !== 'sweep')) want.set(`${l.pubkey}|${l.asset}`, (want.get(`${l.pubkey}|${l.asset}`) ?? 0n) + l.amount);
   for (const r of m.returns ?? []) want.set(`${r.to_pubkey}|${r.id}`, (want.get(`${r.to_pubkey}|${r.id}`) ?? 0n) + BigInt(r.amount_units));
@@ -73,17 +92,26 @@ function deltaGates(run, m, list, extra) {
   const gates = [[`every line's Asset Hub delta equals its amount (${want.size} account-asset pairs, top-ups included)`, bad.length === 0,
     bad.slice(0, 10).map(([k, v]) => `${k}: want ${v} got ${val(run.after, k) - val(run.before, k)}`).join('; ')]];
   const sib = hex(ACCOUNTS.sibling);
-  const left = ASSETS.map(([s]) => [s, val(run.after, `${sib}|${s}`)]).filter(([, v]) => v !== 0n);
-  gates.push(['sibling account empty in all five assets (DOT 0 or reaped)', left.length === 0,
+  const ed = parseUnits(m.asset_hub.existential_deposit, 10);
+  const keep = mode === 'extra' ? { DOT: ed } : {};   // the extra run: the extra asset keeps the sibling open with its ED
+  const left = ASSETS.map(([s]) => [s, val(run.after, `${sib}|${s}`)]).filter(([s, v]) => v !== (keep[s] ?? 0n));
+  gates.push([mode === 'extra' ? `sibling account empty in the four tokens, DOT down to the ${units(ed, 10)} DOT existential deposit` : 'sibling account empty in all five assets (DOT 0 or reaped)', left.length === 0,
     left.map(([s, v]) => `${s} ${units(v, DEC[s])} left`).join('; ') + (left.length ? `; other assets held: ${JSON.stringify(m.asset_hub.sibling_other_assets)}` : '')]);
-  // Strict: the account itself is gone (no provider, consumer or balance) and it holds no asset account of any id.
+  // Strict: the account itself is gone (no provider, consumer or balance) and it holds no asset account of any id. The
+  // extra run: the account stays, with the ED and the extra asset's account, and no other asset account.
   const sa = run.sibling_after;
   const acct = sa?.account;
   const reaped = !!acct && ['providers', 'consumers', 'sufficients'].every((k) => Number(acct[k]) === 0)
     && BigInt(acct.data.free) === 0n && BigInt(acct.data.reserved) === 0n;
-  gates.push([`sibling account reaped: no System.Account and no asset account left (${sa?.asset_ids_checked ?? 0} asset ids checked)`,
-    reaped && sa.asset_accounts.length === 0 && sa.asset_ids_checked > 0,
-    !sa ? 'not recorded' : `${reaped ? '' : `System.Account ${JSON.stringify(acct)}`}${sa.asset_accounts.length ? ` asset accounts left: ${JSON.stringify(sa.asset_accounts)}` : ''}`]);
+  const detail = !sa ? 'not recorded' : `${reaped ? '' : `System.Account ${JSON.stringify(acct)}`}${sa.asset_accounts.length ? ` asset accounts left: ${JSON.stringify(sa.asset_accounts)}` : ''}`;
+  if (mode === 'extra') {
+    const x = run.extra?.asset;
+    gates.push([`extra: the sibling is not reaped: it keeps ${units(ed, 10)} DOT and the 1 unit of asset ${x}, and no other asset account (${sa?.asset_ids_checked ?? 0} asset ids checked)`,
+      !!acct && !reaped && BigInt(acct.data.free) === ed && sa.asset_accounts.length === 1 && sa.asset_accounts[0].id === x && BigInt(sa.asset_accounts[0].balance) === 1n, detail]);
+  } else {
+    gates.push([`sibling account reaped: no System.Account and no asset account left (${sa?.asset_ids_checked ?? 0} asset ids checked)`,
+      reaped && sa.asset_accounts.length === 0 && sa.asset_ids_checked > 0, detail]);
+  }
   const ms = hex(ACCOUNTS.multisig);
   const msBad = ASSETS.map(([s]) => [s, BigInt(m.multisig_expected[s].units) + (extra.multisigAdd[s] ?? 0n), val(run.after, `${ms}|${s}`) - val(run.before, `${ms}|${s}`)])
     .filter(([, w, g]) => w !== g);
@@ -98,7 +126,7 @@ function deferredGates(run, m, step, gates, wlGate) {
   const d = step('deferred at enactment');
   const e = step('relayer before whitelisting');
   const r = step('relayed');
-  const partTimes = m.parts.map((p) => d.now + p.after + 1);
+  const partTimes = [d.now + m.parts[0].after + 1];
   gates.push(['enactment: Whitelist.DispatchDeferred (C not whitelisted yet); no part scheduled, no XCM sent, sibling unchanged',
     d.dispatch_deferred === true && d.whitelisted_call_dispatched === false && !(d.scheduled ?? []).some(([w]) => partTimes.includes(w))
       && d.xcm_sent === false && String(d.sibling_free_before) === String(d.sibling_free_after),
@@ -187,8 +215,8 @@ function relayLegGates(run, m) {
       [`relay leg: the manager keeps its ${units(free(b.manager), 10)} DOT free and has nothing reserved`,
         !!mgr && mgr.providers >= 1 && free(mgr) === free(b.manager) && reserved(mgr) === 0n, `free ${units(free(mgr), 10)}, reserved ${units(reserved(mgr), 10)} (before: ${units(free(b.manager), 10)} free, ${units(reserved(b.manager), 10)} reserved)`],
     ]),
-    [`relay leg: Registrar.PendingRefunds(2040) records the manager and ${r.deposit} DOT, with nothing reserved behind it (stale until the clean-up)`,
-      pr?.manager === ACCOUNTS.manager && BigInt(pr?.deposit ?? -1) === deposit && reserved(mgr) === 0n, JSON.stringify(pr)],
+    [`relay leg: Registrar.PendingRefunds(2040) records the manager and ${r.deposit} DOT, with none of the deposit reserved behind it (stale until the clean-up): the manager's reserved balance is ${units(reserved(b.manager) - deposit, 10)} DOT, what it held reserved besides the deposit`,
+      pr?.manager === ACCOUNTS.manager && BigInt(pr?.deposit ?? -1) === deposit && reserved(mgr) === reserved(b.manager) - deposit, `${JSON.stringify(pr)}; manager reserved ${units(reserved(mgr), 10)} DOT`],
     [`relay leg: one task scheduled, at relay ${when} (relay leg block + ${f.after + 1}): named ${f.task_name.slice(0, 10)}…, Root, priority ${f.priority}, no period, the clean-up call inline`,
       s1.tasks?.length === 1 && t.when === when && t.agenda_size === 1 && same(s1.lookup, [t.when, t.index]) && same(added, [when]) && same(sched, [[t.when, t.index]])
         && t.task.maybeId === f.task_name && t.task.priority === f.priority && t.task.maybePeriodic === null && same(t.task.origin, { system: { root: null } }) && t.task.call?.inline === f.call_hex,
@@ -200,7 +228,9 @@ function relayLegGates(run, m) {
 }
 
 // The clean-up: two session changes offboard 2040; then (negative run first: an early run that fails, moves nothing
-// and queues an unnamed retry) the task removes the stale PendingRefunds entry and moves no DOT.
+// and queues an unnamed retry) the task removes the stale PendingRefunds entry. Its unreserve of the recorded deposit
+// releases what the manager still holds reserved, up to the deposit, into the manager's own free balance: nothing in the
+// normal run, the proxy deposit in the proxy run. No DOT leaves the manager.
 function followUpGates(run, m, negative) {
   const leg = run.relay_leg ?? {};
   const r = m.relay;
@@ -213,7 +243,7 @@ function followUpGates(run, m, negative) {
   const off = leg.offboarded ?? {};
   gates.push([`two session changes: session ${s1.session} -> ${s1.session + 2}; 2040 gone from Paras.ParaLifecycles; refund entry still there, nothing moved`,
     ss.length === 2 && ss[0].session_after === s1.session + 1 && ss[1].session_after === s1.session + 2 && off.lifecycle === null && same(accounts(off), accounts(s1)),
-    `${ss.map((x) => `session ${x.session_before}->${x.session_after} at #${x.block} (${Math.round(x.seconds)} s)`).join(', ')}; lifecycle ${JSON.stringify(off.lifecycle ?? '?')}`]);
+    `${ss.map((x) => `session ${x.session_before}->${x.session_after} at #${x.block} (${Math.round(x.seconds)} s)`).join(', ')}; lifecycle ${off.lifecycle === null ? 'none (2040 gone)' : JSON.stringify(off.lifecycle)}`]);
   let target = when;
   if (negative) {
     const e = leg.early ?? {};
@@ -230,24 +260,29 @@ function followUpGates(run, m, negative) {
   const fe = fin.events ?? [];
   const d = fe.find((x) => x.event === 'Scheduler.Dispatched' && x.data[0][0] === target);
   const bal = fe.filter((x) => x.event.startsWith('Balances.'));
-  const zero = bal.filter((x) => x.event === 'Balances.Unreserved' && x.data[0] === ACCOUNTS.manager && BigInt(x.data[1]) === 0n);
+  const deposit = BigInt(r.deposit_planck);
+  const held = reserved(fin.before?.manager);
+  const u = held < deposit ? held : deposit;   // what the clean-up's unreserve can release on the manager
+  const unres = bal.filter((x) => x.event === 'Balances.Unreserved' && x.data[0] === ACCOUNTS.manager);
   const before = run.relay_before;
   const mgr = run.relay_final?.manager;
   gates.push([`clean-up: Scheduler.Dispatched Ok at relay ${target}${negative ? ' (the retry)' : ' (the named task)'}`,
     fin.block === target && !!d && !d.error && d.data[2]?.ok !== undefined && d.data[1] === (negative ? null : f.task_name), d?.error ?? (d ? '' : 'no dispatch')]);
   gates.push(['clean-up: Registrar.PendingRefunds(2040) cleared, Registrar.Deregistered fired',
-    fin.after?.pending_refund === null && fe.some((x) => x.event === 'Registrar.Deregistered'), JSON.stringify(fin.after?.pending_refund ?? '?')]);
-  gates.push([`clean-up: no DOT moved (${r.sweep ? 'no balance event but at most an Unreserved of 0 on the manager, which has no account left' : 'the only balance event is an Unreserved of 0 on the manager'}); manager, multisig and para account unchanged; no task left`,
-    bal.length === zero.length && zero.length <= 1 && same(fin.after?.manager, fin.before?.manager) && same(fin.after?.multisig, fin.before?.multisig)
-      && same(fin.after?.para_account, fin.before?.para_account) && (fin.after?.tasks ?? [null]).length === 0 && fin.after?.lookup === null,
-    bal.map((x) => `${x.event} ${JSON.stringify(x.data)}`).join('; ').slice(0, 300)]);
+    fin.after?.pending_refund === null && fe.some((x) => x.event === 'Registrar.Deregistered'), fin.after?.pending_refund === null ? 'none' : JSON.stringify(fin.after?.pending_refund)]);
+  gates.push([`clean-up: no DOT leaves the manager: the only balance event is at most one Balances.Unreserved on it, of what it still held reserved up to the deposit (${units(u, 10)} DOT here), which stays in its free balance; multisig and para account unchanged; no task left`,
+    bal.length === unres.length && unres.length <= 1 && BigInt(unres[0]?.data?.[1] ?? 0) === u
+      && free(fin.after?.manager) === free(fin.before?.manager) + u && reserved(fin.after?.manager) === held - u
+      && same(fin.after?.multisig, fin.before?.multisig) && same(fin.after?.para_account, fin.before?.para_account) && (fin.after?.tasks ?? [null]).length === 0 && fin.after?.lookup === null,
+    bal.map((x) => `${x.event} ${JSON.stringify(x.data)}`).join('; ').slice(0, 300) || 'no balance event']);
   const T = r.teleport;
   if (r.sweep) {
     const gone = (x) => !!x && Number(x.providers) === 0 && Number(x.consumers) === 0 && free(x) === 0n && reserved(x) === 0n;
     gates.push(['relay: the Council multisig on the relay unchanged from the head to the end (it receives nothing there)', same(run.relay_final?.multisig, before.multisig),
       `free ${units(free(before.multisig), 10)} -> ${units(free(run.relay_final?.multisig), 10)}`]);
-    gates.push(['relay: nothing stays on the relay at the end: the para account and the manager hold no DOT and have no account',
-      gone(run.relay_final?.para_account) && gone(mgr), `para account ${JSON.stringify(run.relay_final?.para_account)}; manager ${JSON.stringify(mgr)}`.slice(0, 300)]);
+    gates.push([`relay: at the end the para account has no account, and the manager keeps its own ${units(free(before.manager), 10)} DOT${u ? ` and the ${units(u, 10)} DOT the clean-up released` : ''}, with ${units(reserved(before.manager) - deposit - u, 10)} DOT reserved`,
+      gone(run.relay_final?.para_account) && !!mgr && Number(mgr.providers) >= 1 && free(mgr) === free(before.manager) + u && reserved(mgr) === reserved(before.manager) - deposit - u,
+      `para account ${JSON.stringify(run.relay_final?.para_account)}; manager ${units(free(mgr), 10)} free, ${units(reserved(mgr), 10)} reserved`.slice(0, 300)]);
   } else if (T) {
     const para = run.relay_final?.para_account;
     gates.push(['relay: the Council multisig on the relay unchanged from the head to the end (it receives nothing there)', same(run.relay_final?.multisig, before.multisig),
@@ -311,13 +346,25 @@ function main() {
     dispatchBlock = run.ah_blocks.find((b) => b.label === 'relayer dispatches the deferred call');
     at = 'relayed dispatch';
   }
-  const expectWhen = m.parts.map((p) => (run.dispatch_when ?? run.enactment_when) + p.after + 1);
-  gates.push([`${at} scheduled ${m.parts.length} parts at relay ${expectWhen.join(', ')}`, expectWhen.every((w) => run.parts_scheduled.some(([x]) => x === w)), JSON.stringify(run.parts_scheduled)]);
+  const firstDue = run.dispatch_when + m.parts[0].after + 1;
+  const byC = (run.parts_chain ?? []).filter((c) => c.scheduled_by === 'C').map((c) => c.part);
+  gates.push([`${at} scheduled part 1 for relay ${firstDue} and no other part; each later part is scheduled by the part before it`,
+    same(byC, [1]) && run.parts_scheduled.some(([w]) => w === firstDue), `parts scheduled by C: ${JSON.stringify(byC)}; tasks scheduled: ${JSON.stringify(run.parts_scheduled)}`]);
   gates.push([`${at}: XCM to the relay sent (PolkadotXcm.Sent)`, !!dispatchBlock && dispatchBlock.events.some((e) => e.event === 'PolkadotXcm.Sent') && run.ump.length > 0, `UMP ${run.ump.map((u) => `${u.messages.length} msg ${u.messages.map((x) => x.len)} bytes`).join(', ')}`]);
-  const { gates: pg, items } = partGates(run, m, list, negative);
+  const { gates: pg, items } = partGates(run, m, list, mode);
   gates.push(...pg);
-  gates.push(['no PermanentlyOverweight, CallUnavailable or postponed task', !allAh.some((e) => BAD.test(e.event)) && pg.every(([n, p]) => p || !n.includes('dispatched in its own block')),
-    allAh.filter((e) => BAD.test(e.event)).map((e) => e.event).join(', ')]);
+  const bad = allAh.filter((e) => BAD.test(e.event) && !(mode === 'crowded' && e.event === 'Scheduler.AgendaIncomplete'));
+  gates.push([mode === 'crowded' ? 'no PermanentlyOverweight, CallUnavailable or RetryFailed (the crowded run postpones part 1 on purpose)' : 'no PermanentlyOverweight, CallUnavailable, RetryFailed or postponed task',
+    bad.length === 0, bad.map((e) => e.event).join(', ')]);
+  if (mode === 'crowded') {
+    const c = run.crowded ?? {};
+    const blk = run.ah_blocks.find((b) => b.now === c.when);
+    const d = blk?.events.find((e) => e.event === 'Scheduler.Dispatched' && e.data[0][0] === c.when && e.data[0][1] === c.index);
+    const p1 = (run.parts_chain ?? []).find((x) => x.part === 1);
+    gates.push([`crowded: a Root task declaring ${c.share} of MaximumWeight, at priority 0 in part 1's agenda (relay ${c.when}), ran first there; part 1 (priority ${m.priority}) did not fit beside it and ran at relay ${c.when + 1}`,
+      !!d && !d.error && d.data[2]?.ok !== undefined && p1?.when === c.when && p1?.dispatched_now === c.when + 1,
+      `${d ? `task dispatched at relay ${c.when}` : 'task not dispatched'}; part 1 due ${p1?.when}, ran ${p1?.dispatched_now}; AgendaIncomplete ${JSON.stringify(run.agenda_incomplete ?? [])}`]);
+  }
 
   // Negative run: exactly the two broken lines fail; their amounts reach the multisig.
   const extra = { lineAdjust: new Map(), multisigAdd: {} };
@@ -339,6 +386,7 @@ function main() {
     extra.multisigAdd.DOT = (extra.multisigAdd.DOT ?? 0n) + BigInt(m.relay.teleport.expected_multisig_asset_hub_planck);
     extra.teleport = m.relay.teleport.expected_multisig_asset_hub;
   }
+  if (mode === 'extra') extra.multisigAdd.DOT = (extra.multisigAdd.DOT ?? 0n) - parseUnits(m.asset_hub.existential_deposit, 10);
   if (m.relay.sweep) {   // the relay leg's sweep, and C's sweep of the manager's DOT on Asset Hub, reach the same multisig
     const g = m.asset_hub_manager_sweep;
     const add = BigInt(m.relay.sweep.to_multisig) + (spent ? 0n : BigInt(g.moved_planck));
@@ -347,8 +395,22 @@ function main() {
       : `${units(add, 10)} DOT the relay leg sweeps to it and C moves from the manager's account there`;
     gates.push(managerAhGate(run, g, dispatchBlock, spent));
   }
-  gates.push(...deltaGates(run, m, list, extra));
-  gates.push(...relayLegGates(run, m), ...followUpGates(run, m, negative));
+  if (mode === 'extra') {
+    const x = run.extra ?? {};
+    const last = (run.parts_chain ?? []).find((c) => c.part === m.parts.length);
+    gates.push([`extra: one block before the sweep part, asset ${x.asset} created and 1 unit minted to the sibling (an asset account the call does not sweep)`,
+      !!x.block && x.now === (last?.when ?? 0) - 1 && BigInt(x.sibling_asset_account?.balance ?? 0) === 1n, `AH #${x.block} at relay ${x.now}; the sweep part due ${last?.when}`]);
+  }
+  if (mode === 'proxy') {
+    const px = step('proxy: the manager adds a proxy on the relay before the relay leg');
+    const b = run.relay_before?.manager;
+    const extraReserved = reserved(b) - BigInt(m.relay.deposit_planck);
+    gates.push([`proxy: before the relay leg the manager's key holder added a proxy: ${units(extraReserved, 10)} DOT reserved next to the deposit, ${units(free(b), 10)} DOT left free (under 2 DOT, which made the relay call of 16f9018 revert)`,
+      !!px.after && same(px.after, b) && (px.proxies?.[0] ?? []).length === 1 && extraReserved > 0n && free(b) < 20_000_000_000n,
+      `free set to ${units(BigInt(px.free_set_to ?? 0), 10)} DOT, then ${JSON.stringify(px.events?.map((e) => e[0]) ?? [])}`.slice(0, 300)]);
+  }
+  gates.push(...deltaGates(run, m, list, extra, mode));
+  gates.push(...relayLegGates(run, m), ...(mode === 'crowded' || mode === 'extra' ? [] : followUpGates(run, m, negative)));
   const weights = m.parts.map((p) => ({ part: p.part, lines: p.lines, sweeps: p.sweeps, ref_time: p.weight.refTime, proof_size: p.weight.proofSize, pct: p.pct_of_max }));
   gates.push(['weights: every part at or under 50% of MaximumWeight in both dimensions', weights.every((w) => w.pct.refTime <= 50 && w.pct.proofSize <= 50), weights.map((w) => `part ${w.part} ${w.pct.refTime}%/${w.pct.proofSize}%`).join(', ')]);
 

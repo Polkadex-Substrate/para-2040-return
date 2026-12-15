@@ -12,7 +12,7 @@ This build is pinned to Polkadex #13667676, Asset Hub #24381849 and relay #34301
 | File | What it is |
 |---|---|
 | call.hex | The call C, the preimage to note |
-| part-1.hex, part-2.hex, part-3.hex | The three parts that C schedules on Asset Hub |
+| part-1.hex, part-2.hex, part-3.hex | The three parts on Asset Hub: C schedules part 1, and each payout part schedules the next |
 | relay-call.hex, relay-follow-up.hex | The relay leg sent by XCM, and the clean-up it schedules |
 | hashes.json, wrappers.json | Hashes, sizes and weights, and the governance wrappers |
 | list.csv | The payout list, one row per line |
@@ -20,9 +20,11 @@ This build is pinned to Polkadex #13667676, Asset Hub #24381849 and relay #34301
 | pdex-snapshot.json | The Polkadex balances at #13667676 |
 | DIFF.md, diff.json | Changes from earlier builds |
 | determinism.json | The second build from a separately fetched snapshot, compared file by file |
+| collectives-whitelist.json | The Fellowship's call on the Collectives chain that whitelists C, with a dry run on Collectives and on Asset Hub |
+| doctored/ | The build on a doctored copy of the snapshot, to check two exclusion rules |
 | summary.json | The build in short: the call, the heads, the rehearsal runs |
 | rehearsal-*.md, rehearsal-*/ | The fork rehearsal of each path, with its run and verdict |
-| variant-b/ | The relay leg run alone on fresh forks before the rehearsals, as a smoke test |
+| variant-b/, variant-b-proxy/, variant-b-proxy-old/ | The relay leg run alone on fresh forks before the rehearsals, as smoke tests: as it is, and after the manager adds a proxy, with this build's relay call and with the previous build's |
 | run-logs/ | The logs of the build and rehearsal runs |
 | scripts/ | The scripts that built and rehearsed the call |
 
@@ -32,9 +34,15 @@ This build is pinned to Polkadex #13667676, Asset Hub #24381849 and relay #34301
 sha256sum -c SHA256SUMS
 ```
 
+SHA256SUMS covers every file of the repository, README.md and LICENSE included.
+
 ## Rebuild and rehearse
 
-You need Python 3 with substrate-interface, and Node 22. In scripts/, run `npm ci`, then the four steps under "How to reproduce" in REVIEW.md from that folder. The scripts write to scripts/out/call-13667676/, so compare that folder with the files here. snapshot_pdex.py also reads scripts/out/late-deposits.json, whose sha256 is recorded in pdex-snapshot.json.
+You need Python 3.12 and Node 22. In scripts/, run `pip install -r requirements.txt` and `npm ci`, then the steps under "How to reproduce" in REVIEW.md from that folder. The scripts write to scripts/out/call-13667676/, so compare that folder with the files here.
+
+snapshot_pdex.py reads two inputs in scripts/out/ and records the sha256 of each in pdex-snapshot.json: late-withdrawals.json, which late_withdrawals.py writes from Polkadex state, and late-deposits.json, which late_deposits.mjs checks row by row against the relay's queue of messages for 2040. The Python scripts read wss://so.polkadex.ee unless the environment variable PDEX_ENDPOINT names another Polkadex node.
+
+build.mjs stops unless Asset Hub and the relay each run their latest runtime at the pinned heads. The build can be repeated at these heads only until the next runtime upgrade of either chain; after that, rebuild at new heads and compare with DIFF.md.
 
 Copyright (C) 2026 The Polkadex Authors.
 

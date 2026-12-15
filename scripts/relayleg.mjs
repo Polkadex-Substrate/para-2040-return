@@ -16,14 +16,18 @@
 // Asset Hub one message per teleport; Asset Hub takes the same amount from its teleport check account, keeps its
 // execution fee and deposits the rest to the multisig. The relay takes a delivery fee from the sender after the
 // teleported DOT, so each sender keeps a margin for it, on top of the existential deposit that keeps it open.
-// With the sweep, everything both accounts hold goes to the multisig on Asset Hub in one teleport, and both are reaped:
-// the manager's DOT joins the para account by transfer_all, then the para account runs one XCM program (sweepProgram)
-// for the para account's DOT, the deposit and the manager's own DOT, in which the relay takes its delivery fee out of
-// the teleported DOT, so nothing is kept back. The manager's own DOT is its existential deposit, which it cannot move
-// while the deposit is reserved (the reserve holds a consumer reference), so the amount is fixed until the leg runs.
+// With the sweep, what only Root can move goes to the multisig on Asset Hub in one teleport: the manager sends exactly
+// the released deposit to the para account (transfer_keep_alive), then the para account runs one XCM program
+// (sweepProgram) for its own DOT and the deposit, in which the relay takes its delivery fee out of the teleported DOT,
+// so nothing is kept back and the para account is reaped. Both amounts are fixed: nobody holds the para account's key,
+// and the manager's key holder can neither touch the reserved deposit nor make the exact transfer of it fail. The
+// manager keeps its own DOT on the relay. Until 15 Dec the manager sent all it held (transfer_all) and the program
+// withdrew that too; a reserve the key holder took before the leg then kept the manager's existential deposit back,
+// the fixed withdrawal failed and batch_all reverted the whole leg.
 import { setStorage } from '@acala-network/chopsticks';
 import { stringToU8a } from '@polkadot/util';
 import { blake2AsHex } from '@polkadot/util-crypto';
+import { signed } from './forks.mjs';
 import { ACCOUNTS, PARA, assert, hex, units } from './lib.mjs';
 
 export const AH_PARA = 1000;
@@ -73,8 +77,8 @@ const sweepExecute = (api, amount, maxWeight) => api.tx.utility.dispatchAsFallib
 // the manager's deposit and send it on to the multisig, and schedule the clean-up with its retries. Without `teleport`
 // or `sweep` the DOT moves to the multisig on the relay (balances.transfer_all, and transfer_keep_alive of exactly the
 // deposit); with `teleport` ({ para, manager }: the amounts) both senders teleport it to the multisig on Asset Hub.
-// With `sweep` ({ amount, maxWeight }) the manager sends all it holds to the para account (transfer_all, keep_alive
-// false), and the para account runs its program for `amount`: its own DOT, the deposit and the manager's own DOT.
+// With `sweep` ({ amount, maxWeight }) the manager sends exactly the deposit to the para account (transfer_keep_alive),
+// and the para account runs its program for `amount`: its own DOT and the deposit.
 // batch_all and dispatch_as_fallible make it all or nothing: if a transfer fails, nothing of the relay leg stays.
 export function relayLegCall(api, { inbound, outbound, deposit, teleport = null, sweep = null }) {
   const f = FOLLOW_UP;
@@ -82,7 +86,7 @@ export function relayLegCall(api, { inbound, outbound, deposit, teleport = null,
   const as = (who, call) => api.tx.utility.dispatchAsFallible({ system: { Signed: who } }, call);
   const unreserve = api.tx.balances.forceUnreserve({ Id: hex(ACCOUNTS.manager) }, deposit);
   const dot = sweep
-    ? [unreserve, as(ACCOUNTS.manager, api.tx.balances.transferAll({ Id: hex(ACCOUNTS.paraAccount) }, false)),
+    ? [unreserve, as(ACCOUNTS.manager, api.tx.balances.transferKeepAlive({ Id: hex(ACCOUNTS.paraAccount) }, deposit)),
       sweepExecute(api, sweep.amount, sweep.maxWeight)]
     : [as(ACCOUNTS.paraAccount, teleport ? teleportCall(api, teleport.para) : api.tx.balances.transferAll(ms, false)), unreserve,
       as(ACCOUNTS.manager, teleport ? teleportCall(api, teleport.manager) : api.tx.balances.transferKeepAlive(ms, deposit))];
@@ -93,6 +97,25 @@ export function relayLegCall(api, { inbound, outbound, deposit, teleport = null,
     api.tx.scheduler.scheduleNamedAfter(FOLLOW_UP_ID, f.after, null, f.priority, followUpCall(api)),
     api.tx.scheduler.setRetryNamed(FOLLOW_UP_ID, f.retries, f.period),
   ]);
+}
+
+// The manager's key holder acting before the relay leg, on the relay fork (run R1 of the 15 Dec review): the manager's
+// free DOT is topped up to 21.941 DOT, as anyone can do by a transfer, then the manager adds a proxy, which reserves the
+// proxy deposit (20.041 DOT) next to the 2040 deposit and leaves it about 1.9 DOT free. With the relay call of 16f9018
+// (transfer_all of the manager into the para account, then a fixed withdrawal that counted the manager's own DOT), the
+// manager then keeps its existential deposit back, the withdrawal fails and batch_all reverts the whole leg. Conviction
+// voting, vesting and staking calls are filtered on the relay since governance and staking moved to Asset Hub, so the
+// key holder cannot put a lock on the account instead.
+export const MANAGER_PROXY = { free: 219_410_000_000n, delegate: blake2AsHex(stringToU8a('p2040 rehearsal proxy delegate'), 256) };
+export async function managerProxy(drv) {
+  const { api } = drv;
+  const m = ACCOUNTS.manager;
+  const acct = (await api.query.system.account(m)).toJSON();
+  await drv.set([[api.query.system.account, [m], { ...acct, data: { ...acct.data, free: MANAGER_PROXY.free } }]]);
+  const b = await signed(drv, 'relay: the manager adds a proxy', [[m, api.tx.proxy.addProxy({ Id: MANAGER_PROXY.delegate }, 'Any', 0)]]);
+  const at = await api.at(b.hash);
+  return { block: b.number, hash: b.hash, free_set_to: MANAGER_PROXY.free, before: acct, after: (await at.query.system.account(m)).toJSON(),
+    proxies: (await at.query.proxy.proxies(m)).toJSON(), events: b.results[0].events.map((e) => [e.event, e.data]) };
 }
 
 const big = (x) => BigInt(x ?? 0);
@@ -389,7 +412,6 @@ export function teleportGates(m, leg) {
 // (relayState), and the record of deliverDownward.
 export function sweepGates(m, leg) {
   const P = m.relay.sweep;
-  const own = big(P.manager_own_free);
   const dot = (x) => units(big(x), 10);
   const total = (x) => big(x?.data?.free) + big(x?.data?.reserved);
   const gone = (x) => !!x && big(x.providers) === 0n && big(x.consumers) === 0n && total(x) === 0n;
@@ -411,9 +433,9 @@ export function sweepGates(m, leg) {
   const outOfRelay = total(b.para_account) - total(a.para_account) + total(b.manager) - total(a.manager);
   const fees = big(P.relay_delivery_fee) + big(P.asset_hub_fee);
   const relay = [
-    [`relay leg: the manager's ${m.relay.deposit} DOT deposit released once (Balances.Unreserved), then all it held, ${dot(deposit + own)} DOT, sent to the para account by transfer_all (the leg's one Balances.Transfer)`,
+    [`relay leg: the manager's ${m.relay.deposit} DOT deposit released once (Balances.Unreserved), then exactly that amount sent to the para account (transfer_keep_alive, the leg's one Balances.Transfer)`,
       unres.length === 1 && big(unres[0].data[1]) === deposit && transfers.length === 1 && transfers[0].data[0] === ACCOUNTS.manager
-        && transfers[0].data[1] === ACCOUNTS.paraAccount && big(transfers[0].data[2]) === deposit + own, show([...unres, ...transfers])],
+        && transfers[0].data[1] === ACCOUNTS.paraAccount && big(transfers[0].data[2]) === deposit, show([...unres, ...transfers])],
     ['relay leg: the para account\'s one XCM program completed (XcmPallet.Attempted)',
       attempted.length === 1 && !!attempted[0].data[0]?.complete, show(attempted)],
     [`relay leg: the program withdrew ${dot(P.withdrawn)} DOT from the para account, sent ${dot(P.to_asset_hub)} DOT to Asset Hub (Balances.BurnedDebt) and paid the ${dot(P.relay_delivery_fee)} DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped`,
@@ -423,8 +445,11 @@ export function sweepGates(m, leg) {
     [`relay leg: one message to Asset Hub (para ${AH_PARA}), from the para account (XcmPallet.Sent)`,
       sent.length === 1 && JSON.stringify(sent[0].data[1]) === JSON.stringify({ parents: 0, interior: { x1: [{ parachain: AH_PARA }] } }) && accountOf(sent[0].data[0]) === hex(ACCOUNTS.paraAccount),
       JSON.stringify(sent.map((e) => [accountOf(e.data[0]), e.data[3]]))],
-    ['relay leg: the para account and the manager hold nothing and are reaped (no account left on the relay)', gone(a.para_account) && gone(a.manager),
-      `para account ${JSON.stringify(a.para_account)}; manager ${JSON.stringify(a.manager)}`.slice(0, 300)],
+    ['relay leg: the para account holds nothing and is reaped (no account left on the relay)', gone(a.para_account),
+      `para account ${JSON.stringify(a.para_account)}`.slice(0, 300)],
+    [`relay leg: the manager keeps its own ${dot(b.manager?.data?.free)} DOT free, and its reserved balance falls by exactly the deposit, to ${dot(big(b.manager?.data?.reserved) - deposit)} DOT`,
+      !!a.manager && big(a.manager.providers) >= 1n && big(a.manager.data.free) === big(b.manager?.data?.free) && big(a.manager.data.reserved) === big(b.manager?.data?.reserved) - deposit,
+      `free ${dot(b.manager?.data?.free)} -> ${dot(a.manager?.data?.free)}, reserved ${dot(b.manager?.data?.reserved)} -> ${dot(a.manager?.data?.reserved)}`],
     ['relay leg: the Council multisig on the relay receives nothing (its relay account unchanged, no Balances event names it)',
       JSON.stringify(a.multisig) === JSON.stringify(b.multisig) && !bal.some((e) => JSON.stringify(e.data).includes(ACCOUNTS.multisig)), `free ${dot(b.multisig?.data?.free)} -> ${dot(a.multisig?.data?.free)}`],
   ];
@@ -440,7 +465,7 @@ export function sweepGates(m, leg) {
     [`Asset Hub: the Council multisig received exactly ${dot(P.to_multisig)} DOT from the relay (its Asset Hub DOT before and after the message)`,
       !!dmp?.multisig_after && big(dmp.multisig_after.free) - big(dmp.multisig_before) === big(P.to_multisig),
       `multisig ${dot(dmp?.multisig_before)} -> ${dot(dmp?.multisig_after?.free)} at #${dmp?.multisig_after?.block}`],
-    [`relay leg fees, all of them: relay delivery ${dot(P.relay_delivery_fee)} and Asset Hub execution ${dot(P.asset_hub_fee)}, ${dot(fees)} DOT in all; DOT out of the two relay accounts less DOT into the multisig on Asset Hub is exactly that`,
+    [`relay leg fees, all of them: relay delivery ${dot(P.relay_delivery_fee)} and Asset Hub execution ${dot(P.asset_hub_fee)}, ${dot(fees)} DOT in all; DOT out of the para account and the manager less DOT into the multisig on Asset Hub is exactly that`,
       outOfRelay === big(P.withdrawn) && outOfRelay - ah.toMs === fees, `out of the relay accounts ${dot(outOfRelay)}, into the multisig ${dot(ah.toMs)}, fees ${dot(P.relay_delivery_fee)} + ${dot(ah.fee)}`],
   ];
   return { relay, assetHub };

@@ -11,6 +11,8 @@ export const ENDPOINTS = {
     'wss://sys.ibp.network/asset-hub-polkadot', 'wss://asset-hub-polkadot.dotters.network'],
   relay: ['wss://rpc.polkadot.io', 'wss://polkadot-rpc.dwellir.com', 'wss://rpc.ibp.network/polkadot',
     'wss://polkadot.dotters.network'],
+  collectives: ['wss://polkadot-collectives-rpc.polkadot.io', 'wss://collectives-polkadot-rpc.dwellir.com',
+    'wss://sys.ibp.network/collectives-polkadot', 'wss://collectives-polkadot.dotters.network'],
 };
 export const PARA = 2040;
 export const ACCOUNTS = {
@@ -21,6 +23,13 @@ export const ACCOUNTS = {
   multisigPolkadex: 'esnWuNms23X3Kf2yMxzXfqsUsTQPSmPmr9aquTxQJkSK4gnko',
   neverPay: 'esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j',
 };
+// The Council multisig is 3 of these five keys (pallet-multisig, createKeyMulti of the sorted keys); build.mjs checks
+// that they give ACCOUNTS.multisig.
+export const COUNCIL = { threshold: 3, signers: ['1MzYc5MyfvS8bD7L21ekQw1az2TvwvgwLkJYYunXPHS2mki',
+  '12CPY3Sx3uns36CiqVCucC3QWtS5vogUrbbYRwbWRY5J1Sjq', '133RTP9HvRbACXgC6vVYajtYo2BE91Wa1Mec9ZyE2rw28PVa',
+  '13WWvUDQEUQRGk3yPTeeXAmkjVZqZasb24fC9Sac5PaPHQmi', '14SmzqdZFnYRttwGrGYLXsgJ574LtYMA4uvTTRwv76e1PqAv'] };
+// Why no claim of ACCOUNTS.neverPay is paid: the exclusion reason in the manifest and the texts.
+export const NEVER_PAY_REASON = 'never paid: [[NEVER-PAY SENTENCE PENDING]]';
 // Payout order on Asset Hub: [symbol, asset id] with null for native DOT.
 export const ASSETS = [['DOT', null], ['USDT', 1984], ['USDC', 1337], ['DED', 30], ['PINK', 23]];
 export const ASSET_ID = Object.fromEntries(ASSETS);
@@ -80,9 +89,9 @@ export async function callWeight(apiAt, tx) {
   const info = await apiAt.call.transactionPaymentCallApi.queryCallInfo(call, call.encodedLength);
   return { refTime: info.weight.refTime.toBigInt(), proofSize: info.weight.proofSize.toBigInt() };
 }
-export const weightPct = (w, max) => ({
-  refTime: Number((w.refTime * 10000n) / max.refTime) / 100, proofSize: Number((w.proofSize * 10000n) / max.proofSize) / 100,
-});
+// a as a percentage of b, rounded half up to two decimals.
+export const pct = (a, b) => Number((BigInt(a) * 20000n + BigInt(b)) / (2n * BigInt(b))) / 100;
+export const weightPct = (w, max) => ({ refTime: pct(w.refTime, max.refTime), proofSize: pct(w.proofSize, max.proofSize) });
 
 // Asset Hub Root -> relay: the relay call runs as Superuser, unpaid (XCM v5, which both chains accept).
 export function xcmToRelay(api, relayCallHex) {

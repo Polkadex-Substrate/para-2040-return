@@ -3,7 +3,7 @@
 import { BuildBlockMode, compactHex, setStorage, setupWithServer } from '@acala-network/chopsticks';
 import { hexToU8a, u8aToHex } from '@polkadot/util';
 import { blake2AsHex } from '@polkadot/util-crypto';
-import { ACCOUNTS, ENDPOINTS, PARA, assert, blockEvents, connect, storageEntry } from './lib.mjs';
+import { ACCOUNTS, ENDPOINTS, MOCK_SIGNATURE, PARA, assert, blockEvents, connect, storageEntry } from './lib.mjs';
 
 const PORTS = { relay: 8810, ah: 8811 };
 export const KEEP = /^(Scheduler|Whitelist|Referenda|Utility|Preimage|PolkadotXcm|XcmPallet|ParachainSystem|MessageQueue|XcmpQueue|Registrar|Hrmp|System\.ExtrinsicFailed)/;
@@ -45,8 +45,10 @@ async function connectUp(ahChain, relayChain, paraId = 1000) {
   return seen;
 }
 
-// Builds blocks one at a time. On Asset Hub each block gets the next relay parent number, so the scheduler
-// (which runs on relay block numbers) services exactly one relay number per block, as on the live chain.
+// Builds blocks one at a time. On Asset Hub each block gets the next relay parent number, so the scheduler (which runs
+// on relay block numbers) services one relay number per block. The live chain now makes about three blocks per relay
+// number and services each number's agenda in the first block that sees it: the order in which tasks run is the same,
+// only the number of blocks between them differs.
 export class Driver {
   constructor(name, api, chain, now) { Object.assign(this, { name, api, chain, now, blocks: [] }); }
   async block(label, params = {}) {
@@ -86,6 +88,28 @@ export class Driver {
     assert(b.now === when, `${label}: serviced ${b.now}, expected ${when}`);
     return { ...b, first };
   }
+}
+
+// Mock-signs each [signer, tx] into the pool, builds one block, and returns each extrinsic's outcome.
+// Every extrinsic must succeed unless allowFail is set.
+export async function signed(drv, label, txs, allowFail = false) {
+  const { api } = drv;
+  const nonces = {};
+  for (const [who, tx] of txs) {
+    nonces[who] ??= (await api.query.system.account(who)).nonce.toNumber();
+    tx.signFake(who, { nonce: nonces[who]++, genesisHash: api.genesisHash, blockHash: api.genesisHash, runtimeVersion: api.runtimeVersion });
+    tx.signature.set(MOCK_SIGNATURE);
+    await api.rpc.author.submitExtrinsic(tx);
+  }
+  const b = await drv.block(label);
+  const { block } = await api.rpc.chain.getBlock(b.hash);
+  const results = block.extrinsics.map((x, i) => [x, i]).filter(([x]) => x.isSigned).map(([x, i]) => {
+    const evs = b.events.filter((e) => e.phase?.applyExtrinsic === i);
+    const done = evs.find((e) => /^System\.Extrinsic(Success|Failed)$/.test(e.event));
+    return { call: `${x.method.section}.${x.method.method}`, ok: done?.event === 'System.ExtrinsicSuccess', error: done?.error ?? null, events: evs };
+  });
+  assert(results.length === txs.length && (allowFail || results.every((r) => r.ok)), `${label}: ${JSON.stringify(results.map((r) => [r.call, r.ok, r.error]))}`);
+  return { ...b, results };
 }
 
 function tally(events) {

@@ -6,8 +6,13 @@ At one pinned Polkadex block (the finalized head unless --block-hash is given) t
   against each asset's supply;
 - for each holder: System.Account nonce and whether Proxy.Proxies is non-empty (pure-proxy test);
 - the old-layout TheaExecutor.ApprovedDeposits entries, decoded by hand (amounts in foreign decimals);
-- the 9 late relay senders (out/late-deposits.json) and the late withdrawal, re-checked as a supply drop;
-- that the sweep account esrSTmn holds none of the five tokens.
+- every AssetConversion pool with its account in both derivations, blake2_256 of the pool id and blake2_256 of
+  "py/ascon" and the pool id, and what each holds of the five tokens;
+- the 9 late relay senders (out/late-deposits.json, late_deposits.mjs), the withdrawals of the five tokens burned after
+  2040's last block (out/late-withdrawals.json, late_withdrawals.py) and the one of 17 Jan 2025, re-checked as a supply
+  drop;
+- what the never-pay account and the multisig hold of the five tokens.
+Reads PDEX_ENDPOINT (default wss://so.polkadex.ee): any Polkadex archive node gives the same file.
 Writes out/call-<block>/pdex-snapshot.json. Same block hash in, same file out.
 """
 import argparse, hashlib, json, os, sys, time
@@ -16,12 +21,12 @@ from substrateinterface import SubstrateInterface
 from substrateinterface.utils.hasher import xxh128, blake2_128, blake2_128_concat, two_x64_concat
 from scalecodec.utils.ss58 import ss58_decode, ss58_encode
 
-ENDPOINT = "wss://so.polkadex.ee"
+ENDPOINT = os.environ.get("PDEX_ENDPOINT", "wss://so.polkadex.ee")
 TOKENS = {"USDT": 3496813586714279103986568049643838918, "USDC": 304494718746685751324769169435167367843,
           "DOT": 95930534000017180603917534864279132680, "DED": 119367686984583275840673742485354142551,
           "PINK": 339306133874233608313826294843504252047}
 THEA_DECIMALS = {"DOT": 10, "USDT": 6}          # TheaExecutor.Metadata, verified 2 Dec (verify_pdex.py)
-SWEEP = "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j"
+NEVER_PAY = "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j"
 MULTISIG = "esnWuNms23X3Kf2yMxzXfqsUsTQPSmPmr9aquTxQJkSK4gnko"
 LATE_WITHDRAWAL = {"block": 8689935, "polkadex_account": "esmaiDTZP95afYawRt2kJ3Pknr5xuGNHkCgXQq9qjWiNMvukx",
                    "relay_destination": "14QvqdDw5j2AbkBtcBFEoxED6kSzyBrrB9MfCQrgmJuCfbw", "dot_12": 16983999990000}
@@ -60,6 +65,38 @@ def new_deposit(b, i):
     else: aid, i = "PDEX", i + 1
     amt, i = u128(b, i); i += 1
     return {"who": "0x" + who.hex(), "asset": aid, "amount": amt, "layout": "new"}, i
+
+
+def asset_ids(b):
+    """The AssetId values of a pool id: 0x00 and a u128 for Asset(id), 0x01 for Polkadex."""
+    out, i = [], 0
+    while i < len(b):
+        if b[i] == 0: out.append(int.from_bytes(b[i + 1:i + 17], "little")); i += 17
+        elif b[i] == 1: out.append("PDEX"); i += 1
+        else: raise SystemExit("unknown AssetId variant in pool id %s" % b.hex())
+    return out
+
+
+def swap_pools(c, at, holders):
+    """Every AssetConversion pool at the block: its id, pair, lp token, the account in both derivations and what the
+    accounts hold of the five tokens (snapshot holders)."""
+    prefix = pk(b"AssetConversion", b"Pools")
+    keys = c.keys(prefix, at)
+    names = {v: k for k, v in TOKENS.items()}
+    held = {(h["pubkey"], s): h["balance"] for s, rows in holders.items() for h in rows}
+    pools = []
+    for k, v in zip(keys, c.values(keys, at)):
+        pid = bytes.fromhex(k[len(prefix) + 32:])
+        assert k[len(prefix):len(prefix) + 32] == blake2_128(pid).hex(), k
+        ids = asset_ids(pid)
+        raw = bytes.fromhex(v[2:])
+        assert len(raw) == 16, ("PoolInfo is one u128 lp token", v)
+        accts = ["0x" + hashlib.blake2b(x, digest_size=32).hexdigest() for x in (pid, b"py/ascon" + pid)]
+        pools.append({"pool_id": "0x" + pid.hex(), "pair": "/".join(names.get(x, str(x)) for x in ids), "assets": [str(x) for x in ids],
+                      "lp_token": int.from_bytes(raw, "little"), "accounts": accts,
+                      "holds": [{"account": a, "symbol": s, "balance": held[(a, s)]} for a in accts for s in TOKENS if (a, s) in held]})
+    pools.sort(key=lambda p: p["lp_token"])
+    return {"source": "AssetConversion.Pools; accounts blake2_256(pool id) and blake2_256(\"py/ascon\" ++ pool id)", "pools": pools}
 
 
 def map_key(c, at, pallet, item, sample):
@@ -122,7 +159,7 @@ def main():
     number = int(header["number"], 16)
     c.s.init_runtime(block_hash=at)
     ts = int.from_bytes(bytes.fromhex(c.rpc("state_getStorage", [pk(b"Timestamp", b"Now"), at])[2:]), "little")
-    snap = {"chain": "polkadex", "endpoint": ENDPOINT, "block": number, "hash": at,
+    snap = {"chain": "polkadex", "block": number, "hash": at,
             "spec": c.s.runtime_version, "block_time_utc": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(ts / 1000)),
             "decimals": 12, "assets": {}, "holders": {}, "accounts": {}}
     print("Polkadex #%d %s spec %s" % (number, at, c.s.runtime_version), flush=True)
@@ -190,11 +227,16 @@ def main():
         snap["accounts"][a] = {"ss58": ss58_encode(a, 88), "nonce": nonce, "proxies": nprox}
     print("accounts", len(accts), "with proxies", sum(1 for v in snap["accounts"].values() if v["proxies"]), flush=True)
 
-    # Late relay senders (verified 2 Dec, relay_inflow_detail.py) and the late withdrawal (supply drop re-checked).
-    late = json.load(open(os.path.join(HERE, "out", "late-deposits.json")))["rows"]
-    snap["late_deposits"] = {"source": "out/late-deposits.json (relay XcmPallet reserve transfers to para 2040, 11-19 Jan 2025)",
-                             "sha256": hashlib.sha256(open(os.path.join(HERE, "out", "late-deposits.json"), "rb").read()).hexdigest(),
-                             "rows": late}
+    # Swap pools: each pool account in both derivations, with what it holds of the five tokens.
+    snap["swap_pools"] = swap_pools(c, at, snap["holders"])
+    for p in snap["swap_pools"]["pools"]:
+        print("pool %s lp %s holds %s" % (p["pair"], p["lp_token"], p["holds"] or "none of the five"), flush=True)
+
+    # Late relay senders (late_deposits.mjs) and late withdrawals (late_withdrawals.py), with the hash of each input.
+    for tag, name, source in (("late_deposits", "late-deposits.json", "relay XcmPallet reserve transfers to para 2040, 11-19 Jan 2025"),
+                              ("late_withdrawals", "late-withdrawals.json", "withdrawals of the five tokens burned on Polkadex after 2040's last block")):
+        raw = open(os.path.join(HERE, "out", name), "rb").read()
+        snap[tag] = {"source": "out/%s (%s)" % (name, source), "sha256": hashlib.sha256(raw).hexdigest(), "rows": json.loads(raw)["rows"]}
     def supply_at(n):
         h = c.rpc("chain_getBlockHash", [n])
         raw = c.rpc("state_getStorage", [pk(b"Assets", b"Asset") + b2c(TOKENS["DOT"].to_bytes(16, "little")), h])
@@ -204,12 +246,10 @@ def main():
     snap["late_withdrawal"] = dict(LATE_WITHDRAWAL, polkadex_pubkey=hexkey(LATE_WITHDRAWAL["polkadex_account"]),
                                    relay_pubkey=hexkey(LATE_WITHDRAWAL["relay_destination"]), supply_drop_checked=drop)
 
-    # The sweep account must hold none of the five tokens; the multisig's own holdings are recorded.
-    for who, tag in ((SWEEP, "sweep_account"), (MULTISIG, "multisig")):
+    # What the never-pay account and the multisig hold of the five tokens (build.mjs excludes every claim of the first).
+    for who, tag in ((NEVER_PAY, "never_pay"), (MULTISIG, "multisig")):
         hk = hexkey(who)
         snap[tag] = {"ss58": who, "pubkey": hk, "holds": {s: next((h["balance"] for h in snap["holders"][s] if h["pubkey"] == hk), "0") for s in TOKENS}}
-    assert all(v == "0" for v in snap["sweep_account"]["holds"].values()), snap["sweep_account"]
-    assert not any(d["pubkey"] == snap["sweep_account"]["pubkey"] for d in deposits if d["symbol"] in ("DOT", "USDT"))
 
     out_dir = os.path.join(args.out_root, "call-%d" % number)
     os.makedirs(out_dir, exist_ok=True)

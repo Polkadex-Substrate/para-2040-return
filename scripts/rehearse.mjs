@@ -1,24 +1,31 @@
 // Copyright (C) 2026 The Polkadex Authors.
 // Rehearses the para 2040 call through a referendum on chopsticks forks of Asset Hub and the relay (xcm mode).
-// Usage: node rehearse.mjs --call-dir out/call-<block> --mode whitelisted|root|negative|deferred|spent [--stop-after <step>]
-// Modes: whitelisted (the Fellowship whitelists before submission), root (Root track), negative (whitelisted, with two
-// lines broken just before enactment), deferred (the Fellowship whitelists only after enactment; a signed account
-// that is neither the proposer nor the Fellowship then dispatches the deferred call), spent (Root track, with the
-// manager's DOT on Asset Hub set to its floor, the existential deposit its other asset accounts keep, just before
-// enactment, as if the holder of its key had spent all it can there; the relay is left as it is, since the manager
-// cannot move its last DOT there while the deposit is reserved).
+// Usage: node rehearse.mjs --call-dir out/call-<block> --mode <mode> [--stop-after <step>]
+// The six paths: whitelisted (the Fellowship whitelists before submission), root (Root track), negative (whitelisted,
+// with two lines broken just before enactment), deferred (the Fellowship whitelists only after enactment; a signed
+// account that is neither the proposer nor the Fellowship then dispatches the deferred call), spent (Root track, with
+// the manager's DOT on Asset Hub set to its floor, the existential deposit its other asset accounts keep, just before
+// enactment, as if the holder of its key had spent all it can there), proxy (whitelisted, with the manager's key holder
+// adding a proxy on the relay before the relay leg, relayleg.mjs managerProxy).
+// Two more runs on the whitelisted path: crowded (a Root task of three quarters of MaximumWeight at priority 0 in part
+// 1's agenda, so the scheduler postpones part 1) and extra (one block before the sweep part, an asset outside the five
+// reaches the sibling); these two stop after the parts and the relay leg, without the clean-up.
 // On the relay it then runs the clean-up of the stale refund entry: two session changes, then the clean-up's block
-// (relayleg.mjs). When the relay leg teleports or sweeps the DOT to Asset Hub, the relay's downward messages go into the
-// next Asset Hub block, before the parts' first relay number.
+// (relayleg.mjs). The relay's downward message goes into the next Asset Hub block, before part 1's relay number. The
+// parts are followed as a chain: C schedules part 1 and each part, when it runs, schedules the next (followParts).
 // Writes <call-dir>/rehearsal-<mode>/run.json (events, balances before and after, relay state); verdict.mjs judges it.
 import { readFileSync } from 'node:fs';
 import { stringToU8a, u8aToHex } from '@polkadot/util';
 import { blake2AsU8a } from '@polkadot/util-crypto';
-import { Driver, KEEP, log, relayState, startForks, stopForks } from './forks.mjs';
-import { deliverDownward, followUpPhase, legState, trackDownward } from './relayleg.mjs';
+import { Driver, KEEP, log, relayState, signed, startForks, stopForks } from './forks.mjs';
+import { deliverDownward, followUpPhase, legState, managerProxy, trackDownward } from './relayleg.mjs';
 import {
-  ACCOUNTS, ASSET_ID, FELLOWSHIP_ORIGIN, MOCK_SIGNATURE, assert, hex, json, multi, parseArgs, readJson, writeOut,
+  ACCOUNTS, ASSET_ID, FELLOWSHIP_ORIGIN, assert, hex, json, multi, parseArgs, readJson, writeOut,
 } from './lib.mjs';
+
+export const MODES = ['whitelisted', 'root', 'negative', 'deferred', 'spent', 'proxy', 'crowded', 'extra'];
+const CROWD_SHARE = [3n, 4n];         // the crowded run's Root task declares 3/4 of MaximumWeight in both dimensions
+const EXTRA_ASSET = 20_402_040;       // the extra run's asset id, created on the fork (checked unused at the head)
 
 const DEV = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal dev account'), 256));   // a key nobody holds
 
@@ -37,28 +44,6 @@ const RELAYER_FUNDS = 10n * 10n ** 10n;
 const devAccount = (free) => ({ nonce: 0, consumers: 0, providers: 1, sufficients: 0,
   data: { free, reserved: 0, frozen: 0, flags: '0x80000000000000000000000000000000' } });
 const assetId = (s) => ASSET_ID[s] ?? Number(s);   // the five by symbol, any other asset by its id
-
-// Mock-signs each [signer, tx] into the pool, builds one block, and returns each extrinsic's outcome.
-// Every extrinsic must succeed unless allowFail is set.
-async function signed(drv, label, txs, allowFail = false) {
-  const { api } = drv;
-  const nonces = {};
-  for (const [who, tx] of txs) {
-    nonces[who] ??= (await api.query.system.account(who)).nonce.toNumber();
-    tx.signFake(who, { nonce: nonces[who]++, genesisHash: api.genesisHash, blockHash: api.genesisHash, runtimeVersion: api.runtimeVersion });
-    tx.signature.set(MOCK_SIGNATURE);
-    await api.rpc.author.submitExtrinsic(tx);
-  }
-  const b = await drv.block(label);
-  const { block } = await api.rpc.chain.getBlock(b.hash);
-  const results = block.extrinsics.map((x, i) => [x, i]).filter(([x]) => x.isSigned).map(([x, i]) => {
-    const evs = b.events.filter((e) => e.phase?.applyExtrinsic === i);
-    const done = evs.find((e) => /^System\.Extrinsic(Success|Failed)$/.test(e.event));
-    return { call: `${x.method.section}.${x.method.method}`, ok: done?.event === 'System.ExtrinsicSuccess', error: done?.error ?? null, events: evs };
-  });
-  assert(results.length === txs.length && (allowFail || results.every((r) => r.ok)), `${label}: ${JSON.stringify(results.map((r) => [r.call, r.ok, r.error]))}`);
-  return { ...b, results };
-}
 
 // Free DOT and asset balances of [pubkey, asset] pairs at one block (asset accounts: balance and status).
 async function balancesAt(api, hash, pairs) {
@@ -145,6 +130,73 @@ async function deferredDispatch(ah, m, en, siblingBefore, fellowshipWhitelists, 
   return { block: rel, when };
 }
 
+// Follows the chain of parts from the block in which C ran: each part is matched to the task that schedules it by the hash
+// of the call in the agenda (the scheduler binds a part over 128 bytes as a Lookup), and recorded with the block that
+// scheduled it, by C or by the part before it, and the block it ran in. `hook(next)` runs before each block; it may
+// build blocks of its own through `next`, which records them like the others. Stops one block after the last part ran.
+async function followParts(drv, hashes, first, dmp, hook) {
+  const { api } = drv;
+  const want = hashes.parts.map((p) => p.hash);
+  const chain = [];
+  const see = async (b, track = true) => {
+    if (track) await trackDownward(api, dmp, b);
+    const agendaAt = await api.at(b.hash);
+    for (const [i, e] of b.events.entries()) {
+      if (e.event === 'Scheduler.Scheduled') {
+        const [when, index] = e.data;
+        const t = (await agendaAt.query.scheduler.agenda(when))[index];
+        const call = t?.isSome ? t.unwrap().call : null;
+        const hash = call?.isLookup ? call.asLookup.hash.toHex() : null;
+        const k = want.indexOf(hash);
+        if (k < 0) continue;
+        const by = b.events.slice(i).find((x) => x.event === 'Scheduler.Dispatched');
+        const parent = by && chain.find((c) => c.when === by.data[0][0] && c.index === by.data[0][1]);
+        chain.push({ part: k + 1, when, index, hash, len: call.asLookup.len.toNumber(), priority: t.unwrap().priority.toNumber(),
+          origin: t.unwrap().origin.toJSON(), scheduled_block: b.number, scheduled_now: b.now, scheduled_by: parent ? `part ${parent.part}` : 'C' });
+      }
+      if (e.event === 'Scheduler.Dispatched') {
+        const c = chain.find((x) => x.when === e.data[0][0] && x.index === e.data[0][1]);
+        if (c) Object.assign(c, { dispatched_block: b.number, dispatched_now: b.now, result: e.data[2], error: e.error ?? null });
+      }
+      if (e.event === 'Scheduler.AgendaIncomplete') chain.incomplete = [...(chain.incomplete ?? []), { block: b.number, now: b.now, when: e.data[0] }];
+    }
+    return b;
+  };
+  const next = async (label, build = () => drv.block(label)) => see(await build());
+  await see(first, false);
+  const done = () => chain.length === want.length && chain.every((c) => c.dispatched_block !== undefined);
+  for (let guard = 0; !done(); guard++) {
+    assert(guard < 60, `parts: the chain did not finish (${JSON.stringify(chain.map((c) => [c.part, c.when, c.dispatched_block ?? null]))})`);
+    if (hook) await hook(chain, next);
+    if (!done()) await next('parts');
+  }
+  await next('after the parts');
+  return { chain, incomplete: chain.incomplete ?? [] };
+}
+
+// The crowded run: a Root task that declares three quarters of MaximumWeight (utility.with_weight of a remark) is put in
+// part 1's agenda at priority 0, ahead of part 1 (priority 63), so the scheduler runs it first and postpones part 1.
+async function crowd(drv, m, when) {
+  const { api } = drv;
+  const [n, d] = CROWD_SHARE;
+  const w = { refTime: BigInt(m.weights.scheduler_maximum.refTime) * n / d, proofSize: BigInt(m.weights.scheduler_maximum.proofSize) * n / d };
+  const call = api.tx.utility.withWeight(api.tx.system.remark('0x7032303430'), w);
+  const index = await drv.schedule(when, [{ origin: { system: 'Root' }, call }]);
+  return { when, index, weight: w, share: `${n}/${d}`, call_hex: call.method.toHex(), agenda: (await api.query.scheduler.agenda(when)).toJSON().map((t) => t && { priority: t.priority, call: t.call }) };
+}
+
+// The extra run: one block before the sweep part, a new asset is created on the fork and 1 unit of it is minted to the
+// sibling, as anyone can do, so the sibling holds an asset account that the call does not sweep.
+async function extraAsset(drv, dev, next) {
+  const { api } = drv;
+  assert((await api.query.assets.asset(EXTRA_ASSET)).isNone, `asset ${EXTRA_ASSET} unused on Asset Hub`);
+  const b = await next('extra: an asset outside the five reaches the sibling', () => signed(drv, 'extra: an asset outside the five reaches the sibling',
+    [[dev, api.tx.assets.create(EXTRA_ASSET, { Id: dev }, 1)], [dev, api.tx.assets.mint(EXTRA_ASSET, { Id: hex(ACCOUNTS.sibling) }, 1)]]));
+  const at = await api.at(b.hash);
+  return { block: b.number, now: b.now, asset: EXTRA_ASSET, sibling_asset_account: (await at.query.assets.account(EXTRA_ASSET, ACCOUNTS.sibling)).toJSON(),
+    sibling: (await at.query.system.account(ACCOUNTS.sibling)).toJSON() };
+}
+
 // Moves a scheduled task to the agenda of another relay block, keeping its name lookup (used for the Root track's 1-day wait).
 async function moveTask(drv, [when, index], to) {
   const { api } = drv;
@@ -178,6 +230,7 @@ async function main() {
   const dir = args['call-dir'];
   const mode = args.mode ?? 'whitelisted';
   const stopAfter = args['stop-after'];
+  assert(MODES.includes(mode), `mode ${mode}`);
   const m = readJson(`${dir}/manifest.json`);
   const C = readFileSync(`${dir}/call.hex`, 'utf8').trim();
   const list = readList(dir).filter((l) => l.kind !== 'sweep');
@@ -201,10 +254,17 @@ async function main() {
     // DOT state of every account is needed for the negative run's candidate choice.
     const allPairs = [...pairs, ...[...new Set(list.map((l) => l.pubkey))].map((p) => [p, 'DOT'])].filter((v, i, a) => a.findIndex((x) => x[0] === v[0] && x[1] === v[1]) === i);
     const before = await balancesAt(api, m.heads.asset_hub.hash, allPairs);
-    const relayBefore = await relayState(relayApi, m.heads.relay.hash);
+    // The relay just before the relay leg: the head, or (proxy) the block in which the manager added its proxy.
+    let relayHash = m.heads.relay.hash;
+    if (mode === 'proxy') {
+      const px = await managerProxy(relay);
+      step('proxy: the manager adds a proxy on the relay before the relay leg', px);
+      relayHash = px.hash;
+    }
+    const relayBefore = await relayState(relayApi, relayHash);
     const managerAh = async () => (await api.query.system.account(ACCOUNTS.manager)).toJSON();
     const ahManager = { head: await managerAh() };
-    const legBefore = await legState(relayApi, m.heads.relay.hash, m.relay.follow_up.call_hex);
+    const legBefore = await legState(relayApi, relayHash, m.relay.follow_up.call_hex);
     const ids = m.asset_hub.asset_ids;
     const siblingBefore = await siblingState(api, m.heads.asset_hub.hash, ids);
     step('balances before', { pairs: allPairs.length, sibling_asset_accounts: siblingBefore.asset_accounts.length, seconds: (Date.now() - t0) / 1000 });
@@ -265,29 +325,53 @@ async function main() {
     await new Promise((r) => setTimeout(r, 3000));   // the UMP subscription hands the message to the relay pool
     const rb = await relay.block('relay: UMP from Asset Hub');
     step('relay block', { block: rb.number, events: rb.events.filter((e) => KEEP.test(e.event)).map((e) => [e.event, e.data, e.error ?? null]) });
-    const last = Math.max(...parts.map(([w2]) => w2), dispatch.when);
     let dmp = null;
     if (m.relay.teleport || m.relay.sweep) {
-      assert(ah.now < Math.min(...parts.map(([w2]) => w2)), 'the downward messages go in before the first part');
+      assert(parts.length > 0 && ah.now < Math.min(...parts.map(([w2]) => w2)), 'the downward messages go in before part 1');
       dmp = await deliverDownward(ah, relayApi, rb);
       step('downward messages delivered', { relay_block: dmp.relay_block, messages: dmp.messages.length, asset_hub_block: dmp.delivered.block, now: dmp.delivered.now,
         processed: dmp.processed.map((p) => [p.block, p.success]), multisig: [dmp.multisig_before, dmp.multisig_after?.free ?? null] });
     }
-    while (ah.now < last + 1) await trackDownward(api, dmp, await ah.block('parts'));
+    // The chain of parts, with the crowded or extra run's step at its place.
+    const hashes = readJson(`${dir}/hashes.json`);
+    let crowded = null;
+    let extraRun = null;
+    const hook = async (chain, next) => {
+      const n = hashes.parts.length;
+      if (mode === 'crowded' && !crowded && chain[0] && ah.now + 1 === chain[0].when) {
+        crowded = await crowd(ah, m, chain[0].when);
+        step('crowded: a Root task of 3/4 of MaximumWeight put ahead of part 1 in its agenda', crowded);
+      }
+      const last = chain.find((c) => c.part === n);
+      if (mode === 'extra' && !extraRun && last && last.dispatched_block === undefined && ah.now + 2 === last.when) {
+        extraRun = await extraAsset(ah, DEV, next);
+        step('extra: one block before the sweep part, 1 unit of a new asset minted to the sibling', extraRun);
+      }
+    };
+    const followed = await followParts(ah, hashes, dispatch.block, dmp, hook);
+    step('parts', { chain: followed.chain.map((c) => [c.part, c.scheduled_by, c.when, c.dispatched_now, c.error]), incomplete: followed.incomplete });
     const rb2 = await relay.block('relay: next block');
 
     const head = (await api.rpc.chain.getHeader()).hash.toHex();
     const after = await balancesAt(api, head, allPairs);
     ahManager.end = await managerAh();
     const relayAfter = await relayState(relayApi, rb2.hash);
+    const sibIds = extraRun ? [...ids, EXTRA_ASSET] : ids;
     Object.assign(run, { ump: forks.ump, referendum: index, enactment_when: when, dispatch_when: dispatch.when, dispatch_block: dispatch.block.number,
-      parts_scheduled: parts, before, after, sibling_before: siblingBefore, sibling_after: await siblingState(api, head, ids),
+      parts_scheduled: parts, parts_chain: followed.chain, agenda_incomplete: followed.incomplete, crowded, extra: extraRun,
+      before, after, sibling_before: siblingBefore, sibling_after: await siblingState(api, head, sibIds),
       relay_before: relayBefore, relay_after: relayAfter, relay_leg_before: legBefore, relay_leg_block: rb.number,
       relay_leg_balance_events: rb.events.filter((e) => e.event.startsWith('Balances.')).map((e) => ({ event: e.event, data: e.data })),
       ...(dmp ? { teleport: dmp } : {}), ah_manager: ahManager, ah_blocks: ah.blocks, relay_blocks: relay.blocks, relay_leg: {} });
-    // The clean-up on the relay (relayleg.mjs): two session changes, then the clean-up's block.
-    await followUpPhase(relay, rb.hash, m.relay.follow_up.call_hex, mode === 'negative', step, run.relay_leg);
-    run.relay_final = await relayState(relayApi, run.relay_leg.final.hash);
+    // The clean-up on the relay (relayleg.mjs): two session changes, then the clean-up's block. The crowded and extra
+    // runs record the relay leg's state and stop there.
+    if (mode === 'crowded' || mode === 'extra') {
+      run.relay_leg.leg = await legState(relayApi, rb.hash, m.relay.follow_up.call_hex);
+      run.notes.push(`${mode}: the relay's clean-up was not run (the six paths run it); the relay leg's state after its block is recorded.`);
+    } else {
+      await followUpPhase(relay, rb.hash, m.relay.follow_up.call_hex, mode === 'negative', step, run.relay_leg);
+      run.relay_final = await relayState(relayApi, run.relay_leg.final.hash);
+    }
     run.seconds = (Date.now() - t0) / 1000;
     step('done', { seconds: run.seconds });
   } finally {

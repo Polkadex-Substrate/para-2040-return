@@ -2,30 +2,38 @@
 // Builds the para 2040 referendum call from a Polkadex snapshot and Asset Hub / relay state.
 // Usage: node build.mjs --snapshot <pdex-snapshot.json> [--ah-block 0x..] [--relay-block 0x..] [--out <dir>]
 // Same snapshot and heads in, same call out: every read is pinned and every list is sorted.
-import { blake2AsHex } from '@polkadot/util-crypto';
+import { blake2AsHex, createKeyMulti, sortAddresses } from '@polkadot/util-crypto';
+import { u8aToHex } from '@polkadot/util';
 import {
-  ACCOUNTS, ASSETS, ASSET_ID, ENDPOINTS, PARA, assert, callWeight, connect, hex, json, multi, parseArgs, parseUnits,
-  readJson, sovereign, ss58, units, weightPct, writeOut, xcmToRelay,
+  ACCOUNTS, ASSETS, ASSET_ID, COUNCIL, ENDPOINTS, NEVER_PAY_REASON, PARA, assert, callWeight, connect, hex, json, multi,
+  parseArgs, parseUnits, readJson, sovereign, ss58, units, weightPct, writeOut, xcmToRelay,
 } from './lib.mjs';
 import { AH_CHECK_ACCOUNT, AH_PARA, FOLLOW_UP, FOLLOW_UP_ID, SWEEP_AH_FEES, followUpCall, relayLegCall, sweepDryRun, sweepProgram, teleportDryRun } from './relayleg.mjs';
 
 // The late withdrawal is paid to its relay destination (14QvqdDw…), decided 6 Dec. 'polkadex_account' pays esmaiDTZP….
 export const LATE_WITHDRAWAL_PAYEE = 'relay_destination';
-// Where the relay leg sends the DOT of the para account and the manager. 'asset_hub_sweep', decided 14 Dec: everything
-// both hold, the manager's own DOT included, goes to the Council multisig on Asset Hub in one teleport whose fees come
-// out of the DOT itself, both accounts are reaped, and C also sweeps the manager's DOT on Asset Hub. The earlier designs
-// stay reproducible: 'asset_hub_teleport' (out/call-13667676-teleport: two teleports, each sender keeping a margin) and
-// 'relay_multisig' (out/call-13667676: the multisig on the relay).
+// Where the relay leg sends the DOT of the para account and the manager's deposit. 'asset_hub_sweep', decided 14 Dec and
+// changed 15 Dec: the para account's DOT and the deposit, which only Root can move, go to the Council multisig on Asset
+// Hub in one teleport whose fees come out of the DOT itself, the para account is reaped, the manager keeps its own DOT
+// on the relay, and C also sweeps the manager's DOT on Asset Hub. The earlier designs stay reproducible:
+// 'asset_hub_teleport' (two teleports, each sender keeping a margin) and 'relay_multisig' (the multisig on the relay).
 export const RELAY_DOT_DESTINATION = 'asset_hub_sweep';
 const TELEPORT_MARGIN = 10n ** 9n;   // 0.1 DOT each teleporting account keeps for the relay's delivery fee, taken after the DOT
 const SWEEP_WEIGHT_HEADROOM = 5n;   // xcm_pallet.execute's max_weight: five times the program's weight at the relay head
-// Asset accounts of the sibling outside the five tokens, each with its receiver. Each is emptied before the last DOT
-// sweep, so the sibling keeps no consumer reference and the last balances.transfer_all reaps it.
+// Asset accounts of the sibling outside the five tokens that go back to a named receiver. Every other asset account the
+// sibling holds at the build head goes to the multisig. Each is emptied before the last DOT sweep, so the sibling keeps
+// no consumer reference and the last balances.transfer_all reaps it. An asset that reaches the sibling after the build
+// is not in the call: it keeps the sibling open, with the existential deposit if it holds a consumer reference.
 const RETURNS = [{ id: 31337, to: '15AkdzR1XwZq87tUYdPdSnBvZpZcEaDYKEhaepLmbRGpYHpa' }];
 const MAX_CONSUMERS = 64;          // Asset Hub frame_system::Config::MaxConsumers (runtime source; not in metadata)
 const PART_SHARE = 2n;             // each scheduled part stays at or under MaximumWeight / 2 in both dimensions
 const PRIORITY = 63;               // scheduler priority of the parts (the referenda enactment uses 63 too)
-const SWEEP_GAP = 10;              // relay blocks from the last payout part to the sweep part, so the sweep runs after them
+const PART_AFTER = 1;              // schedule_after offset of each part: C schedules part 1 and each part schedules the
+                                   // next, so a part runs 2 relay blocks after the one that scheduled it
+// The payout groups, in chain order: DOT lines and the top-ups first, then USDC, DED and PINK; then USDT. No line of
+// one group needs a line of the other (the top-ups precede the DED and PINK lines they fund), so the order between the
+// groups does not matter for any line. A group over the part limit is split by weight.
+const GROUPS = [['DOT', 'topup', 'USDC', 'DED', 'PINK'], ['USDT']];
 const WITNESS_HEADROOM = 2n;       // C's weight witness is this many times its measured weight, so a runtime upgrade that
                                    // raises weights before enactment does not fail it with InvalidCallWeightWitness
 const TRACKS = { whitelisted: 'WhitelistedCaller', root: 'Root' };
@@ -62,11 +70,24 @@ function claims(snap, dec) {
     out.push({ pubkey, asset: 'DOT', claim12: e.amount * 100n, amount: e.amount, kind: 'late_sender', pdex: false,
       source: `relay transfers to 2040 at #${e.blocks.join(' #')}` });
   }
+  // Withdrawals of the five tokens burned on Polkadex after 2040's last block (snapshot late_withdrawals): each is a claim
+  // of the account its destination names. The one of 17 Jan 2025 (snapshot late_withdrawal) is paid per its setting.
   const lw = snap.late_withdrawal;
-  out.push({ pubkey: LATE_WITHDRAWAL_PAYEE === 'relay_destination' ? lw.relay_pubkey : lw.polkadex_pubkey, asset: 'DOT',
-    claim12: BigInt(lw.dot_12), amount: BigInt(lw.dot_12) / 100n, kind: 'late_withdrawal', pdex: false,
-    source: `Polkadex #${lw.block} withdrawal by ${lw.polkadex_account} to ${lw.relay_destination}`,
-    note: `payee ${LATE_WITHDRAWAL_PAYEE} (decided 6 Dec)` });
+  const first = (w) => w.account === lw.relay_pubkey && w.symbol === 'DOT' && BigInt(w.amount_foreign) * 100n === BigInt(lw.dot_12);
+  assert(snap.late_withdrawals.rows.filter(first).length === 1, 'the 17 Jan 2025 withdrawal is in the late withdrawals, once');
+  for (const w of snap.late_withdrawals.rows) {
+    assert(w.foreign_decimals === dec[w.symbol], `late withdrawal decimals ${w.symbol}`);
+    const amount = BigInt(w.amount_foreign);
+    if (first(w)) {
+      out.push({ pubkey: LATE_WITHDRAWAL_PAYEE === 'relay_destination' ? lw.relay_pubkey : lw.polkadex_pubkey, asset: 'DOT',
+        claim12: BigInt(lw.dot_12), amount: BigInt(lw.dot_12) / 100n, kind: 'late_withdrawal', pdex: false,
+        source: `Polkadex #${lw.block} withdrawal by ${lw.polkadex_account} to ${lw.relay_destination}`,
+        note: `payee ${LATE_WITHDRAWAL_PAYEE} (decided 6 Dec)` });
+    } else {
+      out.push({ pubkey: w.account, asset: w.symbol, claim12: amount * scale(w.symbol), amount, kind: 'late_withdrawal', pdex: false,
+        source: `Polkadex withdrawal ${w.id} in the batch of #${w.batch} to ${w.destination}` });
+    }
+  }
   const old = new Map();
   for (const d of snap.old_deposits.filter((x) => x.layout === 'old' && ['DOT', 'USDT'].includes(x.symbol))) {
     assert(d.foreign_decimals === dec[d.symbol], `old deposit decimals ${d.symbol}`);
@@ -84,7 +105,8 @@ function claims(snap, dec) {
 // Why a claim is not paid as a line, or null when it is.
 function exclusion(c, ctx) {
   if (c.pubkey === ctx.multisig) return 'multisig: receives the sweep';
-  assert(c.pubkey !== ctx.neverPay, 'the never-pay account is in the list');
+  if (c.pubkey === ctx.neverPay) return NEVER_PAY_REASON;
+  if (ctx.pools.has(c.pubkey)) return `swap pool account (Polkadex AssetConversion pool ${ctx.pools.get(c.pubkey)}): no key signs for it on Asset Hub`;
   const tag = Buffer.from(c.pubkey.slice(2, 10), 'hex').toString('latin1');
   if (['modl', 'sibl', 'para'].includes(tag)) return `pallet or sovereign account (${tag})`;
   const acct = ctx.accounts[c.pubkey];
@@ -103,7 +125,8 @@ async function ahFacts(at) {
     const d = (await q.assets.asset(id)).unwrap();
     assert(d.status.isLive, `${sym} asset is live`);
     assets[sym] = { id, decimals: (await q.assets.metadata(id)).decimals.toNumber(), minBalance: d.minBalance.toBigInt(),
-      sufficient: d.isSufficient.isTrue, status: d.status.type };
+      sufficient: d.isSufficient.isTrue, status: d.status.type,
+      roles: { owner: d.owner.toString(), issuer: d.issuer.toString(), admin: d.admin.toString(), freezer: d.freezer.toString() } };
   }
   assert(assets.DOT.decimals === at.registry.chainDecimals[0], 'DOT decimals');
   const sib = await q.system.account(ACCOUNTS.sibling);
@@ -120,32 +143,44 @@ async function ahFacts(at) {
   const other = (await multi(q.assets.account, ids.map((id) => [id, ACCOUNTS.sibling])))
     .map((a, i) => [ids[i], a]).filter(([id, a]) => a.isSome && !Object.values(ASSET_ID).includes(id))
     .map(([id, a]) => ({ id, balance: a.unwrap().balance.toBigInt(), reason: a.unwrap().reason.type }));
-  const returns = await returnFacts(q, other);
+  const plan = await otherAssetFacts(q, other);
+  const returns = plan.filter((r) => r.rule !== 'left');
+  const left = plan.filter((r) => r.rule === 'left');
   const consumersAfter = sib.consumers.toNumber()
     - [...Object.values(sibAssets), ...returns.map((r) => r.reason)].filter((r) => r === 'Consumer').length;
   return {
-    ed, assets, held, other, returns, asset_ids: ids, maxWeight: at.consts.scheduler.maximumWeight, blockWeights: at.consts.system.blockWeights,
-    sibling: { ...sib.toJSON(), assetReasons: sibAssets, consumersAfterSweeps: consumersAfter, keepsEd: consumersAfter > 0 },
+    ed, assets, held, other, returns, left, asset_ids: ids, maxWeight: at.consts.scheduler.maximumWeight, blockWeights: at.consts.system.blockWeights,
+    sibling: { ...sib.toJSON(), assetReasons: sibAssets, consumersAfterSweeps: consumersAfter, keepsEd: consumersAfter > 0,
+      leftAssets: left.map((r) => r.id) },
     multisig: (await q.system.account(ACCOUNTS.multisig)).toJSON(),
   };
 }
 
-// The sibling's asset accounts outside the five must be exactly RETURNS, and each receiver must be able to take its
-// whole balance (asset live, both accounts Liquid, or a new account the receiver can hold).
-async function returnFacts(q, other) {
-  const want = RETURNS.map((r) => r.id).sort((a, b) => a - b);
-  assert(JSON.stringify(other.map((o) => o.id)) === JSON.stringify(want), `sibling's other asset accounts [${other.map((o) => o.id)}] = [${want}]`);
+// The sibling's asset accounts outside the five, each with where the sweep part sends it: a RETURNS entry back to its
+// receiver, which must be able to take its whole balance (asset live, both accounts Liquid, or a new account the
+// receiver can hold); any other to the multisig when the asset is live and the sibling's account Liquid; otherwise it
+// stays in the sibling ('left'), which then keeps its existential deposit.
+async function otherAssetFacts(q, other) {
   const out = [];
-  for (const r of RETURNS) {
-    const d = (await q.assets.asset(r.id)).unwrap();
-    const src = (await q.assets.account(r.id, ACCOUNTS.sibling)).unwrap();
-    const dst = await q.assets.account(r.id, r.to);
-    const dstSys = await q.system.account(r.to);
-    assert(d.status.isLive && src.status.isLiquid, `asset ${r.id} live and the sibling's account Liquid`);
-    assert(dst.isSome ? dst.unwrap().status.isLiquid : dstSys.providers.toNumber() > 0 && src.balance.gte(d.minBalance),
-      `asset ${r.id}: ${r.to} can receive it`);
-    out.push({ id: r.id, to: r.to, to_pubkey: hex(r.to), amount: src.balance.toBigInt(), reason: src.reason.type,
-      decimals: (await q.assets.metadata(r.id)).decimals.toNumber(), receiver_has_account: dst.isSome });
+  for (const o of other) {
+    const d = (await q.assets.asset(o.id)).unwrap();
+    const src = (await q.assets.account(o.id, ACCOUNTS.sibling)).unwrap();
+    const r = RETURNS.find((x) => x.id === o.id);
+    const movable = d.status.isLive && src.status.isLiquid;
+    const base = { id: o.id, amount: src.balance.toBigInt(), reason: src.reason.type, decimals: (await q.assets.metadata(o.id)).decimals.toNumber() };
+    if (r) {
+      const dst = await q.assets.account(r.id, r.to);
+      const dstSys = await q.system.account(r.to);
+      assert(movable, `asset ${r.id} live and the sibling's account Liquid`);
+      assert(dst.isSome ? dst.unwrap().status.isLiquid : dstSys.providers.toNumber() > 0 && src.balance.gte(d.minBalance),
+        `asset ${r.id}: ${r.to} can receive it`);
+      out.push({ ...base, rule: 'return', to: r.to, to_pubkey: hex(r.to), receiver_has_account: dst.isSome });
+    } else if (movable) {
+      out.push({ ...base, rule: 'multisig', to: ACCOUNTS.multisig, to_pubkey: hex(ACCOUNTS.multisig),
+        receiver_has_account: (await q.assets.account(o.id, ACCOUNTS.multisig)).isSome });
+    } else {
+      out.push({ ...base, rule: 'left', to: null, to_pubkey: null, why: `asset ${d.status.type}, the sibling's account ${src.status.type}` });
+    }
   }
   return out;
 }
@@ -176,10 +211,11 @@ async function precheck(at, lines, facts) {
 
 const order = (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.pubkey < b.pubkey ? -1 : a.pubkey > b.pubkey ? 1 : 0);
 
-// The payout lines in call order: DOT, top-ups, USDT, USDC, DED, PINK.
+// The payout lines in call order, group by group (GROUPS): DOT, top-ups, USDC, DED, PINK, then USDT.
+const groupOf = (l) => GROUPS.findIndex((g) => g.includes(l.kind === 'topup' ? 'topup' : l.asset));
 function ordered(lines, topups) {
-  const by = (sym) => lines.filter((l) => l.asset === sym).sort(order);
-  return [...by('DOT'), ...topups.slice().sort(order), ...ASSETS.slice(1).flatMap(([sym]) => by(sym))];
+  const by = (key) => (key === 'topup' ? topups.slice().sort(order) : lines.filter((l) => l.asset === key).sort(order));
+  return GROUPS.flat().flatMap(by);
 }
 
 function lineCall(api, l) {
@@ -189,7 +225,8 @@ function lineCall(api, l) {
 }
 
 // The sweeps, in call order: DOT (down to the ED while asset accounts remain), the four assets to the multisig, the
-// RETURNS entries to their receivers, then DOT again (the sibling has no consumer left, so this reaps it).
+// other asset accounts to their receivers (otherAssetFacts), then DOT again (with no consumer left, this reaps the
+// sibling).
 function sweepList(remainder, returns) {
   const ms = hex(ACCOUNTS.multisig);
   return [{ asset: 'DOT', id: null, to: ms }, ...ASSETS.slice(1).filter(([sym]) => remainder[sym] > 0n).map(([sym, id]) => ({ asset: sym, id, to: ms })),
@@ -200,9 +237,27 @@ function sweepCalls(api, list) {
   return list.map((s) => (s.id === null ? api.tx.balances.transferAll({ Id: s.to }, false) : api.tx.assets.transferAll(s.id, { Id: s.to }, false)));
 }
 
-// Scheduler offset of part k (0-based) after C: the payout parts one relay block apart from 1, the sweep part SWEEP_GAP
-// relay blocks after the last payout part.
-const partAfter = (k, n) => (k === n - 1 ? k + SWEEP_GAP : k + 1);
+// The parts as scheduler tasks, built from the last: the sweep part is the sibling's dispatch alone, and each earlier
+// part is a batch_all of its dispatch and the schedule_after of the next part. A part is in the agenda only once the
+// part before it has run, so the sweep runs only after every payout part; a part the scheduler drops leaves what it and
+// the later parts would move in the sibling. dispatch_as returns Ok whatever its transfers do, so the batch_all fails
+// only if the schedule_after does, and then the part's own transfers are reverted with it.
+function chain(api, dispatches) {
+  const parts = [];
+  for (let k = dispatches.length - 1; k >= 0; k--) {
+    parts.unshift(k === dispatches.length - 1 ? dispatches[k]
+      : api.tx.utility.batchAll([dispatches[k], api.tx.scheduler.scheduleAfter(PART_AFTER, null, PRIORITY, parts[0])]));
+  }
+  return parts;
+}
+
+// What chaining adds to a part's declared weight: batch_all over two calls and the schedule_after of the next part (the
+// scheduler declares the same weight whatever call it schedules).
+async function linkCost(api, at, sample) {
+  const bare = await callWeight(at, sample);
+  const linked = await callWeight(at, api.tx.utility.batchAll([sample, api.tx.scheduler.scheduleAfter(PART_AFTER, null, PRIORITY, sample)]));
+  return { refTime: linked.refTime - bare.refTime, proofSize: linked.proofSize - bare.proofSize };
+}
 const asSibling = (api, calls) => api.tx.utility.dispatchAs({ system: { Signed: ACCOUNTS.sibling } }, api.tx.utility.forceBatch(calls));
 const fits = (w, limit) => w.refTime <= limit.refTime && w.proofSize <= limit.proofSize;
 const add = (a, b) => ({ refTime: a.refTime + b.refTime, proofSize: a.proofSize + b.proofSize });
@@ -212,6 +267,7 @@ async function split(api, at, lines, limit) {
   const per = {};
   for (const kind of ['DOT', 'asset']) {
     const sample = lines.find((l) => (l.asset === 'DOT') === (kind === 'DOT'));
+    if (!sample) continue;
     const one = await callWeight(at, asSibling(api, [lineCall(api, sample)]));
     const two = await callWeight(at, asSibling(api, [lineCall(api, sample), lineCall(api, sample)]));
     per[kind] = { line: { refTime: two.refTime - one.refTime, proofSize: two.proofSize - one.proofSize } };
@@ -236,24 +292,25 @@ async function split(api, at, lines, limit) {
 }
 
 // The sweep's amount and xcm_pallet.execute's max_weight (SWEEP_WEIGHT_HEADROOM times the program's weight).
-async function sweepPlanOf(at, api, fixed, own) {
-  const w = await at.call.xcmPaymentApi.queryXcmWeight(api.createType('XcmVersionedXcm', sweepProgram(fixed + own)));
+async function sweepPlanOf(at, api, amount) {
+  const w = await at.call.xcmPaymentApi.queryXcmWeight(api.createType('XcmVersionedXcm', sweepProgram(amount)));
   assert(w.isOk, `the sweep program's weight on the relay: ${JSON.stringify(w.toJSON())}`);
   const programWeight = { refTime: w.asOk.refTime.toBigInt(), proofSize: w.asOk.proofSize.toBigInt() };
-  return { fixed, amount: fixed + own, programWeight,
+  return { amount, programWeight,
     maxWeight: { refTime: programWeight.refTime * SWEEP_WEIGHT_HEADROOM, proofSize: programWeight.proofSize * SWEEP_WEIGHT_HEADROOM } };
 }
 
 // The relay Root call (relayleg.mjs): clean 2040's HRMP channels, deregister it, send the para account's DOT, release
 // the manager's deposit and send it on to the multisig, and schedule the clean-up of the stale PendingRefunds entry a
-// day later. The manager must hold nothing reserved but the deposit (no holds, named reserves, freezes or locks): the
-// clean-up's unreserve would otherwise release up to the deposit of that other reserve.
+// day later. Whatever else the manager holds is recorded, not required: other reserves, holds, freezes or locks change
+// nothing in the leg, and the clean-up's unreserve would release up to the deposit of another reserve into the
+// manager's own free balance.
 // With the teleport, the para account teleports all it holds but the relay ED and the margin, the manager the deposit
 // less the margin; the call is then dry-run on the relay and its messages on Asset Hub (`ahAt`), for the exact fees.
-// With the sweep, the para account's program withdraws `amount`: `fixed`, what only Root can move (the para account's
-// DOT and the deposit), and the manager's own DOT, the relay ED, which the manager cannot move while the deposit is
-// reserved (the reserve holds a consumer reference, so reducible_balance leaves it the ED); the call is then dry-run on
-// the relay and its message on Asset Hub (sweepDryRun).
+// With the sweep, the manager sends exactly the deposit to the para account, whose program withdraws `amount`: what only
+// Root can move, the para account's DOT (its reserved HRMP deposits are released by force_clean_hrmp first) and the
+// deposit. The manager keeps its own DOT. The call is then dry-run on the relay and its message on Asset Hub
+// (sweepDryRun), which also stops the build if the leg would not complete at the head.
 async function relayCall(relay, ahAt) {
   const { api, at } = relay;
   assert(['asset_hub_sweep', 'asset_hub_teleport', 'relay_multisig'].includes(RELAY_DOT_DESTINATION), `RELAY_DOT_DESTINATION ${RELAY_DOT_DESTINATION}`);
@@ -271,13 +328,11 @@ async function relayCall(relay, ahAt) {
   const ed = at.consts.balances.existentialDeposit.toBigInt();
   const m = ACCOUNTS.manager;
   const other = { holds: (await at.query.balances.holds(m)).toJSON(), reserves: (await at.query.balances.reserves(m)).toJSON(),
-    freezes: (await at.query.balances.freezes(m)).toJSON(), locks: (await at.query.balances.locks(m)).toJSON() };
-  assert(manager.data.reserved.toBigInt() === deposit && Object.values(other).every((x) => x.length === 0),
-    `the manager holds exactly the deposit reserved and nothing else: reserved ${manager.data.reserved}, ${JSON.stringify(other)}`);
-  assert(manager.data.free.toBigInt() >= ed && manager.data.frozen.toBigInt() === 0n, 'the manager holds the ED free, nothing frozen');
+    freezes: (await at.query.balances.freezes(m)).toJSON(), locks: (await at.query.balances.locks(m)).toJSON(),
+    reserved_besides_the_deposit: (manager.data.reserved.toBigInt() - deposit).toString(), frozen: manager.data.frozen.toString() };
   const step1 = para.data.free.toBigInt() + para.data.reserved.toBigInt();
   const amounts = RELAY_DOT_DESTINATION === 'asset_hub_teleport' ? { para: step1 - ed - TELEPORT_MARGIN, manager: deposit - TELEPORT_MARGIN } : null;
-  const sweep = RELAY_DOT_DESTINATION === 'asset_hub_sweep' ? await sweepPlanOf(at, api, step1 + deposit, ed) : null;
+  const sweep = RELAY_DOT_DESTINATION === 'asset_hub_sweep' ? await sweepPlanOf(at, api, step1 + deposit) : null;
   const call = relayLegCall(api, { inbound, outbound, deposit, teleport: amounts, sweep });
   const followUp = followUpCall(api);
   assert(followUp.method.encodedLength <= 128, 'the clean-up fits the scheduler inline bound, so no preimage is needed');
@@ -288,13 +343,12 @@ async function relayCall(relay, ahAt) {
     expectedManager: { free: manager.data.free.toBigInt(), reserved: 0n },
   };
   if (sweep) {
-    assert(manager.data.free.toBigInt() === ed && manager.consumers.toNumber() >= 1,
-      `the manager's own DOT is the relay ED, which it cannot move while the deposit is reserved: free ${manager.data.free}, consumers ${manager.consumers}`);
     const dry = await sweepDryRun(at, ahAt, call, sweep.amount);
     const check = await ahAt.query.system.account(AH_CHECK_ACCOUNT);
     assert(check.data.free.toBigInt() >= sweep.amount, 'the Asset Hub teleport check account holds at least the swept DOT');
-    return { ...out, expectedStep1: 0n, expectedMultisig: 0n, expectedManager: { free: 0n, reserved: 0n },
-      sweep: { ...sweep, dry, paraBefore: step1, managerOwn: ed, checkAccount: check.toJSON() } };
+    return { ...out, expectedStep1: 0n, expectedMultisig: 0n,
+      expectedManager: { free: manager.data.free.toBigInt(), reserved: manager.data.reserved.toBigInt() - deposit },
+      sweep: { ...sweep, dry, paraBefore: step1, managerKeeps: manager.data.free.toBigInt(), checkAccount: check.toJSON() } };
   }
   if (!amounts) return out;
   const dry = await teleportDryRun(at, ahAt, call, amounts);
@@ -339,19 +393,19 @@ function sweepManifest(r) {
   const P = S.dry;
   const dot = (x) => units(x, 10);
   return {
-    call: `balances.force_unreserve of the deposit; utility.dispatch_as_fallible(manager, balances.transfer_all(para account, keep_alive false)); utility.dispatch_as_fallible(para account, xcm_pallet.execute(program, max_weight)) for ${dot(S.amount)} DOT`,
+    call: `balances.force_unreserve of the deposit; utility.dispatch_as_fallible(manager, balances.transfer_keep_alive(para account, ${dot(r.deposit)} DOT)); utility.dispatch_as_fallible(para account, xcm_pallet.execute(program, max_weight)) for ${dot(S.amount)} DOT`,
     program: `WithdrawAsset of the amount, then InitiateTeleport of all of it to Asset Hub (para ${AH_PARA}) with BuyExecution offering ${dot(SWEEP_AH_FEES)} DOT and DepositAsset of everything to the multisig's 32 bytes (XCM v5); no PayFees and no jit_withdraw, so the relay takes its delivery fee out of the teleported DOT`,
     to: { chain: `Asset Hub (para ${AH_PARA})`, account: ACCOUNTS.multisig },
     amount: S.amount, amount_dot: dot(S.amount), para_account_before: dot(S.paraBefore), deposit: dot(r.deposit),
-    manager_own_free: S.managerOwn, manager_own_free_dot: dot(S.managerOwn),
-    why: `the para account's ${dot(S.paraBefore)} DOT and the ${dot(r.deposit)} DOT deposit, which only Root can move, and the manager's own ${dot(S.managerOwn)} DOT, the relay existential deposit: while the deposit is reserved the reserve holds a consumer reference, so reducible_balance leaves the manager its ED and the key holder cannot move it (the build checks the manager holds exactly the ED free). The manager's transfer_all moves all it holds into the para account, whose program then withdraws the amount`,
+    manager_keeps: S.managerKeeps, manager_keeps_dot: dot(S.managerKeeps),
+    why: `the para account's ${dot(S.paraBefore)} DOT and the ${dot(r.deposit)} DOT deposit, which only Root can move: nobody holds the para account's key, and the manager's key holder can neither move the reserved deposit nor make the exact transfer of it fail (whatever else the manager holds stays with it). The manager's transfer_keep_alive moves exactly the deposit into the para account, whose program then withdraws the amount. The manager keeps its own ${dot(S.managerKeeps)} DOT on the relay`,
     asset_hub_fees_offered: dot(SWEEP_AH_FEES), program_weight: S.programWeight, max_weight: S.maxWeight, max_weight_headroom: `${SWEEP_WEIGHT_HEADROOM} times the program's weight`,
     withdrawn: P.withdrawn, withdrawn_dot: dot(P.withdrawn), relay_delivery_fee: P.relay_delivery_fee, relay_delivery_fee_dot: dot(P.relay_delivery_fee),
     relay_delivery_fee_to: P.relay_delivery_fee_to, to_asset_hub: P.to_asset_hub, to_asset_hub_dot: dot(P.to_asset_hub), asset_hub_fee: P.asset_hub_fee,
     asset_hub_fee_dot: dot(P.asset_hub_fee), asset_hub_fee_to: P.asset_hub_fee_to, to_multisig: P.to_multisig, to_multisig_dot: dot(P.to_multisig),
     fees_total: P.relay_delivery_fee + P.asset_hub_fee, fees_total_dot: dot(P.relay_delivery_fee + P.asset_hub_fee), message_hex: P.message_hex, message_len: P.message_len,
     dry_run_topic: P.dry_run_topic, relay_execution: P.relay_execution, asset_hub_execution: P.asset_hub_execution,
-    left_on_relay: 'nothing: the para account and the manager are both reaped. If anyone sends DOT to the manager or the para account before the leg, that DOT is not swept: 1 DOT or more stays on the para account, where only Root can move it; less than the relay\'s 1 DOT existential deposit is lost as dust when the para account is reaped',
+    left_on_relay: `the manager's own ${dot(S.managerKeeps)} DOT, and nothing on the para account, which is reaped. DOT anyone sends to the manager before the leg stays with the manager. DOT anyone sends to the para account is not swept: 1 DOT or more stays on the para account, where only Root can move it; less than the relay's 1 DOT existential deposit is lost as dust when the para account is reaped`,
     asset_hub_check_account: { address: AH_CHECK_ACCOUNT, free_at_head: dot(BigInt(S.checkAccount.data.free)),
       note: 'Asset Hub takes each teleport from the relay out of this account; the build checks it holds at least the swept DOT' },
     topic_note: 'The message ends with SetTopic(id); the gates compare it with the dry run\'s without those 32 bytes.',
@@ -430,11 +484,15 @@ async function main() {
   assert(ss58(sovereign('sibl')) === ACCOUNTS.sibling, 'sibling = "sibl" + 2040');
   assert(ss58(sovereign('para')) === ACCOUNTS.paraAccount, 'relay para account = "para" + 2040');
   assert(hex(ACCOUNTS.multisig) === hex(ACCOUNTS.multisigPolkadex), 'multisig: same 32 bytes on Polkadex and Polkadot');
-  assert(Object.values(snap.sweep_account.holds).every((v) => v === '0'), 'esrSTmn holds none of the five tokens');
+  assert(u8aToHex(createKeyMulti(sortAddresses(COUNCIL.signers, 0), COUNCIL.threshold)) === hex(ACCOUNTS.multisig),
+    `multisig = ${COUNCIL.threshold} of the ${COUNCIL.signers.length} council keys (pallet-multisig)`);
+  assert(snap.never_pay.pubkey === hex(ACCOUNTS.neverPay), 'the snapshot records the never-pay account');
 
   const facts = await ahFacts(at);
   const dec = Object.fromEntries(ASSETS.map(([sym]) => [sym, facts.assets[sym].decimals]));
-  const ctx = { multisig: hex(ACCOUNTS.multisig), neverPay: hex(ACCOUNTS.neverPay), accounts: snap.accounts,
+  // Swap pool accounts on Polkadex, both derivations, each with its pool for the exclusion reason.
+  const pools = new Map(snap.swap_pools.pools.flatMap((p) => p.accounts.map((a) => [a, `${p.pair}, lp token ${p.lp_token}`])));
+  const ctx = { multisig: hex(ACCOUNTS.multisig), neverPay: hex(ACCOUNTS.neverPay), pools, accounts: snap.accounts,
     minimum: { DOT: 10n ** BigInt(dec.DOT - 2), USDT: 10n ** BigInt(dec.USDT - 2), USDC: 10n ** BigInt(dec.USDC - 2), DED: 1n, PINK: 1n } };
   const all = claims(snap, dec);
   const lateTotal = all.filter((c) => c.kind === 'late_sender').reduce((s, c) => s + c.amount, 0n);
@@ -457,59 +515,71 @@ async function main() {
   const topups = topupFor.map((pubkey) => ({ pubkey, asset: 'DOT', amount: facts.ed, claim12: 0n, kind: 'topup',
     source: 'Asset Hub providers 0 at the fork block', note: 'existential deposit so the DED/PINK account can exist' }));
   const payout = ordered(lines, topups);
+  assert(payout.every((l) => !pools.has(l.pubkey) && l.pubkey !== ctx.neverPay), 'no payout line to a swap pool account or the never-pay account');
 
   // Totals, remainders and the multisig's expected receipts.
   const sum = (rows) => rows.reduce((s, r) => s + r.amount, 0n);
   const paid = Object.fromEntries(ASSETS.map(([sym]) => [sym, sum(payout.filter((l) => l.asset === sym))]));
   const remainder = Object.fromEntries(ASSETS.map(([sym]) => [sym, facts.held[sym] - paid[sym]]));
   for (const [sym] of ASSETS) assert(remainder[sym] >= facts.assets[sym].minBalance, `${sym}: lines leave the sibling at or above its minimum`);
-  assert(!facts.sibling.keepsEd, `the sweeps leave the sibling no consumer reference (${facts.sibling.consumersAfterSweeps} left), so it is reaped`);
+  const leftConsumers = facts.left.filter((r) => r.reason === 'Consumer').length;
+  assert(facts.sibling.consumersAfterSweeps === leftConsumers,
+    `the consumer references the sweeps leave on the sibling (${facts.sibling.consumersAfterSweeps}) are those of the asset accounts that stay (${leftConsumers})`);
   const edLeft = facts.sibling.keepsEd ? facts.ed : 0n;
   const receipts = { ...remainder, DOT: remainder.DOT - edLeft };
 
-  // DOT breakdown of the multisig receipt, in Polkadex units (12 decimals).
-  const dotClaims = all.filter((c) => c.asset === 'DOT');
+  // DOT breakdown of the multisig receipt, in Polkadex units (12 decimals). The never-pay account's claims count neither
+  // as claims (shortfall) nor as excluded shares: what they would take stays in the remainder either way.
+  const dotClaims = all.filter((c) => c.asset === 'DOT' && c.pubkey !== ctx.neverPay);
   const share12 = BigInt(snap.multisig.holds.DOT);
   const shortfall12 = dotClaims.reduce((s, c) => s + c.claim12, 0n) - facts.held.DOT * 100n;
   const dust12 = payout.filter((l) => l.asset === 'DOT' && l.kind !== 'topup').reduce((s, l) => s + l.claim12 - l.amount * 100n, 0n);
-  const excl12 = excluded.filter((c) => c.asset === 'DOT' && c.pubkey !== ctx.multisig).reduce((s, c) => s + c.claim12, 0n);
+  const excl12 = excluded.filter((c) => c.asset === 'DOT' && c.pubkey !== ctx.multisig && c.pubkey !== ctx.neverPay).reduce((s, c) => s + c.claim12, 0n);
   const top12 = sum(topups) * 100n;
   const breakdown = { multisig_holder_share: share12, shortfall: -shortfall12, topups: -top12, dust: dust12, excluded_shares: excl12, ed_left_in_sibling: -edLeft * 100n };
   const total12 = Object.values(breakdown).reduce((s, v) => s + v, 0n);
   assert(total12 === receipts.DOT * 100n, `DOT breakdown ${total12} = receipt ${receipts.DOT * 100n}`);
 
-  // Calls: payouts (split into scheduled parts if one call is over half of MaximumWeight), sweeps, relay leg.
+  // Calls: the payout groups, each split into parts at or under half of MaximumWeight, then the sweep part, chained
+  // (chain); the relay leg; the manager's sweep on Asset Hub. A part that schedules the next one carries the link cost
+  // on top of its lines, so the lines of a part fill the limit less that cost.
   const max = { refTime: facts.maxWeight.refTime.toBigInt(), proofSize: facts.maxWeight.proofSize.toBigInt() };
   const limit = { refTime: max.refTime / PART_SHARE, proofSize: max.proofSize / PART_SHARE };
   const sweepPlan = sweepList(remainder, facts.returns);
   const sweeps = sweepCalls(api, sweepPlan);
-  const single = asSibling(api, [...payout.map((l) => lineCall(api, l)), ...sweeps]);
-  const singleWeight = await callWeight(at, single);
-  const groups = fits(singleWeight, limit) ? [] : await split(api, at, payout, limit);
-  const parts = groups.length ? [...groups.map((g) => asSibling(api, g.map((l) => lineCall(api, l)))), asSibling(api, sweeps)] : [single];
+  const singleWeight = await callWeight(at, asSibling(api, [...payout.map((l) => lineCall(api, l)), ...sweeps]));
+  const sweepPart = asSibling(api, sweeps);
+  const link = await linkCost(api, at, sweepPart);
+  const room = { refTime: limit.refTime - link.refTime, proofSize: limit.proofSize - link.proofSize };
+  const groups = [];
+  for (const [g, names] of GROUPS.entries()) {
+    const ls = payout.filter((l) => groupOf(l) === g);
+    for (const p of ls.length ? await split(api, at, ls, room) : []) groups.push({ group: g + 1, names, lines: p });
+  }
+  assert(groups.reduce((n, g) => n + g.lines.length, 0) === payout.length && payout.every((l) => groupOf(l) >= 0), 'every payout line in one group');
+  const parts = chain(api, [...groups.map((g) => asSibling(api, g.lines.map((l) => lineCall(api, l)))), sweepPart]);
+  const payoutItem = api.tx.scheduler.scheduleAfter(PART_AFTER, null, PRIORITY, parts[0]);
   const r = await relayCall(relay, at);
   const xcm = xcmToRelay(api, r.call.method.toHex());
-  const payoutItem = groups.length
-    ? api.tx.utility.batchAll(parts.map((p, k) => api.tx.scheduler.scheduleAfter(partAfter(k, parts.length), null, PRIORITY, p)))
-    : single;
   const mgr = RELAY_DOT_DESTINATION === 'asset_hub_sweep' ? await managerOnAssetHub(api, at, dec) : null;
   const C = api.tx.utility.forceBatch([payoutItem, xcm, ...(mgr ? [mgr.call] : [])]);
   const weightC = await callWeight(at, C);
   const partInfo = [];
   for (const [k, p] of parts.entries()) {
     const w = await callWeight(at, p);
-    assert(groups.length === 0 || fits(w, limit), `part ${k + 1} at or under half of MaximumWeight`);
-    partInfo.push({ part: k + 1, after: groups.length ? partAfter(k, parts.length) : null, lines: k < groups.length ? groups[k].length : (groups.length ? 0 : payout.length),
-      sweeps: (k === parts.length - 1) ? sweeps.length : 0,
-      assets: k < groups.length ? [...new Set(groups[k].map((l) => l.asset))] : groups.length ? ['sweeps'] : ASSETS.map(([s]) => s),
+    assert(fits(w, limit), `part ${k + 1} at or under half of MaximumWeight`);
+    const g = groups[k];
+    partInfo.push({ part: k + 1, after: PART_AFTER, scheduled_by: k === 0 ? 'C' : `part ${k}`, schedules: k < parts.length - 1 ? `part ${k + 2}` : null,
+      group: g ? g.group : 'sweeps', group_assets: g ? g.names : ['sweeps'], lines: g ? g.lines.length : 0, sweeps: g ? 0 : sweeps.length,
+      assets: g ? [...new Set(g.lines.map((l) => (l.kind === 'topup' ? 'DOT top-up' : l.asset)))] : ['sweeps'],
       call_len: p.method.encodedLength, call_hash: blake2AsHex(p.method.toU8a(), 256), weight: w, pct_of_max: weightPct(w, max) });
   }
   const wrap = await wrappers(api, at, C, weightC);
   writeFiles(out, { snap, ah, relay, facts, payout, excluded, topups, all, paid, remainder, receipts, breakdown, edLeft,
-    max, limit, singleWeight, partInfo, parts, sweepPlan, r, C, weightC, wrap, xcm, payoutItem, dec, groups, mgr });
+    max, limit, link, room, singleWeight, partInfo, parts, sweepPlan, r, C, weightC, wrap, xcm, payoutItem, dec, groups, mgr, ctx });
   const tp = r.teleport && teleportManifest(r);
   const sw = r.sweep && sweepManifest(r);
-  console.log(`call ${wrap.preimage.hash} len ${wrap.preimage.len} parts ${parts.length} lines ${payout.length}${tp
+  console.log(`call ${wrap.preimage.hash} len ${wrap.preimage.len} parts ${parts.length} (chained) lines ${payout.length}${tp
     ? `; relay leg teleports ${tp.teleported_total} DOT, the multisig receives ${tp.expected_multisig_asset_hub} DOT on Asset Hub, fees ${tp.fees_total} DOT` : ''}${sw
     ? `; relay leg sweeps ${sw.withdrawn_dot} DOT, the multisig receives ${sw.to_multisig_dot} DOT on Asset Hub, fees ${sw.fees_total_dot} DOT; C sweeps the manager's ${units(mgr.moved, 10)} DOT on Asset Hub` : ''} -> ${out}`);
   await Promise.all([ah.api.disconnect(), relay.api.disconnect()]);
@@ -533,12 +603,13 @@ function writeFiles(out, d) {
   writeOut(`${out}/relay-follow-up.hex`, d.r.followUp.method.toHex() + '\n');
   writeOut(`${out}/wrappers.json`, json(d.wrap));
   // Every call with its blake2-256 hash and encoded size. Only C is noted as a preimage by a signed account; the
-  // scheduler stores each part (over 128 bytes) as a preimage of its own when C runs.
+  // scheduler stores each part (over 128 bytes) as a preimage of its own when C or the part before it schedules it.
   const info = (x, file) => ({ file, hash: blake2AsHex(x.method.toU8a(), 256), len: x.method.encodedLength });
   const w = d.wrap;
   writeOut(`${out}/hashes.json`, json({
     preimage_C: { ...info(d.C, 'call.hex'), weight: d.weightC },
-    parts: d.parts.map((p, k) => ({ part: k + 1, ...info(p, `part-${k + 1}.hex`), weight: d.partInfo[k].weight, pct_of_max: d.partInfo[k].pct_of_max })),
+    parts: d.parts.map((p, k) => ({ part: k + 1, ...info(p, `part-${k + 1}.hex`), scheduled_by: d.partInfo[k].scheduled_by,
+      weight: d.partInfo[k].weight, pct_of_max: d.partInfo[k].pct_of_max })),
     payout_schedule: info(d.payoutItem, null), xcm_send: info(d.xcm, null), relay_call: { ...info(d.r.call, 'relay-call.hex'), weight: d.r.weight },
     relay_follow_up: { ...info(d.r.followUp, 'relay-follow-up.hex'), weight: d.r.followUpWeight, task_name: FOLLOW_UP_ID, task_label: FOLLOW_UP.label },
     whitelisted_caller: { dispatch_whitelisted_call: w.whitelisted.dispatch_whitelisted_call, submit: w.whitelisted.submit,
@@ -553,9 +624,16 @@ function writeFiles(out, d) {
   const manifest = {
     heads: { polkadex: { number: d.snap.block, hash: d.snap.hash, spec: d.snap.spec, time: d.snap.block_time_utc }, asset_hub: d.ah.head, relay: d.relay.head },
     accounts: { ...ACCOUNTS, sibling_derivation: '"sibl" + 2040 LE, zero padded', para_derivation: '"para" + 2040 LE, zero padded' },
+    council: { multisig: ACCOUNTS.multisig, threshold: COUNCIL.threshold, signers: COUNCIL.signers,
+      derivation: `pallet-multisig: blake2-256 of "modlpy/utilisuba", the ${COUNCIL.signers.length} keys sorted and the threshold (createKeyMulti); the build checks it gives the multisig` },
+    never_pay: { address: ss58(d.ctx.neverPay), polkadex_address: d.snap.never_pay.ss58, pubkey: d.ctx.neverPay, reason: NEVER_PAY_REASON,
+      polkadex_holdings_at_snapshot: d.snap.never_pay.holds,
+      claims: d.all.filter((c) => c.pubkey === d.ctx.neverPay).map((c) => ({ asset: c.asset, kind: c.kind, amount: units(c.amount, sym(c.asset)), source: c.source })),
+      note: 'each claim of this account is an exclusion with this reason; in dot_breakdown_12dec its DOT counts neither in the shortfall nor in excluded_shares' },
+    swap_pools: { ...d.snap.swap_pools, rule: 'each pool account, in both derivations, is an exclusion with its own reason; the build checks no payout line goes to one' },
     late_withdrawal_payee: { setting: LATE_WITHDRAWAL_PAYEE, decision: 'decided 6 Dec: the relay destination 14QvqdDw5j2AbkBtcBFEoxED6kSzyBrrB9MfCQrgmJuCfbw' },
     relay_dot_destination: { setting: RELAY_DOT_DESTINATION, decision: {
-      asset_hub_sweep: `decided 14 Dec: everything the para account and the manager hold on the relay, the manager's own DOT included, goes to the Council multisig ${ACCOUNTS.multisig} on Asset Hub in one teleport, its fees paid out of the DOT itself, and both accounts are reaped; C also sweeps the manager's DOT on Asset Hub to the multisig (the manager's funds were raised for the project and belong to no individual)`,
+      asset_hub_sweep: `decided 14 Dec, changed 15 Dec: what only Root can move on the relay, the para account's DOT and the manager's deposit, goes to the Council multisig ${ACCOUNTS.multisig} on Asset Hub in one teleport, its fees paid out of the DOT itself, and the para account is reaped; the manager keeps its own DOT on the relay, so nothing the manager's key holder does can revert the relay leg; C also sweeps the manager's DOT on Asset Hub to the multisig (the manager's funds were raised for the project and belong to no individual)`,
       asset_hub_teleport: `decided 14 Dec: the relay leg teleports the para account's DOT and the manager's deposit to the Council multisig ${ACCOUNTS.multisig} on Asset Hub (none of the council signers holds DOT on the relay)`,
       relay_multisig: `the relay leg moves the para account's DOT and the manager's deposit to the Council multisig ${ACCOUNTS.multisig} on the relay` }[RELAY_DOT_DESTINATION] },
     ...(d.mgr ? { asset_hub_manager_sweep: { call: 'utility.dispatch_as(manager, balances.transfer_all(multisig, keep_alive false)), the third item of C (utility.force_batch)',
@@ -565,24 +643,28 @@ function writeFiles(out, d) {
       keeps_why: d.mgr.keeps ? `pallet-balances keeps the existential deposit while the account has consumer references (${d.mgr.account.consumers}): its other asset accounts, listed in other_accounts` : 'nothing',
       call_hex: d.mgr.call.method.toHex(), dry_run_events: d.mgr.dry_events } } : {}),
     asset_hub: { existential_deposit: units(d.facts.ed, 10), assets: d.facts.assets, max_consumers_assumed: MAX_CONSUMERS,
-      sibling: d.facts.sibling, sibling_other_assets: d.facts.other, multisig_before: d.facts.multisig, asset_ids: d.facts.asset_ids },
+      sibling: d.facts.sibling, sibling_other_assets: d.facts.other, sibling_assets_left: d.facts.left, multisig_before: d.facts.multisig, asset_ids: d.facts.asset_ids,
+      freezer_note: 'each asset\'s freezer can freeze the sibling\'s account of that asset before enactment: that asset\'s lines then fail and its tokens stay in the sibling (roles in assets)' },
     sweeps: d.sweepPlan.map((s, k) => ({ item: k + 1, call: s.id === null ? 'balances.transfer_all' : 'assets.transfer_all', asset: s.asset, to: ss58(s.to) })),
-    returns: d.facts.returns.map((r) => ({ id: r.id, to: r.to, to_pubkey: r.to_pubkey, amount_units: r.amount, amount: units(r.amount, r.decimals),
+    returns: d.facts.returns.map((r) => ({ id: r.id, rule: r.rule, to: r.to, to_pubkey: r.to_pubkey, amount_units: r.amount, amount: units(r.amount, r.decimals),
       decimals: r.decimals, reason: r.reason, receiver_has_account: r.receiver_has_account })),
+    returns_rule: 'an asset account of the sibling outside the five goes back to its named sender (RETURNS in build.mjs), any other to the multisig; an asset that reaches the sibling after the build head is not in the call and keeps the sibling open',
     totals: per, line_counts: counts(d.payout), lines: d.payout.length,
     exclusions: d.excluded.map((e) => ({ address: ss58(e.pubkey), pubkey: e.pubkey, asset: e.asset, kind: e.kind, amount: units(e.amount, sym(e.asset)), reason: e.why })),
     topups: d.topups.map((t) => ss58(t.pubkey)),
     multisig_expected: Object.fromEntries(Object.entries(d.receipts).map(([s, v]) => [s, { units: v, amount: units(v, sym(s)) }])),
     dot_breakdown_12dec: Object.fromEntries(Object.entries(d.breakdown).map(([k, v]) => [k, units(v, 12)])),
-    weights: { scheduler_maximum: d.max, part_limit: d.limit, single_payout_call: d.singleWeight, single_pct: weightPct(d.singleWeight, d.max),
-      call_C: d.weightC, block_weights_max: d.facts.blockWeights.maxBlock.toJSON() },
-    parts: d.partInfo, priority: PRIORITY,
+    dot_breakdown_note: 'every DOT claim is paid at face value, converted from 12 to 10 decimals and rounded down (dust); the shortfall and the top-ups come out of the multisig\'s own share; the never-pay account\'s claims are left out of the shortfall and of excluded_shares',
+    weights: { scheduler_maximum: d.max, part_limit: d.limit, link_cost: d.link, part_room_for_lines: d.room,
+      single_payout_call: d.singleWeight, single_pct: weightPct(d.singleWeight, d.max), call_C: d.weightC, block_weights_max: d.facts.blockWeights.maxBlock.toJSON() },
+    parts: d.partInfo, priority: PRIORITY, part_after: PART_AFTER, groups: GROUPS,
+    parts_chain: `C schedules part 1 with schedule_after(${PART_AFTER}); each payout part is a batch_all of its dispatch_as and the schedule_after(${PART_AFTER}) of the next part; the last part sweeps. A part exists only once the part before it has run, so the sweep runs after every payout part, and a part the scheduler drops leaves what it and the later parts would move in the sibling`,
     relay: { ...(d.r.teleport || d.r.sweep ? { destination: RELAY_DOT_DESTINATION } : {}),
       call_hex_len: d.r.call.method.encodedLength, call_hash: blake2AsHex(d.r.call.method.toU8a(), 256), num_inbound: d.r.inbound, num_outbound: d.r.outbound,
       deposit: units(d.r.deposit, 10), deposit_planck: d.r.deposit, dispatch_as: d.r.dispatchAs, weight: d.r.weight, para_account: d.r.paraAccount, manager: d.r.manager,
       manager_other_reserves: d.r.managerOther, manager_after_leg: { free: d.r.expectedManager.free, reserved: d.r.expectedManager.reserved },
       deposit_moves: d.r.sweep
-        ? `in the relay leg: balances.force_unreserve(manager, ${units(d.r.deposit, 10)} DOT), then utility.dispatch_as_fallible(manager, balances.transfer_all(para account, keep_alive false)) with all else the manager holds, then the para account's one teleport of everything to the multisig on Asset Hub`
+        ? `in the relay leg: balances.force_unreserve(manager, ${units(d.r.deposit, 10)} DOT), then utility.dispatch_as_fallible(manager, balances.transfer_keep_alive(para account, ${units(d.r.deposit, 10)} DOT)), then the para account's one teleport of ${units(d.r.sweep.amount, 10)} DOT to the multisig on Asset Hub; the manager keeps its own DOT`
         : d.r.teleport
         ? `in the relay leg: balances.force_unreserve(manager, ${units(d.r.deposit, 10)} DOT), then utility.dispatch_as_fallible(manager, xcm_pallet.limited_teleport_assets of ${units(d.r.teleport.amounts.manager, 10)} DOT to the multisig on Asset Hub)`
         : `in the relay leg: balances.force_unreserve(manager, ${units(d.r.deposit, 10)} DOT), then utility.dispatch_as_fallible(manager, balances.transfer_keep_alive(multisig, ${units(d.r.deposit, 10)} DOT))`,
