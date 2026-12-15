@@ -1,0 +1,1735 @@
+{
+ "variant": "B",
+ "heads": {
+  "polkadex": {
+   "number": 13667676,
+   "hash": "0xa30a34298c65360d477a859f8c86c19afabd8f54f300770c38d6c4590908f296",
+   "spec": 394,
+   "time": "2026-12-14 06:42:12 UTC"
+  },
+  "asset_hub": {
+   "number": 24381849,
+   "hash": "0xb46b497fa8822caa7be7fdc1597cce29bcc71fed4bb25bc1be935c438fa63ae1",
+   "spec": 2007001
+  },
+  "relay": {
+   "number": 34301381,
+   "hash": "0xed7b1cf068bd9597706b1fbf6644548a9e16ad2d16cc7e101e5f9c95aef1d69a",
+   "spec": 2007001
+  }
+ },
+ "relay_call": "0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76",
+ "relay_call_len": 359,
+ "build_relay_call": "0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76",
+ "manager_proxy": true,
+ "expect_revert": false,
+ "started": "2026-12-15T19:20:54.464Z",
+ "checks": [
+  {
+   "name": "the XCM sent is the one inside C (hashes.json xcm_send)",
+   "result": "PASS",
+   "detail": "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
+  },
+  {
+   "name": "relay: the manager added a proxy before the leg: 200410000000 planck reserved next to the deposit, 18841730969 planck free",
+   "result": "PASS",
+   "detail": "[[{\"delegate\":\"1pR4z4ovoXbwY4jhhe5bbNdN6kKjJrvHPZtnVhWp4PaMwi8\",\"proxyType\":\"Any\",\"delay\":0}],200410000000]"
+  },
+  {
+   "name": "Asset Hub: Root task dispatched Ok and PolkadotXcm.Sent",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "relay: upward message processed with success",
+   "result": "PASS",
+   "detail": "[[\"0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf\",{\"ump\":{\"para\":1000}},{\"refTime\":9989041715,\"proofSize\":182880},true]]"
+  },
+  {
+   "name": "relay: 2040 HRMP indexes empty",
+   "result": "PASS",
+   "detail": "ingress 8->0, egress 10->0"
+  },
+  {
+   "name": "relay: Registrar.Paras(2040) gone and Registrar.Deregistered fired; 2040 offboarding",
+   "result": "PASS",
+   "detail": "\"OffboardingParathread\""
+  },
+  {
+   "name": "relay: Registrar.PendingRefunds(2040) records the manager and 637.5850000000 DOT (stale until the clean-up)",
+   "result": "PASS",
+   "detail": "{\"manager\":\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"deposit\":6375850000000,\"locked\":true}"
+  },
+  {
+   "name": "relay: one clean-up task, named 0x068d9bd5…, at relay 34315784, 24 retries every 600 blocks",
+   "result": "PASS",
+   "detail": "[[34315784,{\"totalRetries\":24,\"remaining\":24,\"period\":600}]]"
+  },
+  {
+   "name": "relay leg: the manager's 637.5850000000 DOT deposit released once (Balances.Unreserved), then exactly that amount sent to the para account (transfer_keep_alive, the leg's one Balances.Transfer)",
+   "result": "PASS",
+   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",6375850000000]; Balances.Transfer [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",6375850000000]"
+  },
+  {
+   "name": "relay leg: the para account's one XCM program completed (XcmPallet.Attempted)",
+   "result": "PASS",
+   "detail": "XcmPallet.Attempted [{\"complete\":{\"used\":{\"refTime\":579194000,\"proofSize\":7165}}}]"
+  },
+  {
+   "name": "relay leg: the program withdrew 838.5850000000 DOT from the para account, sent 838.5452000000 DOT to Asset Hub (Balances.BurnedDebt) and paid the 0.0398000000 DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped",
+   "result": "PASS",
+   "detail": "Balances.Withdraw [\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",8385850000000]; Balances.BurnedDebt [8385452000000]; Balances.Deposit [\"13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB\",398000000]"
+  },
+  {
+   "name": "relay leg: one message to Asset Hub (para 1000), from the para account (XcmPallet.Sent)",
+   "result": "PASS",
+   "detail": "[[\"0x70617261f8070000000000000000000000000000000000000000000000000000\",\"0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659\"]]"
+  },
+  {
+   "name": "relay leg: the para account holds nothing and is reaped (no account left on the relay)",
+   "result": "PASS",
+   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}"
+  },
+  {
+   "name": "relay leg: the manager keeps its own 1.8841730969 DOT free, and its reserved balance falls by exactly the deposit, to 20.0410000000 DOT",
+   "result": "PASS",
+   "detail": "free 1.8841730969 -> 1.8841730969, reserved 657.6260000000 -> 20.0410000000"
+  },
+  {
+   "name": "relay leg: the Council multisig on the relay receives nothing (its relay account unchanged, no Balances event names it)",
+   "result": "PASS",
+   "detail": "free 0.0000000000 -> 0.0000000000"
+  },
+  {
+   "name": "Asset Hub: the relay's one message delivered in Asset Hub block #24381852: byte for byte the build's dry-run message, but for the topic id at its end",
+   "result": "PASS",
+   "detail": "1 new for Asset Hub (0 queued earlier); topic the same as in the dry run"
+  },
+  {
+   "name": "Asset Hub: the message processed with success (MessageQueue.Processed)",
+   "result": "PASS",
+   "detail": "in #24381852: true"
+  },
+  {
+   "name": "Asset Hub: it took 838.5452000000 DOT from the teleport check account, kept 0.0008217586 DOT as its execution fee and deposited 838.5443782414 DOT to the multisig, as in the build's dry run",
+   "result": "PASS",
+   "detail": "check account -838.5452000000, multisig +838.5443782414, fee 0.0008217586"
+  },
+  {
+   "name": "Asset Hub: the Council multisig received exactly 838.5443782414 DOT from the relay (its Asset Hub DOT before and after the message)",
+   "result": "PASS",
+   "detail": "multisig 0.0000000000 -> 838.5443782414 at #24381852"
+  },
+  {
+   "name": "relay leg fees, all of them: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586, 0.0406217586 DOT in all; DOT out of the para account and the manager less DOT into the multisig on Asset Hub is exactly that",
+   "result": "PASS",
+   "detail": "out of the relay accounts 838.5850000000, into the multisig 838.5443782414, fees 0.0398000000 + 0.0008217586"
+  }
+ ],
+ "manager_setup": {
+  "block": 34301382,
+  "hash": "0xe7e3fc3d308835ca59ef7298d04ad7e3c90192cbc5a349312a2e3d86b6e4ea3c",
+  "free_set_to": "219410000000",
+  "before": {
+   "nonce": 40,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 10000000000,
+    "reserved": 6375850000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "after": {
+   "nonce": 41,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 18841730969,
+    "reserved": 6576260000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "proxies": [
+   [
+    {
+     "delegate": "1pR4z4ovoXbwY4jhhe5bbNdN6kKjJrvHPZtnVhWp4PaMwi8",
+     "proxyType": "Any",
+     "delay": 0
+    }
+   ],
+   200410000000
+  ],
+  "events": [
+   [
+    "Balances.Withdraw",
+    [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     158269031
+    ]
+   ],
+   [
+    "Balances.Reserved",
+    [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     200410000000
+    ]
+   ],
+   [
+    "Proxy.ProxyAdded",
+    [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     "1pR4z4ovoXbwY4jhhe5bbNdN6kKjJrvHPZtnVhWp4PaMwi8",
+     "Any",
+     0
+    ]
+   ],
+   [
+    "Balances.Deposit",
+    [
+     "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
+     126615224
+    ]
+   ],
+   [
+    "Balances.BurnedDebt",
+    [
+     31653807
+    ]
+   ],
+   [
+    "TransactionPayment.TransactionFeePaid",
+    [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     158269031,
+     0
+    ]
+   ],
+   [
+    "System.ExtrinsicSuccess",
+    [
+     {
+      "weight": {
+       "refTime": 538090123,
+       "proofSize": 11892
+      },
+      "class": "Normal",
+      "paysFee": "Yes"
+     }
+    ]
+   ]
+  ]
+ },
+ "relay_before": {
+  "ingress": [
+   1000,
+   2008,
+   2019,
+   2030,
+   2032,
+   2035,
+   2037,
+   2046
+  ],
+  "egress": [
+   1000,
+   2000,
+   2008,
+   2019,
+   2030,
+   2032,
+   2035,
+   2037,
+   2046,
+   2094
+  ],
+  "registrar": {
+   "manager": "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+   "deposit": 6375850000000,
+   "locked": true
+  },
+  "lifecycle": "Parathread",
+  "para_account": {
+   "nonce": 0,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 410000000000,
+    "reserved": 1600000000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "manager": {
+   "nonce": 41,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 18841730969,
+    "reserved": 6576260000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "multisig": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  }
+ },
+ "relay_after": {
+  "ingress": [],
+  "egress": [],
+  "registrar": null,
+  "lifecycle": "OffboardingParathread",
+  "para_account": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "manager": {
+   "nonce": 41,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 18841730969,
+    "reserved": 200410000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "multisig": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  }
+ },
+ "relay_leg": {
+  "number": 34301383,
+  "session": 14355,
+  "registrar": null,
+  "lifecycle": "OffboardingParathread",
+  "pending_refund": {
+   "manager": "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+   "deposit": 6375850000000,
+   "locked": true
+  },
+  "lookup": [
+   34315784,
+   0
+  ],
+  "tasks": [
+   {
+    "when": 34315784,
+    "index": 0,
+    "agenda_size": 1,
+    "task": {
+     "maybeId": "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
+     "priority": 63,
+     "call": {
+      "inline": "0x4602f8070000"
+     },
+     "maybePeriodic": null,
+     "origin": {
+      "system": {
+       "root": null
+      }
+     }
+    },
+    "retry": {
+     "totalRetries": 24,
+     "remaining": 24,
+     "period": 600
+    }
+   }
+  ],
+  "agenda_blocks": [
+   34315784
+  ],
+  "para_account": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "manager": {
+   "nonce": 41,
+   "consumers": 1,
+   "providers": 1,
+   "sufficients": 0,
+   "data": {
+    "free": 18841730969,
+    "reserved": 200410000000,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  },
+  "multisig": {
+   "nonce": 0,
+   "consumers": 0,
+   "providers": 0,
+   "sufficients": 0,
+   "data": {
+    "free": 0,
+    "reserved": 0,
+    "frozen": 0,
+    "flags": "0x80000000000000000000000000000000"
+   }
+  }
+ },
+ "teleport": {
+  "relay_block": 34301383,
+  "queued_earlier": 0,
+  "messages": [
+   {
+    "sentAt": 34301383,
+    "msg": "0x051402040100000b0043e363a0070a130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f832c31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
+   }
+  ],
+  "sent_ids": [
+   "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
+  ],
+  "multisig_before": "0",
+  "processed": [
+   {
+    "id": "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
+    "block": 24381852,
+    "now": 34301379,
+    "success": true,
+    "weight": {
+     "refTime": 390566000,
+     "proofSize": 10861
+    },
+    "events": [
+     {
+      "event": "Balances.Burned",
+      "data": [
+       "13UVJyLnbVp9x5XDyJv8g8r3UddNwBrdaH7AADCmw9XQWvYW",
+       8385452000000
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Issued",
+      "data": [
+       8385452000000
+      ],
+      "error": null
+     },
+     {
+      "event": "System.NewAccount",
+      "data": [
+       "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK"
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Endowed",
+      "data": [
+       "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+       8385443782414
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Deposit",
+      "data": [
+       "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
+       8385443782414
+      ],
+      "error": null
+     },
+     {
+      "event": "Balances.Deposit",
+      "data": [
+       "13UVJyLkAxdQn6zM3Gz49SmCLi8SZW3bdtm7DTY29ScavqW2",
+       8217586
+      ],
+      "error": null
+     },
+     {
+      "event": "MessageQueue.Processed",
+      "data": [
+       "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
+       {
+        "parent": null
+       },
+       {
+        "refTime": 390566000,
+        "proofSize": 10861
+       },
+       true
+      ],
+      "error": null
+     }
+    ]
+   }
+  ],
+  "failed": [],
+  "blocks": [
+   24381852
+  ],
+  "delivered": {
+   "block": 24381852,
+   "now": 34301379,
+   "events": [
+    [
+     "ParachainSystem.DownwardMessagesReceived",
+     [
+      1
+     ]
+    ],
+    [
+     "ParachainSystem.DownwardMessagesProcessed",
+     [
+      {
+       "refTime": 1359416998,
+       "proofSize": 3517
+      },
+      "0x2157bc2c95dd552739b1c3b13002ed64dd31485ba118d5159922275a155b6b24"
+     ]
+    ]
+   ]
+  },
+  "multisig_after": {
+   "block": 24381852,
+   "free": "8385443782414"
+  }
+ },
+ "events": {
+  "asset_hub_send": [
+   {
+    "block": 24381851,
+    "phase": {
+     "initialization": null
+    },
+    "event": "ParachainSystem.UpwardMessageSent",
+    "data": [
+     "0x821fccc1df2b9f682ee0d412f405aefe584a0ebed7b43fb319d1eabacb50df52"
+    ]
+   },
+   {
+    "block": 24381851,
+    "phase": {
+     "initialization": null
+    },
+    "event": "PolkadotXcm.Sent",
+    "data": [
+     {
+      "parents": 0,
+      "interior": {
+       "here": null
+      }
+     },
+     {
+      "parents": 1,
+      "interior": {
+       "here": null
+      }
+     },
+     [
+      {
+       "unpaidExecution": {
+        "weightLimit": {
+         "unlimited": null
+        },
+        "checkOrigin": null
+       }
+      },
+      {
+       "transact": {
+        "originKind": "Superuser",
+        "fallbackMaxWeight": null,
+        "call": {
+         "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
+        }
+       }
+      }
+     ],
+     "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
+    ]
+   },
+   {
+    "block": 24381851,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Scheduler.Dispatched",
+    "data": [
+     [
+      34301378,
+      0
+     ],
+     null,
+     {
+      "ok": null
+     }
+    ]
+   },
+   {
+    "block": 24381851,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Preimage.Cleared",
+    "data": [
+     "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
+    ]
+   },
+   {
+    "block": 24381851,
+    "phase": {
+     "applyExtrinsic": 0
+    },
+    "event": "System.ExtrinsicSuccess",
+    "data": [
+     {
+      "weight": {
+       "refTime": 196901000,
+       "proofSize": 1493
+      },
+      "class": "Mandatory",
+      "paysFee": "Yes"
+     }
+    ]
+   },
+   {
+    "block": 24381851,
+    "phase": {
+     "applyExtrinsic": 1
+    },
+    "event": "System.ExtrinsicSuccess",
+    "data": [
+     {
+      "weight": {
+       "refTime": 125000000,
+       "proofSize": 0
+      },
+      "class": "Mandatory",
+      "paysFee": "Yes"
+     }
+    ]
+   }
+  ],
+  "relay": [
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Treasury.UpdatedInactive",
+    "data": [
+     30647953437516,
+     30648080052740
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2eaQ9Mu3kQtDwn1GpxjhSq6vXLTDdLVewLtayoUaW61",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2ecbyxtm4cmFs31PqzWmQ7gWVboJSmXbcA56DB94xB9",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2eeopZtUNpeHnJ1Ws2HqMQG6Ts9PGCZYGyFbSYoZfcm",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2efD4gFWcgFw3FTuEJS2cj6PBjPageCoVJNn2ck1uz4",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2efovqo4yTgPvgeUnDeKWiLpGXkspJfhJo4YuiehJwG",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egDAxA7DKJ3Be6s9VnWn3B6zQ15EkJxX8BjVnb9aTK",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2eYoAvStnzReuxBjMrAvPXmmdsURwZvc62PrdXimbNy",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2eaQ9Mu3kQtDwn1GpxjhSq6vXLTDdLVewLtayoUaW61",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2ecbyxtm4cmFs31PqzWmQ7gWVboJSmXbcA56DB94xB9",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2eeopZtUNpeHnJ1Ws2HqMQG6Ts9PGCZYGyFbSYoZfcm",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2efD4gFWcgFw3FTuEJS2cj6PBjPageCoVJNn2ck1uz4",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2efovqo4yTgPvgeUnDeKWiLpGXkspJfhJo4YuiehJwG",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egDAxA7DKJ3Be6s9VnWn3B6zQ15EkJxX8BjVnb9aTK",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2ei1mSnnHfZRqweboFRPTzvQEo6xdjhdycF496KBnPg",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2dzLWfnGZXSLuAxgZbBiNMHLfnPZ8itzwXryJ9FcWsE",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2ei1mSnnHfZRqweboFRPTzvQEo6xdjhdycF496KBnPg",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     100000000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Registrar.Deregistered",
+    "data": [
+     2040
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Unreserved",
+    "data": [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     6375850000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Transfer",
+    "data": [
+     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     6375850000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.DispatchedAs",
+    "data": [
+     {
+      "ok": null
+     }
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "System.KilledAccount",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne"
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Withdraw",
+    "data": [
+     "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
+     8385850000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.BurnedDebt",
+    "data": [
+     8385452000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Balances.Deposit",
+    "data": [
+     "13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB",
+     398000000
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "XcmPallet.Sent",
+    "data": [
+     {
+      "parents": 0,
+      "interior": {
+       "x1": [
+        {
+         "accountId32": {
+          "network": {
+           "polkadot": null
+          },
+          "id": "0x70617261f8070000000000000000000000000000000000000000000000000000"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "parents": 0,
+      "interior": {
+       "x1": [
+        {
+         "parachain": 1000
+        }
+       ]
+      }
+     },
+     [],
+     "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "XcmPallet.Attempted",
+    "data": [
+     {
+      "complete": {
+       "used": {
+        "refTime": 579194000,
+        "proofSize": 7165
+       }
+      }
+     }
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.DispatchedAs",
+    "data": [
+     {
+      "ok": null
+     }
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Scheduler.Scheduled",
+    "data": [
+     34315784,
+     0
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Scheduler.RetrySet",
+    "data": [
+     [
+      34315784,
+      0
+     ],
+     "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
+     600,
+     24
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.ItemCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "Utility.BatchCompleted",
+    "data": []
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "initialization": null
+    },
+    "event": "MessageQueue.Processed",
+    "data": [
+     "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf",
+     {
+      "ump": {
+       "para": 1000
+      }
+     },
+     {
+      "refTime": 9989041715,
+      "proofSize": 182880
+     },
+     true
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "applyExtrinsic": 0
+    },
+    "event": "System.ExtrinsicSuccess",
+    "data": [
+     {
+      "weight": {
+       "refTime": 257724000,
+       "proofSize": 1493
+      },
+      "class": "Mandatory",
+      "paysFee": "Yes"
+     }
+    ]
+   },
+   {
+    "block": 34301383,
+    "phase": {
+     "applyExtrinsic": 1
+    },
+    "event": "System.ExtrinsicSuccess",
+    "data": [
+     {
+      "weight": {
+       "refTime": 126045000,
+       "proofSize": 2
+      },
+      "class": "Mandatory",
+      "paysFee": "Yes"
+     }
+    ]
+   }
+  ]
+ },
+ "ah_blocks": [
+  {
+   "label": "Root sends the relay call (wait)",
+   "number": 24381850,
+   "hash": "0x40af37319b2ca8d38c83aee54efddbfeb3e1fdc49f4da737111ef08cba644171",
+   "now": 34301377,
+   "counts": {
+    "System.ExtrinsicSuccess": 2
+   },
+   "events": []
+  },
+  {
+   "label": "Root sends the relay call",
+   "number": 24381851,
+   "hash": "0xa7af3da75de4a6357e10aef93ddccd85900e9970a1167248f1d0f8fd8ede233c",
+   "now": 34301378,
+   "counts": {
+    "ParachainSystem.UpwardMessageSent": 1,
+    "PolkadotXcm.Sent": 1,
+    "Scheduler.Dispatched": 1,
+    "Preimage.Cleared": 1,
+    "System.ExtrinsicSuccess": 2
+   },
+   "events": [
+    {
+     "block": 24381851,
+     "phase": {
+      "initialization": null
+     },
+     "event": "ParachainSystem.UpwardMessageSent",
+     "data": [
+      "0x821fccc1df2b9f682ee0d412f405aefe584a0ebed7b43fb319d1eabacb50df52"
+     ]
+    },
+    {
+     "block": 24381851,
+     "phase": {
+      "initialization": null
+     },
+     "event": "PolkadotXcm.Sent",
+     "data": [
+      {
+       "parents": 0,
+       "interior": {
+        "here": null
+       }
+      },
+      {
+       "parents": 1,
+       "interior": {
+        "here": null
+       }
+      },
+      [
+       {
+        "unpaidExecution": {
+         "weightLimit": {
+          "unlimited": null
+         },
+         "checkOrigin": null
+        }
+       },
+       {
+        "transact": {
+         "originKind": "Superuser",
+         "fallbackMaxWeight": null,
+         "call": {
+          "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
+         }
+        }
+       }
+      ],
+      "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
+     ]
+    },
+    {
+     "block": 24381851,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Scheduler.Dispatched",
+     "data": [
+      [
+       34301378,
+       0
+      ],
+      null,
+      {
+       "ok": null
+      }
+     ]
+    },
+    {
+     "block": 24381851,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Preimage.Cleared",
+     "data": [
+      "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "downward messages from the relay",
+   "number": 24381852,
+   "hash": "0x5744467065ed81bb82d640f09cd6360c830f76badee0cd4ccf9df93b5c49a2b9",
+   "now": 34301379,
+   "counts": {
+    "Balances.Minted": 3,
+    "Dap.IssuanceMinted": 1,
+    "System.ExtrinsicSuccess": 2,
+    "ParachainSystem.DownwardMessagesReceived": 1,
+    "ParachainSystem.DownwardMessagesProcessed": 1,
+    "Balances.Burned": 1,
+    "Balances.Issued": 1,
+    "System.NewAccount": 1,
+    "Balances.Endowed": 1,
+    "Balances.Deposit": 2,
+    "MessageQueue.Processed": 1
+   },
+   "events": [
+    {
+     "block": 24381852,
+     "phase": {
+      "applyExtrinsic": 1
+     },
+     "event": "ParachainSystem.DownwardMessagesReceived",
+     "data": [
+      1
+     ]
+    },
+    {
+     "block": 24381852,
+     "phase": {
+      "applyExtrinsic": 1
+     },
+     "event": "ParachainSystem.DownwardMessagesProcessed",
+     "data": [
+      {
+       "refTime": 1359416998,
+       "proofSize": 3517
+      },
+      "0x2157bc2c95dd552739b1c3b13002ed64dd31485ba118d5159922275a155b6b24"
+     ]
+    },
+    {
+     "block": 24381852,
+     "phase": {
+      "finalization": null
+     },
+     "event": "MessageQueue.Processed",
+     "data": [
+      "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
+      {
+       "parent": null
+      },
+      {
+       "refTime": 390566000,
+       "proofSize": 10861
+      },
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "relay_blocks": [
+  {
+   "label": "relay: the manager adds a proxy",
+   "number": 34301382,
+   "hash": "0xe7e3fc3d308835ca59ef7298d04ad7e3c90192cbc5a349312a2e3d86b6e4ea3c",
+   "now": null,
+   "counts": {
+    "System.ExtrinsicSuccess": 3,
+    "Balances.Withdraw": 1,
+    "Balances.Reserved": 1,
+    "Proxy.ProxyAdded": 1,
+    "Balances.Deposit": 1,
+    "Balances.BurnedDebt": 1,
+    "TransactionPayment.TransactionFeePaid": 1
+   },
+   "events": []
+  },
+  {
+   "label": "relay: UMP from Asset Hub",
+   "number": 34301383,
+   "hash": "0x5721c44c1f375fecae01ed16a4fd83e7e304e89c628e3641c1f85137ad40b585",
+   "now": null,
+   "counts": {
+    "Treasury.UpdatedInactive": 1,
+    "Balances.Unreserved": 33,
+    "Utility.ItemCompleted": 7,
+    "Registrar.Deregistered": 1,
+    "Balances.Transfer": 1,
+    "Utility.DispatchedAs": 2,
+    "System.KilledAccount": 1,
+    "Balances.Withdraw": 1,
+    "Balances.BurnedDebt": 1,
+    "Balances.Deposit": 1,
+    "XcmPallet.Sent": 1,
+    "XcmPallet.Attempted": 1,
+    "Scheduler.Scheduled": 1,
+    "Scheduler.RetrySet": 1,
+    "Utility.BatchCompleted": 1,
+    "MessageQueue.Processed": 1,
+    "System.ExtrinsicSuccess": 2
+   },
+   "events": [
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Registrar.Deregistered",
+     "data": [
+      2040
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.DispatchedAs",
+     "data": [
+      {
+       "ok": null
+      }
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "XcmPallet.Sent",
+     "data": [
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "accountId32": {
+           "network": {
+            "polkadot": null
+           },
+           "id": "0x70617261f8070000000000000000000000000000000000000000000000000000"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "parents": 0,
+       "interior": {
+        "x1": [
+         {
+          "parachain": 1000
+         }
+        ]
+       }
+      },
+      [],
+      "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "XcmPallet.Attempted",
+     "data": [
+      {
+       "complete": {
+        "used": {
+         "refTime": 579194000,
+         "proofSize": 7165
+        }
+       }
+      }
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.DispatchedAs",
+     "data": [
+      {
+       "ok": null
+      }
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Scheduler.Scheduled",
+     "data": [
+      34315784,
+      0
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Scheduler.RetrySet",
+     "data": [
+      [
+       34315784,
+       0
+      ],
+      "0x068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea",
+      600,
+      24
+     ]
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.ItemCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "Utility.BatchCompleted",
+     "data": []
+    },
+    {
+     "block": 34301383,
+     "phase": {
+      "initialization": null
+     },
+     "event": "MessageQueue.Processed",
+     "data": [
+      "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf",
+      {
+       "ump": {
+        "para": 1000
+       }
+      },
+      {
+       "refTime": 9989041715,
+       "proofSize": 182880
+      },
+      true
+     ]
+    }
+   ]
+  }
+ ],
+ "ump": [
+  {
+   "ah_block": 24381851,
+   "messages": [
+    {
+     "len": 402,
+     "hex": "0x050c2f00000602009d051a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea18580200002c9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
+    }
+   ]
+  }
+ ],
+ "seconds": 26.344,
+ "finished": "2026-12-15T19:21:20.809Z"
+}

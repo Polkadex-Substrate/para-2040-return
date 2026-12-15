@@ -1,11 +1,11 @@
 {
  "mode": "deferred",
  "call": {
-  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
-  "len": 53017,
+  "hash": "0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+  "len": 53026,
   "weight": {
-   "refTime": "869170035",
-   "proofSize": "161373"
+   "refTime": "592709643",
+   "proofSize": "58817"
   }
  },
  "heads": {
@@ -31,7 +31,7 @@
   {
    "gate": "preimage noted by a real preimage.notePreimage",
    "result": "PASS",
-   "detail": "deposit 0.9308100000 DOT"
+   "detail": "deposit 0.9309000000 DOT"
   },
   {
    "gate": "referenda.submit on track 1 with placeDecisionDeposit",
@@ -84,17 +84,22 @@
    "detail": ""
   },
   {
-   "gate": "relayed dispatch scheduled 3 parts at relay 34301487, 34301488, 34301498",
+   "gate": "relayed dispatch scheduled part 1 for relay 34301487 and no other part; each later part is scheduled by the part before it",
    "result": "PASS",
-   "detail": "[[34301487,0],[34301488,0],[34301498,0]]"
+   "detail": "parts scheduled by C: [1]; tasks scheduled: [[34301487,0]]"
   },
   {
    "gate": "relayed dispatch: XCM to the relay sent (PolkadotXcm.Sent)",
    "result": "PASS",
-   "detail": "UMP 1 msg 396 bytes"
+   "detail": "UMP 1 msg 402 bytes"
   },
   {
-   "gate": "part 1: Scheduler.Dispatched Ok at relay 34301487 (AH #24381960)",
+   "gate": "part 1: scheduled by C for relay 34301487 (2 after the relay number C ran at), Root, priority 63, as part-1.hex (Lookup 0x62e5d518…, 52569 bytes)",
+   "result": "PASS",
+   "detail": "scheduled in AH #24381957 at relay 34301484 by C, for relay 34301487"
+  },
+  {
+   "gate": "part 1: Scheduler.Dispatched Ok at relay 34301487 (AH #24381960), the relay number it was due",
    "result": "PASS",
    "detail": ""
   },
@@ -104,12 +109,22 @@
    "detail": ""
   },
   {
-   "gate": "part 1: BatchCompleted, 881/881 items, 0 ItemFailed",
+   "gate": "part 1: BatchCompleted, 690/690 items, 0 ItemFailed",
    "result": "PASS",
    "detail": ""
   },
   {
-   "gate": "part 2: Scheduler.Dispatched Ok at relay 34301488 (AH #24381961)",
+   "gate": "part 1: its batch_all completed and scheduled part 2 (Scheduler.Scheduled for relay 34301489)",
+   "result": "PASS",
+   "detail": "[34301489,0]"
+  },
+  {
+   "gate": "part 2: scheduled by part 1 for relay 34301489 (2 after the relay number part 1 ran at), Root, priority 63, as part-2.hex (Lookup 0x01a2fb52…, 24210 bytes)",
+   "result": "PASS",
+   "detail": "scheduled in AH #24381960 at relay 34301487 by part 1, for relay 34301489"
+  },
+  {
+   "gate": "part 2: Scheduler.Dispatched Ok at relay 34301489 (AH #24381962), the relay number it was due",
    "result": "PASS",
    "detail": ""
   },
@@ -119,12 +134,22 @@
    "detail": ""
   },
   {
-   "gate": "part 2: BatchCompleted, 392/392 items, 0 ItemFailed",
+   "gate": "part 2: BatchCompleted, 583/583 items, 0 ItemFailed",
    "result": "PASS",
    "detail": ""
   },
   {
-   "gate": "part 3: Scheduler.Dispatched Ok at relay 34301498 (AH #24381971)",
+   "gate": "part 2: its batch_all completed and scheduled part 3 (Scheduler.Scheduled for relay 34301491)",
+   "result": "PASS",
+   "detail": "[34301491,0]"
+  },
+  {
+   "gate": "part 3: scheduled by part 2 for relay 34301491 (2 after the relay number part 2 ran at), Root, priority 63, as part-3.hex (Lookup 0x0069a0d4…, 301 bytes)",
+   "result": "PASS",
+   "detail": "scheduled in AH #24381962 at relay 34301489 by part 2, for relay 34301491"
+  },
+  {
+   "gate": "part 3: Scheduler.Dispatched Ok at relay 34301491 (AH #24381964), the relay number it was due",
    "result": "PASS",
    "detail": ""
   },
@@ -139,12 +164,12 @@
    "detail": ""
   },
   {
-   "gate": "part 3 (the sweep) ran after every payout part, scheduled 10 relay blocks after part 2",
+   "gate": "part 3 (the sweep) ran after every payout part, each part after the one that scheduled it",
    "result": "PASS",
-   "detail": "part 1 relay 34301487 AH #24381960, part 2 relay 34301488 AH #24381961, part 3 relay 34301498 AH #24381971"
+   "detail": "part 1 relay 34301487 AH #24381960, part 2 relay 34301489 AH #24381962, part 3 relay 34301491 AH #24381964"
   },
   {
-   "gate": "no PermanentlyOverweight, CallUnavailable or postponed task",
+   "gate": "no PermanentlyOverweight, CallUnavailable, RetryFailed or postponed task",
    "result": "PASS",
    "detail": ""
   },
@@ -169,14 +194,14 @@
    "detail": ""
   },
   {
-   "gate": "multisig deltas equal the expected sweep, DOT with the 839.7728427762 DOT the relay leg sweeps to it and C moves from the manager's account there (DOT 1822.2095968677, USDT 21608.329364, USDC 0.100002, DED 8456.4571696131, PINK 98368.1969905763)",
+   "gate": "multisig deltas equal the expected sweep, DOT with the 838.7728427762 DOT the relay leg sweeps to it and C moves from the manager's account there (DOT 1821.2095968677, USDT 21608.329364, USDC 0.100002, DED 8456.4571696131, PINK 98368.1969905763)",
    "result": "PASS",
    "detail": ""
   },
   {
    "gate": "relay: UMP message processed with success",
    "result": "PASS",
-   "detail": "[[\"0x9d588fad4d3c22c583bbb2e2e61e5515db0d716b5fb486610d9acb194e9c7888\",{\"ump\":{\"para\":1000}},{\"refTime\":9998911715,\"proofSize\":182880},true]]"
+   "detail": "[[\"0xf015f446364ec1fdaf4ee0c12554d23a2fafddbf6b8228dc11a8c70eba9e3341\",{\"ump\":{\"para\":1000}},{\"refTime\":9989041715,\"proofSize\":182880},true]]"
   },
   {
    "gate": "relay: HRMP ingress and egress indexes of 2040 empty",
@@ -189,9 +214,9 @@
    "detail": "lifecycle \"OffboardingParathread\""
   },
   {
-   "gate": "relay leg: the manager's 637.5850000000 DOT deposit released once (Balances.Unreserved), then all it held, 638.5850000000 DOT, sent to the para account by transfer_all (the leg's one Balances.Transfer)",
+   "gate": "relay leg: the manager's 637.5850000000 DOT deposit released once (Balances.Unreserved), then exactly that amount sent to the para account (transfer_keep_alive, the leg's one Balances.Transfer)",
    "result": "PASS",
-   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",6375850000000]; Balances.Transfer [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",6385850000000]"
+   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",6375850000000]; Balances.Transfer [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",6375850000000]"
   },
   {
    "gate": "relay leg: the para account's one XCM program completed (XcmPallet.Attempted)",
@@ -199,19 +224,24 @@
    "detail": "XcmPallet.Attempted [{\"complete\":{\"used\":{\"refTime\":579194000,\"proofSize\":7165}}}]"
   },
   {
-   "gate": "relay leg: the program withdrew 839.5850000000 DOT from the para account, sent 839.5452000000 DOT to Asset Hub (Balances.BurnedDebt) and paid the 0.0398000000 DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped",
+   "gate": "relay leg: the program withdrew 838.5850000000 DOT from the para account, sent 838.5452000000 DOT to Asset Hub (Balances.BurnedDebt) and paid the 0.0398000000 DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped",
    "result": "PASS",
-   "detail": "Balances.Withdraw [\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",8395850000000]; Balances.BurnedDebt [8395452000000]; Balances.Deposit [\"13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB\",398000000]"
+   "detail": "Balances.Withdraw [\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",8385850000000]; Balances.BurnedDebt [8385452000000]; Balances.Deposit [\"13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB\",398000000]"
   },
   {
    "gate": "relay leg: one message to Asset Hub (para 1000), from the para account (XcmPallet.Sent)",
    "result": "PASS",
-   "detail": "[[\"0x70617261f8070000000000000000000000000000000000000000000000000000\",\"0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2\"]]"
+   "detail": "[[\"0x70617261f8070000000000000000000000000000000000000000000000000000\",\"0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659\"]]"
   },
   {
-   "gate": "relay leg: the para account and the manager hold nothing and are reaped (no account left on the relay)",
+   "gate": "relay leg: the para account holds nothing and is reaped (no account left on the relay)",
    "result": "PASS",
-   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}; manager {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x8000000000000000000000000000"
+   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}"
+  },
+  {
+   "gate": "relay leg: the manager keeps its own 1.0000000000 DOT free, and its reserved balance falls by exactly the deposit, to 0.0000000000 DOT",
+   "result": "PASS",
+   "detail": "free 1.0000000000 -> 1.0000000000, reserved 637.5850000000 -> 0.0000000000"
   },
   {
    "gate": "relay leg: the Council multisig on the relay receives nothing (its relay account unchanged, no Balances event names it)",
@@ -219,9 +249,9 @@
    "detail": "free 0.0000000000 -> 0.0000000000"
   },
   {
-   "gate": "relay leg: Registrar.PendingRefunds(2040) records the manager and 637.5850000000 DOT, with nothing reserved behind it (stale until the clean-up)",
+   "gate": "relay leg: Registrar.PendingRefunds(2040) records the manager and 637.5850000000 DOT, with none of the deposit reserved behind it (stale until the clean-up): the manager's reserved balance is 0.0000000000 DOT, what it held reserved besides the deposit",
    "result": "PASS",
-   "detail": "{\"manager\":\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"deposit\":6375850000000,\"locked\":true}"
+   "detail": "{\"manager\":\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"deposit\":6375850000000,\"locked\":true}; manager reserved 0.0000000000 DOT"
   },
   {
    "gate": "relay leg: one task scheduled, at relay 34315783 (relay leg block + 14401): named 0x068d9bd5…, Root, priority 63, no period, the clean-up call inline",
@@ -244,24 +274,24 @@
    "detail": "in #24381958: true"
   },
   {
-   "gate": "Asset Hub: it took 839.5452000000 DOT from the teleport check account, kept 0.0008217586 DOT as its execution fee and deposited 839.5443782414 DOT to the multisig, as in the build's dry run",
+   "gate": "Asset Hub: it took 838.5452000000 DOT from the teleport check account, kept 0.0008217586 DOT as its execution fee and deposited 838.5443782414 DOT to the multisig, as in the build's dry run",
    "result": "PASS",
-   "detail": "check account -839.5452000000, multisig +839.5443782414, fee 0.0008217586"
+   "detail": "check account -838.5452000000, multisig +838.5443782414, fee 0.0008217586"
   },
   {
-   "gate": "Asset Hub: the Council multisig received exactly 839.5443782414 DOT from the relay (its Asset Hub DOT before and after the message)",
+   "gate": "Asset Hub: the Council multisig received exactly 838.5443782414 DOT from the relay (its Asset Hub DOT before and after the message)",
    "result": "PASS",
-   "detail": "multisig 0.2284645348 -> 839.7728427762 at #24381958"
+   "detail": "multisig 0.2284645348 -> 838.7728427762 at #24381958"
   },
   {
-   "gate": "relay leg fees, all of them: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586, 0.0406217586 DOT in all; DOT out of the two relay accounts less DOT into the multisig on Asset Hub is exactly that",
+   "gate": "relay leg fees, all of them: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586, 0.0406217586 DOT in all; DOT out of the para account and the manager less DOT into the multisig on Asset Hub is exactly that",
    "result": "PASS",
-   "detail": "out of the relay accounts 839.5850000000, into the multisig 839.5443782414, fees 0.0398000000 + 0.0008217586"
+   "detail": "out of the relay accounts 838.5850000000, into the multisig 838.5443782414, fees 0.0398000000 + 0.0008217586"
   },
   {
    "gate": "two session changes: session 14355 -> 14357; 2040 gone from Paras.ParaLifecycles; refund entry still there, nothing moved",
    "result": "PASS",
-   "detail": "session 14355->14356 at #34301384 (247 s), session 14356->14357 at #34301385 (6 s); lifecycle \"?\""
+   "detail": "session 14355->14356 at #34301384 (248 s), session 14356->14357 at #34301385 (3 s); lifecycle none (2040 gone)"
   },
   {
    "gate": "clean-up: Scheduler.Dispatched Ok at relay 34315783 (the named task)",
@@ -271,12 +301,12 @@
   {
    "gate": "clean-up: Registrar.PendingRefunds(2040) cleared, Registrar.Deregistered fired",
    "result": "PASS",
-   "detail": "\"?\""
+   "detail": "none"
   },
   {
-   "gate": "clean-up: no DOT moved (no balance event but at most an Unreserved of 0 on the manager, which has no account left); manager, multisig and para account unchanged; no task left",
+   "gate": "clean-up: no DOT leaves the manager: the only balance event is at most one Balances.Unreserved on it, of what it still held reserved up to the deposit (0.0000000000 DOT here), which stays in its free balance; multisig and para account unchanged; no task left",
    "result": "PASS",
-   "detail": ""
+   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",0]"
   },
   {
    "gate": "relay: the Council multisig on the relay unchanged from the head to the end (it receives nothing there)",
@@ -284,9 +314,9 @@
    "detail": "free 0.0000000000 -> 0.0000000000"
   },
   {
-   "gate": "relay: nothing stays on the relay at the end: the para account and the manager hold no DOT and have no account",
+   "gate": "relay: at the end the para account has no account, and the manager keeps its own 1.0000000000 DOT, with 0.0000000000 DOT reserved",
    "result": "PASS",
-   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}; manager {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x8000000000000000000000000000"
+   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}; manager 1.0000000000 free, 0.0000000000 reserved"
   },
   {
    "gate": "relay fork shortcuts: the block jumps passed over no other relay agenda task; each session change pruned the sessions whose Included entries were marked deleted",
@@ -296,32 +326,32 @@
   {
    "gate": "weights: every part at or under 50% of MaximumWeight in both dimensions",
    "result": "PASS",
-   "detail": "part 1 13.13%/49.95%, part 2 8.47%/29.01%, part 3 0.24%/0.45%"
+   "detail": "part 1 9.02%/36.43%, part 2 12.61%/43.76%, part 3 0.24%/0.46%"
   }
  ],
- "passed": 54,
- "total": 54,
+ "passed": 60,
+ "total": 60,
  "weights": [
   {
    "part": 1,
-   "lines": 881,
+   "lines": 690,
    "sweeps": 0,
-   "ref_time": "210161402803",
-   "proof_size": "4190513",
+   "ref_time": "144270120800",
+   "proof_size": "3056063",
    "pct": {
-    "refTime": 13.13,
-    "proofSize": 49.95
+    "refTime": 9.02,
+    "proofSize": 36.43
    }
   },
   {
    "part": 2,
-   "lines": 392,
+   "lines": 583,
    "sweeps": 0,
-   "ref_time": "135539707936",
-   "proof_size": "2433536",
+   "ref_time": "201715606279",
+   "proof_size": "3670542",
    "pct": {
-    "refTime": 8.47,
-    "proofSize": 29.01
+    "refTime": 12.61,
+    "proofSize": 43.76
    }
   },
   {
@@ -332,7 +362,7 @@
    "proof_size": "38536",
    "pct": {
     "refTime": 0.24,
-    "proofSize": 0.45
+    "proofSize": 0.46
    }
   }
  ],
@@ -341,9 +371,9 @@
   "proofSize": "8388608"
  },
  "enactment_weight": {
-  "refTime": "2064998059",
-  "proofSize": "379610"
+  "refTime": "1512087328",
+  "proofSize": "174507"
  },
  "notes": [],
- "seconds": 706
+ "seconds": 581.668
 }

@@ -1,0 +1,155 @@
+{
+ "purpose": "the Fellowship's call on Collectives that whitelists C on Asset Hub, with a dry run on each chain; nothing signed or submitted",
+ "checks": [
+  {
+   "name": "whitelist.whitelist_call(C) is the one in hashes.json",
+   "result": "PASS",
+   "detail": "0xe0d2d4229eb9ca89e5238f91af955d9ae424d676ff29f2b2f5409941b360fb78"
+  },
+  {
+   "name": "it decodes on Asset Hub as whitelist.whitelist_call of C's hash",
+   "result": "PASS",
+   "detail": "whitelist.whitelistCall(0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb)"
+  },
+  {
+   "name": "Collectives: the dry run answers",
+   "result": "PASS",
+   "detail": "{\"ok\":{\"executionResult\":{\"ok\":{\"actualWeight\":null,\"paysFee\":\"Yes\"}},\"emittedEvents\":[{\"index\":\"0x1e00\",\"data\":[\"0xe6361c2106f52c2af0fc82ac735e8a33770500e6bc04aeadd76e8636aa4a6d81\"]},{\"index\":\"0x1f01\",\"data\":[{\"parents\":0,\"interior\":{\"x2\":[{\"plurality\":{\"id\":{\"technical\":null},\"part\":{\"voice\":null}}},{\"generalIndex\":3}]}},{\"parents\":1,\"interior\":{\"x1\":[{\"parachain\":1000}]}},[{\"unpaidExecution\":{\"weightLimit\":{\"unlimited\":null},\"checkOrigin\":null}},{\"transact\":{\"originKind\":\"Xcm\",\"fallbackMaxWeight\":null,\"call\":{\"encoded\":\"0x400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb\""
+  },
+  {
+   "name": "Collectives: the call executes as the Fellows origin",
+   "result": "PASS",
+   "detail": "{\"ok\":{\"actualWeight\":null,\"paysFee\":\"Yes\"}}"
+  },
+  {
+   "name": "Collectives: exactly one message, to Asset Hub",
+   "result": "PASS",
+   "detail": "[{\"v5\":{\"parents\":1,\"interior\":{\"x1\":[{\"parachain\":1000}]}}}]"
+  },
+  {
+   "name": "Asset Hub: the dry run answers",
+   "result": "PASS",
+   "detail": "{\"ok\":{\"executionResult\":{\"complete\":{\"used\":{\"refTime\":138213000,\"proofSize\":3556}}},\"emittedEvents\":[{\"index\":\"0x0501\",\"data\":[\"0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb\"]},{\"index\":\"0x4000\",\"data\":[\"0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb\"]}],\"forwardedXcms\":[]}}"
+  },
+  {
+   "name": "Asset Hub: the message executes completely",
+   "result": "PASS",
+   "detail": "{\"complete\":{\"used\":{\"refTime\":138213000,\"proofSize\":3556}}}"
+  },
+  {
+   "name": "Asset Hub: Whitelist.CallWhitelisted with C's hash",
+   "result": "PASS",
+   "detail": "0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb"
+  }
+ ],
+ "collectives": {
+  "number": 10341666,
+  "hash": "0x9b68b7a1794f102d3eef79012d643eefc3b52a188e0b9cc85c450ea9dc701685",
+  "spec": 2007001
+ },
+ "call": {
+  "call": "polkadot_xcm.send(Asset Hub, [UnpaidExecution, Transact(origin kind Xcm, whitelist.whitelist_call(C))])",
+  "hex": "0x1f0005010100a10f05082f000006030088400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+  "hash": "0x0c313080e8a68809760dff86f9ec69624968d4158090b596c5ee77863886814d",
+  "len": 51
+ },
+ "origin": {
+  "type": "CollectivesPolkadotRuntimeOriginCaller",
+  "variant": "FellowshipOrigins",
+  "value": {
+   "FellowshipOrigins": "Fellows"
+  },
+  "hex": "0x3e02"
+ },
+ "collectives_dry_run": {
+  "events": [
+   "xcmpQueue.XcmpMessageSent",
+   "polkadotXcm.Sent"
+  ],
+  "forwarded": [
+   {
+    "dest": {
+     "v5": {
+      "parents": 1,
+      "interior": {
+       "x1": [
+        {
+         "parachain": 1000
+        }
+       ]
+      }
+     }
+    },
+    "messages": [
+     "0x05100b02080400050c2f000006030088400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb2ce46830174e53eb2819385badf049239b365abf4fa7369bdb1fb44de6ab2ee123"
+    ]
+   }
+  ]
+ },
+ "asset_hub": {
+  "number": 24381849,
+  "hash": "0xb46b497fa8822caa7be7fdc1597cce29bcc71fed4bb25bc1be935c438fa63ae1"
+ },
+ "asset_hub_message": {
+  "hex": "0x05100b02080400050c2f000006030088400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb2ce46830174e53eb2819385badf049239b365abf4fa7369bdb1fb44de6ab2ee123",
+  "json": {
+   "v5": [
+    {
+     "descendOrigin": {
+      "x2": [
+       {
+        "plurality": {
+         "id": {
+          "technical": null
+         },
+         "part": {
+          "voice": null
+         }
+        }
+       },
+       {
+        "generalIndex": 3
+       }
+      ]
+     }
+    },
+    {
+     "unpaidExecution": {
+      "weightLimit": {
+       "unlimited": null
+      },
+      "checkOrigin": null
+     }
+    },
+    {
+     "transact": {
+      "originKind": "Xcm",
+      "fallbackMaxWeight": null,
+      "call": {
+       "encoded": "0x400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb"
+      }
+     }
+    },
+    {
+     "setTopic": "0xe46830174e53eb2819385badf049239b365abf4fa7369bdb1fb44de6ab2ee123"
+    }
+   ]
+  }
+ },
+ "asset_hub_dry_run": {
+  "outcome": {
+   "complete": {
+    "used": {
+     "refTime": 138213000,
+     "proofSize": 3556
+    }
+   }
+  },
+  "events": [
+   "preimage.Requested",
+   "whitelist.CallWhitelisted"
+  ]
+ },
+ "ok": true,
+ "detail": ""
+}

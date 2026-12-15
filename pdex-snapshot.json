@@ -4572,7 +4572,6 @@
  "block_time_utc": "2026-12-14 06:42:12 UTC",
  "chain": "polkadex",
  "decimals": 12,
- "endpoint": "wss://so.polkadex.ee",
  "hash": "0xa30a34298c65360d477a859f8c86c19afabd8f54f300770c38d6c4590908f296",
  "holders": {
   "DED": [
@@ -12543,6 +12542,276 @@
   "relay_pubkey": "0x029a492f105a7d6b51604abf1ff6057f6556d0979179bb685df8b7a30874232d",
   "supply_drop_checked": 16983999990000
  },
+ "late_withdrawals": {
+  "rows": [
+   {
+    "account": "0x029a492f105a7d6b51604abf1ff6057f6556d0979179bb685df8b7a30874232d",
+    "address": "14QvqdDw5j2AbkBtcBFEoxED6kSzyBrrB9MfCQrgmJuCfbw",
+    "amount_foreign": "169839999900",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 8689935,
+    "chain": "relay",
+    "destination": "0x0301010100029a492f105a7d6b51604abf1ff6057f6556d0979179bb685df8b7a30874232d",
+    "foreign_decimals": 10,
+    "id": "0x00000000e8a3dfab9d58d9d9a4addf260df123ff",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000017980f77a9ecec0f00cefceeb07def8e",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000042d2fe68826ecc7db137dc13a9d4803f",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000502b9007c7f655677abaa017af5af8d7",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000008a5cb5098948f7e78ef85235bb167db9",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000008e93a5c6e20676f17cfa28f56cacf574",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000009827e40a135d5a29513ed293e9bb0abd",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000009a3709f2d28e9d7eeccc14f8af64eb3b",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000acbc7fa9783f24e630515beb9dad9a59",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000b01ae69879b5155ed035ffadfe04eb11",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251457,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000edefe5252358fe02c2b475ec829e1c2f",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251736,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000009f28992efe48b1f5e926932485a13bd5",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000006813b58c2d3351b6be090482ae942a3",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000001175c54247b6a154e4acf5a785431803",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000049effe9a73669719e0876f9ddc1d503b",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000070f1d3ae58514a73adaa888a670b7d5b",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x0000000075d0e18dc0836de4576e2b34a234597b",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x000000009a45b61471dfc924841a172f3688fe77",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000bc2a11192f66cd118a702291b9ebb55d",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000de37fbe9f791be2e93cb32dec378d8f8",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": 12251744,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000eab91cb5eb8f0af4d192765b533a8c2e",
+    "symbol": "DOT"
+   },
+   {
+    "account": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+    "amount_foreign": "10000000000",
+    "asset": "95930534000017180603917534864279132680",
+    "batch": null,
+    "chain": "asset_hub",
+    "destination": "0x03010200a10f0100faf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+    "foreign_decimals": 10,
+    "id": "0x00000000c762c058a53ed477ba66e22365140ee0",
+    "symbol": "DOT"
+   }
+  ],
+  "sha256": "cd5fa2f8a34e9d0742eab4f05857cd4c2072e4c78d4f16f1f6360cb0919db830",
+  "source": "out/late-withdrawals.json (withdrawals of the five tokens burned on Polkadex after 2040's last block)"
+ },
  "multisig": {
   "holds": {
    "DED": "8384456169612954",
@@ -12553,6 +12822,17 @@
   },
   "pubkey": "0x4d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f83",
   "ss58": "esnWuNms23X3Kf2yMxzXfqsUsTQPSmPmr9aquTxQJkSK4gnko"
+ },
+ "never_pay": {
+  "holds": {
+   "DED": "0",
+   "DOT": "0",
+   "PINK": "0",
+   "USDC": "0",
+   "USDT": "0"
+  },
+  "pubkey": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+  "ss58": "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j"
  },
  "old_deposits": [
   {
@@ -12800,15 +13080,119 @@
   }
  ],
  "spec": 394,
- "sweep_account": {
-  "holds": {
-   "DED": "0",
-   "DOT": "0",
-   "PINK": "0",
-   "USDC": "0",
-   "USDT": "0"
-  },
-  "pubkey": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
-  "ss58": "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j"
+ "swap_pools": {
+  "pools": [
+   {
+    "accounts": [
+     "0x6d747f2066605005b59ac4d80d09489e1e3b0249993338625d379effbc69ce13",
+     "0x843e4ea5d2f80956f895f656f4f352f17554aca8fe9f709dbb508b3a15ee04a7"
+    ],
+    "assets": [
+     "PDEX",
+     "3496813586714279103986568049643838918"
+    ],
+    "holds": [
+     {
+      "account": "0x6d747f2066605005b59ac4d80d09489e1e3b0249993338625d379effbc69ce13",
+      "balance": "44",
+      "symbol": "USDT"
+     }
+    ],
+    "lp_token": 256001,
+    "pair": "PDEX/USDT",
+    "pool_id": "0x0100c65d615503cfce753011a2803876a102"
+   },
+   {
+    "accounts": [
+     "0xcb35df8f03920e4c958de93ab708686d2aa528a8ad5df8f5dc81c5e64e67344a",
+     "0x19807e3faeb6fd4e88cee019a1c2650fa79e6ea42e7635bfd1a0f1a1e557b5b4"
+    ],
+    "assets": [
+     "PDEX",
+     "95930534000017180603917534864279132680"
+    ],
+    "holds": [
+     {
+      "account": "0xcb35df8f03920e4c958de93ab708686d2aa528a8ad5df8f5dc81c5e64e67344a",
+      "balance": "19",
+      "symbol": "DOT"
+     }
+    ],
+    "lp_token": 256002,
+    "pair": "PDEX/DOT",
+    "pool_id": "0x010008da700812e9f8167742c13b7e8c2b48"
+   },
+   {
+    "accounts": [
+     "0xfd46068e6c9f5889357f66f9d720f1cb058da4adb980e0c025a5fce3eddce7a3",
+     "0xb490779d14f2b0ec790015a92c5f19dfbbad9671c70ffa80dbf6c855b3df8fe5"
+    ],
+    "assets": [
+     "PDEX",
+     "182269558229932594457975666948556356791"
+    ],
+    "holds": [],
+    "lp_token": 256003,
+    "pair": "PDEX/182269558229932594457975666948556356791",
+    "pool_id": "0x0100b77c8e2cd3bad881e36325310bd71f89"
+   },
+   {
+    "accounts": [
+     "0xb922c7f6f73d36fece901775204c82265a5c2bcef34d00c03d7f6f5501c1a729",
+     "0xff8dfa471cfb42f47fd169e316756aaf67cd173996afc68439ff2388c25b7191"
+    ],
+    "assets": [
+     "PDEX",
+     "193492391581201937291053139015355410612"
+    ],
+    "holds": [],
+    "lp_token": 256004,
+    "pair": "PDEX/193492391581201937291053139015355410612",
+    "pool_id": "0x0100b42845f5f7b4200ce2e968d172479191"
+   },
+   {
+    "accounts": [
+     "0xed258601dd2a33c3d735f4dfebd4d94e15cba2f18900f7b7f9f8a6779a16de62",
+     "0x95a1840428466d955d0988bda1996056dd7ec63b78034107fb2c3cd7a6b8fa83"
+    ],
+    "assets": [
+     "PDEX",
+     "222121451965151777636299756141619631150"
+    ],
+    "holds": [],
+    "lp_token": 256005,
+    "pair": "PDEX/222121451965151777636299756141619631150",
+    "pool_id": "0x01002ed48a338da774020429e6a81a091ba7"
+   },
+   {
+    "accounts": [
+     "0x6bacde9f3aa88c70916b0bc1a3b0b355a79342a68b7c7fc22fcec038dbc90333",
+     "0x383ca87f1dfbecd8926cf489a14fc92517f8907a8988cf1f680b29b045c60df0"
+    ],
+    "assets": [
+     "PDEX",
+     "226557799181424065994173367616174607641"
+    ],
+    "holds": [],
+    "lp_token": 256006,
+    "pair": "PDEX/226557799181424065994173367616174607641",
+    "pool_id": "0x010019cd8c925d957846db3014c1e87171aa"
+   },
+   {
+    "accounts": [
+     "0x60fe4dbeb433e0cb6b2c56c80f921330b063caf68d83f7da9d588e6458defdd4",
+     "0xf6a34e1762bb026282b0184be9851456e236d5a404004fbeff4446865563b47e"
+    ],
+    "assets": [
+     "PDEX",
+     "130314105136721928300689838359167097187"
+    ],
+    "holds": [],
+    "lp_token": 256007,
+    "pair": "PDEX/130314105136721928300689838359167097187",
+    "pool_id": "0x010063d9c74c3a23b80f7e4b3d0f6f950962"
+   }
+  ],
+  "source": "AssetConversion.Pools; accounts blake2_256(pool id) and blake2_256(\"py/ascon\" ++ pool id)"
  }
 }

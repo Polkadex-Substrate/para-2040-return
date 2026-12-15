@@ -1,0 +1,28 @@
+fork cache: cold 2026-12-15T19:16:55Z
+heads of 16f9018: Asset Hub 0xb46b497fa8822caa7be7fdc1597cce29bcc71fed4bb25bc1be935c438fa63ae1, relay 0xed7b1cf068bd9597706b1fbf6644548a9e16ad2d16cc7e101e5f9c95aef1d69a 2026-12-15T19:16:56Z
+earlier builds moved to out/aside-20261215T191656Z-* 2026-12-15T19:16:56Z
+late deposits rc=0: late deposits: every row matches one queued transfer and every queued transfer one row (11, 2419.5252020100 DOT) 2026-12-15T19:17:10Z
+build rc=0: call 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb len 53026 parts 3 (chained) lines 1273; relay leg sweeps 838.5850000000 DOT, the multisig receives 838.5443782414 DOT on Asset Hub, fees 0.0406217586 DOT; C sweeps the manager's 0.2284645348 DOT on Asset Hub -> out/call-13667676 2026-12-15T19:17:51Z
+rebuild rc=0: call 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb len 53026 parts 3 (chained) lines 1273; relay leg sweeps 838.5850000000 DOT, the multisig receives 838.5443782414 DOT on Asset Hub, fees 0.0406217586 DOT; C sweeps the manager's 0.2284645348 DOT on Asset Hub -> out/call-13667676-rebuild 2026-12-15T19:18:17Z
+determinism rc=0: determinism: byte-identical; call.hex same, hashes.json same, list.csv same, manifest.json same, part-1.hex same, part-2.hex same, part-3.hex same, relay-call.hex same, relay-follow-up.hex same, wrappers.json same, pdex-snapshot.json same 2026-12-15T19:18:18Z
+diff rc=0: diff against 0x5c8577e3: 0 changed lines, files changed: list.csv part-1.hex part-2.hex relay-call.hex call.hex wrappers.json hashes.json, 0 unexplained 2026-12-15T19:18:19Z
+relay call and C as in the foreground build: 0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76 359 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb 53026 2026-12-15T19:18:19Z
+whitelist rc=0: collectives whitelist: 0x0c313080e8a68809760dff86f9ec69624968d4158090b596c5ee77863886814d (51 bytes); 8/8 checks 2026-12-15T19:18:24Z
+doctored rc=0: doctored snapshot: 5/5 checks 2026-12-15T19:18:48Z
+smoke rc=0:     ump: {} 2026-12-15T19:20:25Z
+smoke-proxy-old rc=0:     } 2026-12-15T19:20:52Z
+smoke-proxy rc=0:     ump: {} 2026-12-15T19:21:21Z
+stage whitelisted rehearse rc=1 verdict rc=1: whitelisted: run incomplete (last step downward messages delivered) 2026-12-15T19:52:37Z
+stage deferred rehearse rc=1 verdict rc=1: deferred: run incomplete (last step downward messages delivered) 2026-12-15T20:00:36Z
+stage root rehearse rc=1 verdict rc=1: root: run incomplete (last step downward messages delivered) 2026-12-15T20:04:04Z
+stage negative rehearse rc=1 verdict rc=1: negative: run incomplete (last step downward messages delivered) 2026-12-15T20:11:51Z
+stage spent rehearse rc=1 verdict rc=1: spent: run incomplete (last step downward messages delivered) 2026-12-15T20:15:27Z
+stage proxy rehearse rc=1 verdict rc=1: proxy: run incomplete (last step downward messages delivered) 2026-12-15T20:23:00Z
+stage crowded rehearse rc=1 verdict rc=1: crowded: run incomplete (last step downward messages delivered) 2026-12-15T20:30:39Z
+stage extra rehearse rc=1 verdict rc=1: extra: run incomplete (last step downward messages delivered) 2026-12-15T20:38:18Z
+report rc=0 2026-12-15T20:38:20Z
+review rc=0: REVIEW.md written, out/HANDBACK.txt; relay probe as expected 2026-12-15T20:38:21Z
+prose check, the asset account: clean 2026-12-15T20:38:22Z
+prose check, words: clean 2026-12-15T20:38:22Z
+done, with failures above 2026-12-15T20:38:22Z
+package: 91 files, 2.9M, SHA256SUMS written 2026-12-15T20:38:23Z

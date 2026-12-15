@@ -1,11 +1,11 @@
 <!-- Copyright (C) 2026 The Polkadex Authors. -->
 # Para 2040 call: changes from earlier builds
 
-New: 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c, 53017 bytes, 3 parts, Polkadex #13667676.
+New: 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb, 53026 bytes, 3 parts, Polkadex #13667676.
 
-## Against 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420 (Polkadex #13667676)
+## Against 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c (Polkadex #13667676)
 
-Old: 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420, 52901 bytes, 3 parts. New: 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c, 53017 bytes, 3 parts.
+Old: 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c, 53017 bytes, 3 parts. New: 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb, 53026 bytes, 3 parts.
 
 | Chain | Old | New |
 |---|---|---|
@@ -33,18 +33,20 @@ Old: 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420, 52901 b
 
 ### Changed lines (0)
 
-None: every line pays the same account the same amount as in the old build. Parts 1, 2 and 3 have the same hash as in the old build.
+None: every line pays the same account the same amount as in the old build. Part 3 has the same hash as in the old build.
 
 ### Other changes
 
-- Files (same heads, same Polkadex snapshot): changed relay-call.hex, call.hex, wrappers.json, hashes.json; byte-identical list.csv, part-1.hex, part-2.hex, part-3.hex, relay-follow-up.hex.
-- Parts: 881+0 (49.95%), 392+0 (29.01%), 0+7 (0.45%) -> 881+0 (49.95%), 392+0 (29.01%), 0+7 (0.45%) (lines+sweeps, proof_size % of MaximumWeight).
-- Whitelisted Caller weight witness: ref_time 1149378864, proof_size 315250 (twice C's weight) -> ref_time 1738340070, proof_size 322746 (twice C's weight), so a runtime upgrade that raises C's weight before enactment does not fail the dispatch with InvalidCallWeightWitness. The Whitelisted Caller proposal's hash changes with it.
-- Relay call: 0x21539afa1cfd43726b2e1fc0bc957a09c88539a46aba85bcff8bf56a3ef1091b (309 bytes) -> 0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d (353 bytes); deposit 637.5850000000 -> 637.5850000000 DOT, HRMP 8/10 -> 8/10, multisig receives 838.5850000000 DOT on the relay -> 0.0000000000 DOT on the relay and 839.5443782414 DOT on Asset Hub.
-- Relay leg: everything the para account and the manager hold on the relay now goes to the Council multisig on Asset Hub in one teleport, and both accounts are reaped (decided 14 Dec; the setting is RELAY_DOT_DESTINATION, asset_hub_sweep, at the top of build.mjs). The para account's `balances.transfer_all` to the multisig and the manager's `balances.transfer_keep_alive` of the deposit are replaced by two steps after `balances.force_unreserve` of the 637.5850000000 DOT deposit: `utility.dispatch_as_fallible` from the manager with `balances.transfer_all` (keep_alive false) of all it holds to the para account, then `utility.dispatch_as_fallible` from the para account with `xcm_pallet.execute` of one XCM program (WithdrawAsset, then InitiateTeleport to Asset Hub with BuyExecution and DepositAsset to the multisig; no PayFees, so the fees come out of the DOT itself). The program sweeps 839.5850000000 DOT: the para account's 201.0000000000 DOT and the deposit, which only Root can move, and the manager's own 1.0000000000 DOT, the relay existential deposit, which the manager cannot move while the deposit is reserved. The `batch_all` still has seven calls; the deregister, the HRMP clean-up and the scheduled clean-up with its retries are unchanged.
-- What the multisig receives from the relay leg: 839.5443782414 DOT on Asset Hub and nothing on the relay, against 838.5850000000 DOT on the relay before. Fees: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586 DOT, 0.0406217586 DOT in all. Nothing stays on the relay, where the manager kept its own 1.0000000000 DOT before.
-- C gains a third item, the one added step on Asset Hub: after the scheduling of the parts and the XCM to the relay, `utility.dispatch_as` from the manager (12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ) with `balances.transfer_all` (keep_alive false) to the multisig. At the build head it moves 0.2284645348 of the manager's 0.2384645348 DOT to the multisig, and the manager keeps 0.0100000000 DOT: pallet-balances keeps the existential deposit while the account has consumer references (2): its other asset accounts, listed in other_accounts. `dispatch_as` returns Ok whatever the transfer does, and `force_batch` runs every item, so a failure there reverts neither the payouts nor anything else. The parts are byte-identical to the old build's, so no payout changes.
-- C: 0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420 (52901 bytes) -> 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c (53017 bytes): the XCM to the relay carries the new relay call; C gains a third item, the manager's sweep on Asset Hub.
+- Files: changed list.csv, part-1.hex, part-2.hex, relay-call.hex, call.hex, wrappers.json, hashes.json; byte-identical part-3.hex, relay-follow-up.hex. list.csv has the same rows as before, in a new order: the order of the parts.
+- Polkadex snapshot (the same block, #13667676): fields added: late_withdrawals, never_pay, swap_pools; dropped: endpoint, sweep_account; the same: accounts, assets, block, block_time_utc, chain, decimals, hash, holders, late_deposits, late_withdrawal, multisig, old_deposits, spec.
+- Exclusions, by reason (old -> new; 343 -> 364 in all): "below the Asset Hub minimum" 336 -> 334; "never paid: [[NEVER-PAY SENTENCE PENDING]]" 0 -> 21; "swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub" 0 -> 1; "swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub" 0 -> 1.
+- Parts: 881+0 (49.95%), 392+0 (29.01%), 0+7 (0.45%) -> 690+0 (36.43%), 583+0 (43.76%), 0+7 (0.46%) (lines+sweeps, proof_size % of MaximumWeight).
+- Parts chained (15 Dec, after review). Before, C scheduled all 3 parts at once, with `schedule_after` 1, 2, 12, so they ran 2, 3, 13 relay blocks after C, and their order was a margin: a postponed payout part could run after the next one, or after the sweep. Now C schedules part 1, and each payout part is a `utility.batch_all` of its `dispatch_as` and the `schedule_after(1)` of the next part, so a part exists only once the part before it has run. The lines are regrouped so no part needs another: part 1 pays DOT, the top-ups, USDC, DED, PINK (690 lines), part 2 pays USDT (583 lines). Before: part 1 881 lines (DOT, USDT), part 2 392 lines (USDT, USDC, DED, PINK).
+- Whitelisted Caller weight witness: ref_time 1738340070, proof_size 322746 (twice C's weight) -> ref_time 1185419286, proof_size 117634 (twice C's weight), so a runtime upgrade that raises C's weight before enactment does not fail the dispatch with InvalidCallWeightWitness. The Whitelisted Caller proposal's hash changes with it.
+- Relay call: 0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d (353 bytes) -> 0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76 (359 bytes); deposit 637.5850000000 -> 637.5850000000 DOT, HRMP 8/10 -> 8/10, multisig receives 0.0000000000 DOT on the relay and 839.5443782414 DOT on Asset Hub -> 0.0000000000 DOT on the relay and 838.5443782414 DOT on Asset Hub.
+- Relay leg, the manager's step (changed 15 Dec, after review): `balances.transfer_all` (keep_alive false) of all the manager held to the para account becomes `balances.transfer_keep_alive` of exactly the 637.5850000000 DOT deposit, and the program withdraws 838.5850000000 DOT instead of 839.5850000000 (the para account's 201.0000000000 DOT and the deposit). The manager keeps its own 1.0000000000 DOT on the relay instead of being emptied and reaped. Before, a reserve the manager's key holder took on before the leg (a proxy, after DOT was sent to the manager) kept its last DOT out of the transfer, so the fixed withdrawal failed and `batch_all` reverted the whole leg. Now the leg moves only amounts that Root controls, so nothing the manager does can revert it; the variant-b-proxy-old and variant-b-proxy smokes and the proxy path run that case.
+- What the multisig receives from the relay leg: 839.5443782414 -> 838.5443782414 DOT on Asset Hub, the manager's own 1.0000000000 DOT less; fees 0.0406217586 -> 0.0406217586 DOT.
+- C: 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c (53017 bytes) -> 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb (53026 bytes): the XCM to the relay carries the new relay call; the parts are chained, so C schedules only part 1; the parts changed.
 
 ### Result
 

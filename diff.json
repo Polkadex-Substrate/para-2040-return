@@ -36,19 +36,19 @@
   }
  },
  "old_call": {
-  "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-  "len": 52901,
-  "weight": {
-   "refTime": "574689432",
-   "proofSize": "157625"
-  }
- },
- "new_call": {
   "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
   "len": 53017,
   "weight": {
    "refTime": "869170035",
    "proofSize": "161373"
+  }
+ },
+ "new_call": {
+  "hash": "0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+  "len": 53026,
+  "weight": {
+   "refTime": "592709643",
+   "proofSize": "58817"
   }
  },
  "per": [
@@ -240,21 +240,78 @@
  ],
  "rows": [],
  "files": {
-  "same_inputs": true,
+  "same_inputs": false,
   "same": [
-   "list.csv",
-   "part-1.hex",
-   "part-2.hex",
    "part-3.hex",
    "relay-follow-up.hex"
   ],
   "changed": [
+   "list.csv",
+   "part-1.hex",
+   "part-2.hex",
    "relay-call.hex",
    "call.hex",
    "wrappers.json",
    "hashes.json"
   ],
+  "list_reordered": true,
   "unexplained": []
+ },
+ "snapshot": {
+  "added": [
+   "late_withdrawals",
+   "never_pay",
+   "swap_pools"
+  ],
+  "dropped": [
+   "endpoint",
+   "sweep_account"
+  ],
+  "changed": [],
+  "same": [
+   "accounts",
+   "assets",
+   "block",
+   "block_time_utc",
+   "chain",
+   "decimals",
+   "hash",
+   "holders",
+   "late_deposits",
+   "late_withdrawal",
+   "multisig",
+   "old_deposits",
+   "spec"
+  ],
+  "unexplained": [],
+  "text": "- Polkadex snapshot (the same block, #13667676): fields added: late_withdrawals, never_pay, swap_pools; dropped: endpoint, sweep_account; the same: accounts, assets, block, block_time_utc, chain, decimals, hash, holders, late_deposits, late_withdrawal, multisig, old_deposits, spec."
+ },
+ "exclusions": {
+  "old": 343,
+  "new": 364,
+  "moved": [
+   {
+    "reason": "below the Asset Hub minimum",
+    "old": 336,
+    "new": 334
+   },
+   {
+    "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]",
+    "old": 0,
+    "new": 21
+   },
+   {
+    "reason": "swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub",
+    "old": 0,
+    "new": 1
+   },
+   {
+    "reason": "swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub",
+    "old": 0,
+    "new": 1
+   }
+  ],
+  "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: [[NEVER-PAY SENTENCE PENDING]]\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
  },
  "unexplained": [],
  "sweeps": {
@@ -300,19 +357,19 @@
     }
    },
    "old_call": {
-    "hash": "0x460046fc6db3a09ace3d4b3116dc061a5d93123c8d1af2a0cf55688eed280420",
-    "len": 52901,
-    "weight": {
-     "refTime": "574689432",
-     "proofSize": "157625"
-    }
-   },
-   "new_call": {
     "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
     "len": 53017,
     "weight": {
      "refTime": "869170035",
      "proofSize": "161373"
+    }
+   },
+   "new_call": {
+    "hash": "0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+    "len": 53026,
+    "weight": {
+     "refTime": "592709643",
+     "proofSize": "58817"
     }
    },
    "per": [
@@ -504,21 +561,78 @@
    ],
    "rows": [],
    "files": {
-    "same_inputs": true,
+    "same_inputs": false,
     "same": [
-     "list.csv",
-     "part-1.hex",
-     "part-2.hex",
      "part-3.hex",
      "relay-follow-up.hex"
     ],
     "changed": [
+     "list.csv",
+     "part-1.hex",
+     "part-2.hex",
      "relay-call.hex",
      "call.hex",
      "wrappers.json",
      "hashes.json"
     ],
+    "list_reordered": true,
     "unexplained": []
+   },
+   "snapshot": {
+    "added": [
+     "late_withdrawals",
+     "never_pay",
+     "swap_pools"
+    ],
+    "dropped": [
+     "endpoint",
+     "sweep_account"
+    ],
+    "changed": [],
+    "same": [
+     "accounts",
+     "assets",
+     "block",
+     "block_time_utc",
+     "chain",
+     "decimals",
+     "hash",
+     "holders",
+     "late_deposits",
+     "late_withdrawal",
+     "multisig",
+     "old_deposits",
+     "spec"
+    ],
+    "unexplained": [],
+    "text": "- Polkadex snapshot (the same block, #13667676): fields added: late_withdrawals, never_pay, swap_pools; dropped: endpoint, sweep_account; the same: accounts, assets, block, block_time_utc, chain, decimals, hash, holders, late_deposits, late_withdrawal, multisig, old_deposits, spec."
+   },
+   "exclusions": {
+    "old": 343,
+    "new": 364,
+    "moved": [
+     {
+      "reason": "below the Asset Hub minimum",
+      "old": 336,
+      "new": 334
+     },
+     {
+      "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]",
+      "old": 0,
+      "new": 21
+     },
+     {
+      "reason": "swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub",
+      "old": 0,
+      "new": 1
+     },
+     {
+      "reason": "swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub",
+      "old": 0,
+      "new": 1
+     }
+    ],
+    "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: [[NEVER-PAY SENTENCE PENDING]]\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
    },
    "unexplained": [],
    "sweeps": {

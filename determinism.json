@@ -1,43 +1,43 @@
 {
  "a": "out/call-13667676",
  "b": "out/call-13667676-rebuild",
- "snapshot_b": "rebuild/call-13667676/pdex-snapshot.json",
+ "snapshot_b": "/root/p2040-1215/snaps/out-so/call-13667676/pdex-snapshot.json",
  "same": true,
  "files": [
   {
    "file": "call.hex",
-   "a": "3591d9385d97fbf3743558b9a7443d4e37538e50182c29a6172c1377217000a2",
-   "b": "3591d9385d97fbf3743558b9a7443d4e37538e50182c29a6172c1377217000a2",
+   "a": "7aeccb737c833be3479e9895a8fa38e72c7e71d63b6013b1b09c63c28e99381f",
+   "b": "7aeccb737c833be3479e9895a8fa38e72c7e71d63b6013b1b09c63c28e99381f",
    "same": true
   },
   {
    "file": "hashes.json",
-   "a": "633ffb88b1d93b4a9e474fa0605e54ce734df6f5e618698fe02d7531e59ec017",
-   "b": "633ffb88b1d93b4a9e474fa0605e54ce734df6f5e618698fe02d7531e59ec017",
+   "a": "fff7a642ecafec065c0975365fcee532bee6d692f7caaba599cdc3d4eec8e6cb",
+   "b": "fff7a642ecafec065c0975365fcee532bee6d692f7caaba599cdc3d4eec8e6cb",
    "same": true
   },
   {
    "file": "list.csv",
-   "a": "a7b8fed133c2e40eb3ed3d0e8ed64cc09f25ff1e78a637845d2585b41b06acf1",
-   "b": "a7b8fed133c2e40eb3ed3d0e8ed64cc09f25ff1e78a637845d2585b41b06acf1",
+   "a": "ce20af9a2f64246668ee65afd5025034b4f3ce27743422d8f91d2876ce907bb4",
+   "b": "ce20af9a2f64246668ee65afd5025034b4f3ce27743422d8f91d2876ce907bb4",
    "same": true
   },
   {
    "file": "manifest.json",
-   "a": "c78a7d8cc5b0fbaf5aeb9d67a624bd71d18990bb95bca48ed426425d3dac98f8",
-   "b": "c78a7d8cc5b0fbaf5aeb9d67a624bd71d18990bb95bca48ed426425d3dac98f8",
+   "a": "4f31acdc8babce6f90c141c9bf20c163aad8fddf46dde6bf291bbb1437901f6c",
+   "b": "4f31acdc8babce6f90c141c9bf20c163aad8fddf46dde6bf291bbb1437901f6c",
    "same": true
   },
   {
    "file": "part-1.hex",
-   "a": "c2816e391b030738b33afad93ee22942a9b5b48484a28e8853a43b295a9fa80c",
-   "b": "c2816e391b030738b33afad93ee22942a9b5b48484a28e8853a43b295a9fa80c",
+   "a": "86f056fb9b521a8053116e7e515594c89ab20908dca74ebae8d7c2539e76feef",
+   "b": "86f056fb9b521a8053116e7e515594c89ab20908dca74ebae8d7c2539e76feef",
    "same": true
   },
   {
    "file": "part-2.hex",
-   "a": "d25a8ae1377b5efc30b495a7b4346dea235a8b98dc74d9ae0248f8afe1373941",
-   "b": "d25a8ae1377b5efc30b495a7b4346dea235a8b98dc74d9ae0248f8afe1373941",
+   "a": "4232bce0c64842fd49dbe18da34d233fca6b168d6f15b2645b1fd8395b814d7c",
+   "b": "4232bce0c64842fd49dbe18da34d233fca6b168d6f15b2645b1fd8395b814d7c",
    "same": true
   },
   {
@@ -48,8 +48,8 @@
   },
   {
    "file": "relay-call.hex",
-   "a": "896a93d536227b793cfedbdc369bc6ba11dea1d4600eb037523b463f158c0bf3",
-   "b": "896a93d536227b793cfedbdc369bc6ba11dea1d4600eb037523b463f158c0bf3",
+   "a": "fbe820f5216d137463b049ab5c21458a14e808af4bdd7eac16e0f0fadbc9585a",
+   "b": "fbe820f5216d137463b049ab5c21458a14e808af4bdd7eac16e0f0fadbc9585a",
    "same": true
   },
   {
@@ -60,14 +60,14 @@
   },
   {
    "file": "wrappers.json",
-   "a": "68695110be3230424e284d00de24c08e90846a176afa1e023113a29a0d74bc3f",
-   "b": "68695110be3230424e284d00de24c08e90846a176afa1e023113a29a0d74bc3f",
+   "a": "4c2c04cc46e84c4e09b663a1961b9552a28943d22a13fbd1c392b0e969abcfa6",
+   "b": "4c2c04cc46e84c4e09b663a1961b9552a28943d22a13fbd1c392b0e969abcfa6",
    "same": true
   },
   {
    "file": "pdex-snapshot.json",
-   "a": "28ac7d3b0c91703a1330d044f3d5ce1cfca7b246f58c15757f16740f07c5aca7",
-   "b": "28ac7d3b0c91703a1330d044f3d5ce1cfca7b246f58c15757f16740f07c5aca7",
+   "a": "2554c8a3ce355ead9792804d48cf68499367710ebcbd6a6f81cba4ac306d220f",
+   "b": "2554c8a3ce355ead9792804d48cf68499367710ebcbd6a6f81cba4ac306d220f",
    "same": true
   }
  ],

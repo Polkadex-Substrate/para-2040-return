@@ -18,13 +18,17 @@
    "spec": 2007001
   }
  },
- "relay_call": "0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d",
- "started": "2026-12-14T15:00:12.672Z",
+ "relay_call": "0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76",
+ "relay_call_len": 359,
+ "build_relay_call": "0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76",
+ "manager_proxy": false,
+ "expect_revert": false,
+ "started": "2026-12-15T19:18:50.776Z",
  "checks": [
   {
    "name": "the XCM sent is the one inside C (hashes.json xcm_send)",
    "result": "PASS",
-   "detail": "0xe172b24b76fe8240a0030a362ca75899189aad6c5f0f481f4fa4aa331fcf4aa0"
+   "detail": "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
   },
   {
    "name": "Asset Hub: Root task dispatched Ok and PolkadotXcm.Sent",
@@ -34,7 +38,7 @@
   {
    "name": "relay: upward message processed with success",
    "result": "PASS",
-   "detail": "[[\"0x3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd\",{\"ump\":{\"para\":1000}},{\"refTime\":9998911715,\"proofSize\":182880},true]]"
+   "detail": "[[\"0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf\",{\"ump\":{\"para\":1000}},{\"refTime\":9989041715,\"proofSize\":182880},true]]"
   },
   {
    "name": "relay: 2040 HRMP indexes empty",
@@ -57,9 +61,9 @@
    "detail": "[[34315783,{\"totalRetries\":24,\"remaining\":24,\"period\":600}]]"
   },
   {
-   "name": "relay leg: the manager's 637.5850000000 DOT deposit released once (Balances.Unreserved), then all it held, 638.5850000000 DOT, sent to the para account by transfer_all (the leg's one Balances.Transfer)",
+   "name": "relay leg: the manager's 637.5850000000 DOT deposit released once (Balances.Unreserved), then exactly that amount sent to the para account (transfer_keep_alive, the leg's one Balances.Transfer)",
    "result": "PASS",
-   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",6375850000000]; Balances.Transfer [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",6385850000000]"
+   "detail": "Balances.Unreserved [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",6375850000000]; Balances.Transfer [\"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ\",\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",6375850000000]"
   },
   {
    "name": "relay leg: the para account's one XCM program completed (XcmPallet.Attempted)",
@@ -67,19 +71,24 @@
    "detail": "XcmPallet.Attempted [{\"complete\":{\"used\":{\"refTime\":579194000,\"proofSize\":7165}}}]"
   },
   {
-   "name": "relay leg: the program withdrew 839.5850000000 DOT from the para account, sent 839.5452000000 DOT to Asset Hub (Balances.BurnedDebt) and paid the 0.0398000000 DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped",
+   "name": "relay leg: the program withdrew 838.5850000000 DOT from the para account, sent 838.5452000000 DOT to Asset Hub (Balances.BurnedDebt) and paid the 0.0398000000 DOT delivery fee out of it to the relay treasury, as in the build's dry run; nothing trapped",
    "result": "PASS",
-   "detail": "Balances.Withdraw [\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",8395850000000]; Balances.BurnedDebt [8395452000000]; Balances.Deposit [\"13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB\",398000000]"
+   "detail": "Balances.Withdraw [\"13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne\",8385850000000]; Balances.BurnedDebt [8385452000000]; Balances.Deposit [\"13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB\",398000000]"
   },
   {
    "name": "relay leg: one message to Asset Hub (para 1000), from the para account (XcmPallet.Sent)",
    "result": "PASS",
-   "detail": "[[\"0x70617261f8070000000000000000000000000000000000000000000000000000\",\"0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2\"]]"
+   "detail": "[[\"0x70617261f8070000000000000000000000000000000000000000000000000000\",\"0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659\"]]"
   },
   {
-   "name": "relay leg: the para account and the manager hold nothing and are reaped (no account left on the relay)",
+   "name": "relay leg: the para account holds nothing and is reaped (no account left on the relay)",
    "result": "PASS",
-   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}; manager {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x8000000000000000000000000000"
+   "detail": "para account {\"nonce\":0,\"consumers\":0,\"providers\":0,\"sufficients\":0,\"data\":{\"free\":0,\"reserved\":0,\"frozen\":0,\"flags\":\"0x80000000000000000000000000000000\"}}"
+  },
+  {
+   "name": "relay leg: the manager keeps its own 1.0000000000 DOT free, and its reserved balance falls by exactly the deposit, to 0.0000000000 DOT",
+   "result": "PASS",
+   "detail": "free 1.0000000000 -> 1.0000000000, reserved 637.5850000000 -> 0.0000000000"
   },
   {
    "name": "relay leg: the Council multisig on the relay receives nothing (its relay account unchanged, no Balances event names it)",
@@ -97,19 +106,19 @@
    "detail": "in #24381852: true"
   },
   {
-   "name": "Asset Hub: it took 839.5452000000 DOT from the teleport check account, kept 0.0008217586 DOT as its execution fee and deposited 839.5443782414 DOT to the multisig, as in the build's dry run",
+   "name": "Asset Hub: it took 838.5452000000 DOT from the teleport check account, kept 0.0008217586 DOT as its execution fee and deposited 838.5443782414 DOT to the multisig, as in the build's dry run",
    "result": "PASS",
-   "detail": "check account -839.5452000000, multisig +839.5443782414, fee 0.0008217586"
+   "detail": "check account -838.5452000000, multisig +838.5443782414, fee 0.0008217586"
   },
   {
-   "name": "Asset Hub: the Council multisig received exactly 839.5443782414 DOT from the relay (its Asset Hub DOT before and after the message)",
+   "name": "Asset Hub: the Council multisig received exactly 838.5443782414 DOT from the relay (its Asset Hub DOT before and after the message)",
    "result": "PASS",
-   "detail": "multisig 0.0000000000 -> 839.5443782414 at #24381852"
+   "detail": "multisig 0.0000000000 -> 838.5443782414 at #24381852"
   },
   {
-   "name": "relay leg fees, all of them: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586, 0.0406217586 DOT in all; DOT out of the two relay accounts less DOT into the multisig on Asset Hub is exactly that",
+   "name": "relay leg fees, all of them: relay delivery 0.0398000000 and Asset Hub execution 0.0008217586, 0.0406217586 DOT in all; DOT out of the para account and the manager less DOT into the multisig on Asset Hub is exactly that",
    "result": "PASS",
-   "detail": "out of the relay accounts 839.5850000000, into the multisig 839.5443782414, fees 0.0398000000 + 0.0008217586"
+   "detail": "out of the relay accounts 838.5850000000, into the multisig 838.5443782414, fees 0.0398000000 + 0.0008217586"
   }
  ],
  "relay_before": {
@@ -196,12 +205,12 @@
    }
   },
   "manager": {
-   "nonce": 0,
+   "nonce": 40,
    "consumers": 0,
-   "providers": 0,
+   "providers": 1,
    "sufficients": 0,
    "data": {
-    "free": 0,
+    "free": 10000000000,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
@@ -275,12 +284,12 @@
    }
   },
   "manager": {
-   "nonce": 0,
+   "nonce": 40,
    "consumers": 0,
-   "providers": 0,
+   "providers": 1,
    "sufficients": 0,
    "data": {
-    "free": 0,
+    "free": 10000000000,
     "reserved": 0,
     "frozen": 0,
     "flags": "0x80000000000000000000000000000000"
@@ -305,16 +314,16 @@
   "messages": [
    {
     "sentAt": 34301382,
-    "msg": "0x051402040100000b0027efb7a2070a130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f832c48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+    "msg": "0x051402040100000b0043e363a0070a130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f832c31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
    }
   ],
   "sent_ids": [
-   "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+   "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
   ],
   "multisig_before": "0",
   "processed": [
    {
-    "id": "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+    "id": "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
     "block": 24381852,
     "now": 34301379,
     "success": true,
@@ -327,14 +336,14 @@
       "event": "Balances.Burned",
       "data": [
        "13UVJyLnbVp9x5XDyJv8g8r3UddNwBrdaH7AADCmw9XQWvYW",
-       8395452000000
+       8385452000000
       ],
       "error": null
      },
      {
       "event": "Balances.Issued",
       "data": [
-       8395452000000
+       8385452000000
       ],
       "error": null
      },
@@ -349,7 +358,7 @@
       "event": "Balances.Endowed",
       "data": [
        "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
-       8395443782414
+       8385443782414
       ],
       "error": null
      },
@@ -357,7 +366,7 @@
       "event": "Balances.Deposit",
       "data": [
        "12kWaqeei9qR6iQKPUckUSPUai5eSX6fFeFGVyRaw1HpfUmK",
-       8395443782414
+       8385443782414
       ],
       "error": null
      },
@@ -372,7 +381,7 @@
      {
       "event": "MessageQueue.Processed",
       "data": [
-       "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+       "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
        {
         "parent": null
        },
@@ -408,14 +417,14 @@
        "refTime": 1359416998,
        "proofSize": 3517
       },
-      "0x04dbf87ac281ca429a0f118f0892d212755ae4388b682ed462e834f8341ec14a"
+      "0x52eb21c6d7f032336cb2c2f9c69e46d8a463a5f1528225d36839d438883369ca"
      ]
     ]
    ]
   },
   "multisig_after": {
    "block": 24381852,
-   "free": "8395443782414"
+   "free": "8385443782414"
   }
  },
  "events": {
@@ -427,7 +436,7 @@
     },
     "event": "ParachainSystem.UpwardMessageSent",
     "data": [
-     "0xc32566b0dff54a2a0d5d17fa9e1fe6e9f8a34563474ea937eb76c3975b16daab"
+     "0x821fccc1df2b9f682ee0d412f405aefe584a0ebed7b43fb319d1eabacb50df52"
     ]
    },
    {
@@ -463,12 +472,12 @@
         "originKind": "Superuser",
         "fallbackMaxWeight": null,
         "call": {
-         "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905040070617261f8070000000000000000000000000000000000000000000000000000001a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b8026a8cfa20711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
+         "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
         }
        }
       }
      ],
-     "0x3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd"
+     "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
     ]
    },
    {
@@ -495,7 +504,7 @@
     },
     "event": "Preimage.Cleared",
     "data": [
-     "0xe172b24b76fe8240a0030a362ca75899189aad6c5f0f481f4fa4aa331fcf4aa0"
+     "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
     ]
    },
    {
@@ -936,21 +945,11 @@
     "phase": {
      "initialization": null
     },
-    "event": "System.KilledAccount",
-    "data": [
-     "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ"
-    ]
-   },
-   {
-    "block": 34301382,
-    "phase": {
-     "initialization": null
-    },
     "event": "Balances.Transfer",
     "data": [
      "12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ",
      "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
-     6385850000000
+     6375850000000
     ]
    },
    {
@@ -991,7 +990,7 @@
     "event": "Balances.Withdraw",
     "data": [
      "13YMK2egp37hfa6iW55HShQzog2RY5CNNNQmrLcsWNtVpmne",
-     8395850000000
+     8385850000000
     ]
    },
    {
@@ -1001,7 +1000,7 @@
     },
     "event": "Balances.BurnedDebt",
     "data": [
-     8395452000000
+     8385452000000
     ]
    },
    {
@@ -1048,7 +1047,7 @@
       }
      },
      [],
-     "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+     "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
     ]
    },
    {
@@ -1146,14 +1145,14 @@
     },
     "event": "MessageQueue.Processed",
     "data": [
-     "0x3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd",
+     "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf",
      {
       "ump": {
        "para": 1000
       }
      },
      {
-      "refTime": 9998911715,
+      "refTime": 9989041715,
       "proofSize": 182880
      },
      true
@@ -1226,7 +1225,7 @@
      },
      "event": "ParachainSystem.UpwardMessageSent",
      "data": [
-      "0xc32566b0dff54a2a0d5d17fa9e1fe6e9f8a34563474ea937eb76c3975b16daab"
+      "0x821fccc1df2b9f682ee0d412f405aefe584a0ebed7b43fb319d1eabacb50df52"
      ]
     },
     {
@@ -1262,12 +1261,12 @@
          "originKind": "Superuser",
          "fallbackMaxWeight": null,
          "call": {
-          "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905040070617261f8070000000000000000000000000000000000000000000000000000001a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b8026a8cfa20711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
+          "encoded": "0x1a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea1858020000"
          }
         }
        }
       ],
-      "0x3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd"
+      "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
      ]
     },
     {
@@ -1294,7 +1293,7 @@
      },
      "event": "Preimage.Cleared",
      "data": [
-      "0xe172b24b76fe8240a0030a362ca75899189aad6c5f0f481f4fa4aa331fcf4aa0"
+      "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a"
      ]
     }
    ]
@@ -1302,7 +1301,7 @@
   {
    "label": "downward messages from the relay",
    "number": 24381852,
-   "hash": "0x4fe317c37373d3e098e703a684b5b1ff16c9d7cddb498a76424fd59d7a14be90",
+   "hash": "0xdcdd9c2b09e87bef896aa183906433bd1a90b85f909bc1eecca555f2adcd16f1",
    "now": 34301379,
    "counts": {
     "Balances.Minted": 3,
@@ -1339,7 +1338,7 @@
        "refTime": 1359416998,
        "proofSize": 3517
       },
-      "0x04dbf87ac281ca429a0f118f0892d212755ae4388b682ed462e834f8341ec14a"
+      "0x52eb21c6d7f032336cb2c2f9c69e46d8a463a5f1528225d36839d438883369ca"
      ]
     },
     {
@@ -1349,7 +1348,7 @@
      },
      "event": "MessageQueue.Processed",
      "data": [
-      "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2",
+      "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659",
       {
        "parent": null
       },
@@ -1373,9 +1372,9 @@
     "Balances.Unreserved": 33,
     "Utility.ItemCompleted": 7,
     "Registrar.Deregistered": 1,
-    "System.KilledAccount": 2,
     "Balances.Transfer": 1,
     "Utility.DispatchedAs": 2,
+    "System.KilledAccount": 1,
     "Balances.Withdraw": 1,
     "Balances.BurnedDebt": 1,
     "Balances.Deposit": 1,
@@ -1475,7 +1474,7 @@
        }
       },
       [],
-      "0x48197d49181af96ebaae9eb11a429825c248a78c1594090860cc05c4592924c2"
+      "0x31e84fda5d886a784e14c65626cee94a82455bcbe36f12221b87079725f0c659"
      ]
     },
     {
@@ -1573,14 +1572,14 @@
      },
      "event": "MessageQueue.Processed",
      "data": [
-      "0x3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd",
+      "0x9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf",
       {
        "ump": {
         "para": 1000
        }
       },
       {
-       "refTime": 9998911715,
+       "refTime": 9989041715,
        "proofSize": 182880
       },
       true
@@ -1594,12 +1593,12 @@
    "ah_block": 24381851,
    "messages": [
     {
-     "len": 396,
-     "hex": "0x050c2f000006020085051a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905040070617261f8070000000000000000000000000000000000000000000000000000001a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b8026a8cfa20711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea18580200002c3fa768b6f51ccd88d28004caf0325809a0305c3f72c765abee47653fe06e74bd"
+     "len": 402,
+     "hex": "0x050c2f00000602009d051a021c3c03f8070000080000000a0000004602f80700000505004caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c69803e467ecc05000000000000000000001a0700014caff14cba61316ff23ed05da9ec0ecb48ea97e718ad4dbab70124df54ef2c6905030070617261f80700000000000000000000000000000000000000000000000000000b803e467ecc051a07000170617261f80700000000000000000000000000000000000000000000000000006303050800040000000b80429c7ba00711010204000100a10f08130100000700e8764817000d010204000101004d6b5f5e5fb794527cf17a128cd86a05cc005ff73ed1bc4100ef0194f5749f8303d0fe9cacc62f02000105068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea40380000003f4602f80700000107068d9bd509d840b6e6ec0c87e6a71604988283dfc6e164e5397e5d731ecf59ea18580200002c9a51390cab908764b179b452f124402a52cca40bf98f48df3b2538315fa69cdf"
     }
    ]
   }
  ],
- "seconds": 32.814,
- "finished": "2026-12-14T15:00:45.486Z"
+ "seconds": 94.553,
+ "finished": "2026-12-15T19:20:25.330Z"
 }

@@ -1,1338 +1,1338 @@
-[15:12:59.077] INFO: Polkadot Asset Hub RPC listening on http://127.0.0.1:8811 and ws://127.0.0.1:8811
+[22:45:07.031] INFO: Polkadot Asset Hub RPC listening on http://127.0.0.1:8811 and ws://127.0.0.1:8811
     app: "chopsticks"
-[15:12:59.629] INFO: Polkadot RPC listening on http://127.0.0.1:8810 and ws://127.0.0.1:8810
+[22:45:08.541] INFO: Polkadot RPC listening on http://127.0.0.1:8810 and ws://127.0.0.1:8810
     app: "chopsticks"
-2026-12-14T15:13:09.006Z forks {"ah":24381849,"relay":34301381,"relay_number_seen_by_ah":34301377,"incomplete_since":34301378}
-2026-12-14T15:13:11.518Z balances before {"pairs":1608,"sibling_asset_accounts":5,"seconds":13.02}
-[15:13:13.131] INFO (block-builder): Polkadot Asset Hub building #24,381,850
+2026-12-15T22:45:14.722Z forks {"ah":24381849,"relay":34301381,"relay_number_seen_by_ah":34301377,"incomplete_since":34301378}
+2026-12-15T22:45:16.123Z balances before {"pairs":1608,"sibling_asset_accounts":5,"seconds":9.845}
+[22:45:17.381] INFO (block-builder): Polkadot Asset Hub building #24,381,850
     app: "chopsticks"
     number: 24381850
     extrinsics: [
-      "0x1e3e03008400f3ea813b900b46373bc5…005ff73ed1bc4100ef0194f5749f8300"
+      "0x423e03008400f3ea813b900b46373bc5…005ff73ed1bc4100ef0194f5749f8300"
     ]
     umpCount: 0
-2026-12-14T15:13:18.822Z preimage noted {"block":24381850,"holds":[{"id":{"preimage":"Preimage"},"amount":9308100000}],"preimage_status":{"unrequested":{"ticket":["16WpJK2xLmhnKsy9tNnU5nUevyoyYTu6tzhioo2CGcqD9DQE",9308100000],"len":53017}},"noted_event":true,"dev_reserved":9308100000}
-[15:13:18.589] INFO (block-builder): Polkadot Asset Hub new head #24,381,850
+[22:45:22.122] INFO (block-builder): Polkadot Asset Hub new head #24,381,850
     app: "chopsticks"
     number: 24381850
-    hash: "0x42e81661389a386c4295d06fb95f93dacaabf501ef04f260b1729f66181a4d7d"
+    hash: "0x1660d4385c3a6ddcfee3ecfee52a0286ca376f56baa78865abccc4810c3287ae"
     extrinsics: [
-      "0x1e3e03008400f3ea813b900b46373bc5…005ff73ed1bc4100ef0194f5749f8300"
+      "0x423e03008400f3ea813b900b46373bc5…005ff73ed1bc4100ef0194f5749f8300"
     ]
     pendingExtrinsics: []
     ump: {}
-[15:13:20.165] INFO (block-builder): Polkadot Asset Hub building #24,381,851
+2026-12-15T22:45:22.263Z preimage noted {"block":24381850,"holds":[{"id":{"preimage":"Preimage"},"amount":9309000000}],"preimage_status":{"unrequested":{"ticket":["16WpJK2xLmhnKsy9tNnU5nUevyoyYTu6tzhioo2CGcqD9DQE",9309000000],"len":53026}},"noted_event":true,"dev_reserved":9309000000}
+[22:45:23.608] INFO (block-builder): Polkadot Asset Hub building #24,381,851
     app: "chopsticks"
     number: 24381851
     extrinsics: [
-      "0x89028400f3ea813b900b46373bc56400…000003e6f69c67eab213000164000000",
+      "0x89028400f3ea813b900b46373bc56400…0000031610a8460a2e07000164000000",
       "0xb9018400f3ea813b900b46373bc56400…cdcdcdcdcd00080000003e01bd070000"
     ]
     umpCount: 0
-2026-12-14T15:13:24.825Z submitted {"block":24381851,"index":1981,"track":1,"origin":{"origins":"WhitelistedCaller"},"proposal":{"inline":"0x40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab21300"},"enactment":{"after":100},"decision_deposit":{"who":"16WpJK2xLmhnKsy9tNnU5nUevyoyYTu6tzhioo2CGcqD
-[15:13:24.605] INFO (block-builder): Polkadot Asset Hub new head #24,381,851
+2026-12-15T22:45:27.428Z submitted {"block":24381851,"index":1981,"track":1,"origin":{"origins":"WhitelistedCaller"},"proposal":{"inline":"0x400269a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb22cf0000031610a8460a2e0700"},"enactment":{"after":100},"decision_deposit":{"who":"16WpJK2xLmhnKsy9tNnU5nUevyoyYTu6tzhioo2CGcqD
+[22:45:27.303] INFO (block-builder): Polkadot Asset Hub new head #24,381,851
     app: "chopsticks"
     number: 24381851
-    hash: "0x8678ef44efa8383872ca61b84db452f10e67ba3b273fc1eeeb3fb5db448d9542"
+    hash: "0xfdaa8da5ff7fa6d1a859c69732f7f667fa6fe7dd0874523b86cc9b9fc5738283"
     extrinsics: [
-      "0x89028400f3ea813b900b46373bc56400…000003e6f69c67eab213000164000000",
+      "0x89028400f3ea813b900b46373bc56400…0000031610a8460a2e07000164000000",
       "0xb9018400f3ea813b900b46373bc56400…cdcdcdcdcd00080000003e01bd070000"
     ]
     pendingExtrinsics: []
     ump: {}
-[15:13:24.856] INFO (block-builder): Polkadot Asset Hub building #24,381,852
+[22:45:27.444] INFO (block-builder): Polkadot Asset Hub building #24,381,852
     app: "chopsticks"
     number: 24381852
     extrinsics: []
     umpCount: 0
-[15:13:28.088] INFO (block-builder): Polkadot Asset Hub new head #24,381,852
+[22:45:30.024] INFO (block-builder): Polkadot Asset Hub new head #24,381,852
     app: "chopsticks"
     number: 24381852
-    hash: "0xe205f68867972afe3f0fdb423b863e8390fb29d5b93c05d0fd623497f738065c"
+    hash: "0xf877761462fbb73398f8eb5d2dbb16ae2b18f4c6e5906ce78c74828b6a833992"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:28.446] INFO (block-builder): Polkadot Asset Hub building #24,381,853
+[22:45:30.136] INFO (block-builder): Polkadot Asset Hub building #24,381,853
     app: "chopsticks"
     number: 24381853
     extrinsics: []
     umpCount: 0
-2026-12-14T15:13:31.594Z confirmed {"block":24381853,"now":34301380,"scheduled":[[34301381,0],[34301480,0]],"tally":{"ayes":"17166253260454033043","nays":0,"support":"17166253260454033043"},"enactment":[34301480,0]}
-[15:13:31.399] INFO (block-builder): Polkadot Asset Hub new head #24,381,853
+2026-12-15T22:45:32.683Z confirmed {"block":24381853,"now":34301380,"scheduled":[[34301381,0],[34301480,0]],"tally":{"ayes":"17166253260454033043","nays":0,"support":"17166253260454033043"},"enactment":[34301480,0]}
+[22:45:32.583] INFO (block-builder): Polkadot Asset Hub new head #24,381,853
     app: "chopsticks"
     number: 24381853
-    hash: "0x1b1c3eca7a72e9112c4263b009d90e9c3978e26b880df85cbb9a73c8f6ebb3b9"
+    hash: "0xe5d5c25f3061880d9bca379b822813d70c1beabe9faeb9b81518d89ad2f5fe2a"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:31.596] INFO (block-builder): Polkadot Asset Hub building #24,381,854
+[22:45:32.684] INFO (block-builder): Polkadot Asset Hub building #24,381,854
     app: "chopsticks"
     number: 24381854
     extrinsics: []
     umpCount: 0
-[15:13:34.408] INFO (block-builder): Polkadot Asset Hub new head #24,381,854
+[22:45:35.019] INFO (block-builder): Polkadot Asset Hub new head #24,381,854
     app: "chopsticks"
     number: 24381854
-    hash: "0xad0f0c7bdd84a9e40b4c9bc2ab258db6ebc5c5cf56ff016435eb3d04c31dad13"
+    hash: "0x0d00ff255bde4b8db05c7998a5346e229bd101d065cdd330de10e6ec65806849"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:34.618] INFO (block-builder): Polkadot Asset Hub building #24,381,855
+[22:45:35.119] INFO (block-builder): Polkadot Asset Hub building #24,381,855
     app: "chopsticks"
     number: 24381855
     extrinsics: []
     umpCount: 0
-[15:13:37.757] INFO (block-builder): Polkadot Asset Hub new head #24,381,855
+[22:45:37.568] INFO (block-builder): Polkadot Asset Hub new head #24,381,855
     app: "chopsticks"
     number: 24381855
-    hash: "0x512096a649f98450ddc787f9396fe602a09cd203acf517e43802567c097f3420"
+    hash: "0xbabd92e90f6f38de1949af48e8cb9f4a93e6d933fd9f8c4348aae74da4135470"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:37.991] INFO (block-builder): Polkadot Asset Hub building #24,381,856
+[22:45:37.674] INFO (block-builder): Polkadot Asset Hub building #24,381,856
     app: "chopsticks"
     number: 24381856
     extrinsics: []
     umpCount: 0
-[15:13:40.998] INFO (block-builder): Polkadot Asset Hub new head #24,381,856
+[22:45:40.084] INFO (block-builder): Polkadot Asset Hub new head #24,381,856
     app: "chopsticks"
     number: 24381856
-    hash: "0x2cc3823721e085cad83c806f6d46c63b7e386ccffd6b07da719563b81f4a383c"
+    hash: "0xd3de257c6343b3299617bcd62f9a5880ffc2b75a5f64bf4dd10887839597752b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:41.251] INFO (block-builder): Polkadot Asset Hub building #24,381,857
+[22:45:40.196] INFO (block-builder): Polkadot Asset Hub building #24,381,857
     app: "chopsticks"
     number: 24381857
     extrinsics: []
     umpCount: 0
-[15:13:44.678] INFO (block-builder): Polkadot Asset Hub new head #24,381,857
+[22:45:42.679] INFO (block-builder): Polkadot Asset Hub new head #24,381,857
     app: "chopsticks"
     number: 24381857
-    hash: "0x668a0500f6354e0d77dae2f7ddd163ef3a4468d0f4d3d1b29f9a04cd1d3e957e"
+    hash: "0x14657fa6f9722fee4d0e6b913fc7fd3f3cda199d7d0b5f7c5662395843ca037f"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:44.980] INFO (block-builder): Polkadot Asset Hub building #24,381,858
+[22:45:42.788] INFO (block-builder): Polkadot Asset Hub building #24,381,858
     app: "chopsticks"
     number: 24381858
     extrinsics: []
     umpCount: 0
-[15:13:47.899] INFO (block-builder): Polkadot Asset Hub new head #24,381,858
+[22:45:45.235] INFO (block-builder): Polkadot Asset Hub new head #24,381,858
     app: "chopsticks"
     number: 24381858
-    hash: "0x43dd38e92f9a5b8b61d679d4cf1df4677d4759e0e0c2ff5dd0a8906c9476a1e3"
+    hash: "0x9a2efad6808e8be00ad987a145449f978222ed85803eddf2b6a4dd7fab52246c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:48.118] INFO (block-builder): Polkadot Asset Hub building #24,381,859
+[22:45:45.341] INFO (block-builder): Polkadot Asset Hub building #24,381,859
     app: "chopsticks"
     number: 24381859
     extrinsics: []
     umpCount: 0
-[15:13:51.035] INFO (block-builder): Polkadot Asset Hub new head #24,381,859
+[22:45:47.874] INFO (block-builder): Polkadot Asset Hub new head #24,381,859
     app: "chopsticks"
     number: 24381859
-    hash: "0x802d2b593e313f44d61fd4e9970eb0d3dce24af645ab7ae722beeebd506baeb5"
+    hash: "0xddd771871eeec66cd736129be7d81e882b86a3825eb0184bc2e507926f0309bc"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:51.231] INFO (block-builder): Polkadot Asset Hub building #24,381,860
+[22:45:47.983] INFO (block-builder): Polkadot Asset Hub building #24,381,860
     app: "chopsticks"
     number: 24381860
     extrinsics: []
     umpCount: 0
-[15:13:54.134] INFO (block-builder): Polkadot Asset Hub new head #24,381,860
+[22:45:50.303] INFO (block-builder): Polkadot Asset Hub new head #24,381,860
     app: "chopsticks"
     number: 24381860
-    hash: "0x863f197fdf0a16612bc2f779d15ad7d3112181c2e7c3cf3fa4b99cd14d41942a"
+    hash: "0x03e3abd4211dd055a3e6f1dc1b9275dbf1d48823a346a3e6f2b9c6f3a3d4224c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:54.343] INFO (block-builder): Polkadot Asset Hub building #24,381,861
+[22:45:50.411] INFO (block-builder): Polkadot Asset Hub building #24,381,861
     app: "chopsticks"
     number: 24381861
     extrinsics: []
     umpCount: 0
-[15:13:57.443] INFO (block-builder): Polkadot Asset Hub new head #24,381,861
+[22:45:52.842] INFO (block-builder): Polkadot Asset Hub new head #24,381,861
     app: "chopsticks"
     number: 24381861
-    hash: "0x4d5b03243343a6c4bcdaea435dd1cb1306f2c1c86c1cc06481ae304df327cbeb"
+    hash: "0x739470658f3a8b02caa44153102152637453e8b59a6af91452e2f8a064995d12"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:13:57.640] INFO (block-builder): Polkadot Asset Hub building #24,381,862
+[22:45:52.964] INFO (block-builder): Polkadot Asset Hub building #24,381,862
     app: "chopsticks"
     number: 24381862
     extrinsics: []
     umpCount: 0
-[15:14:00.283] INFO (block-builder): Polkadot Asset Hub new head #24,381,862
+[22:45:55.339] INFO (block-builder): Polkadot Asset Hub new head #24,381,862
     app: "chopsticks"
     number: 24381862
-    hash: "0x2592999f6516fcd93a9ddc335550398fbd6167d06b6e5683c551d0c8c452e903"
+    hash: "0xa2d5d3b7fea9bd57ec34b22192041775ba05cf05a3c91d9a8934f0e26bd806ec"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:00.488] INFO (block-builder): Polkadot Asset Hub building #24,381,863
+[22:45:55.475] INFO (block-builder): Polkadot Asset Hub building #24,381,863
     app: "chopsticks"
     number: 24381863
     extrinsics: []
     umpCount: 0
-[15:14:03.910] INFO (block-builder): Polkadot Asset Hub new head #24,381,863
+[22:45:57.819] INFO (block-builder): Polkadot Asset Hub new head #24,381,863
     app: "chopsticks"
     number: 24381863
-    hash: "0x6b0f87ee1f062b63051cdc7221a2bb65e028cd1c4a2b82a64fead6ba3c6c33dc"
+    hash: "0x5faf7bfd99f002eda3f632bccf081376f1c62ea79c11d51a86544e6c236b396b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:04.136] INFO (block-builder): Polkadot Asset Hub building #24,381,864
+[22:45:57.919] INFO (block-builder): Polkadot Asset Hub building #24,381,864
     app: "chopsticks"
     number: 24381864
     extrinsics: []
     umpCount: 0
-[15:14:06.933] INFO (block-builder): Polkadot Asset Hub new head #24,381,864
+[22:46:00.216] INFO (block-builder): Polkadot Asset Hub new head #24,381,864
     app: "chopsticks"
     number: 24381864
-    hash: "0x03cc5ac21f8ac74fb3f7a5e2e0850983163b051601b739443c15e60e32d38cc8"
+    hash: "0xe53ec313ec3cf39a6a5f8ffb756557ec009f0c5d8653e5f843a6f343b7c8323d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:07.087] INFO (block-builder): Polkadot Asset Hub building #24,381,865
+[22:46:00.326] INFO (block-builder): Polkadot Asset Hub building #24,381,865
     app: "chopsticks"
     number: 24381865
     extrinsics: []
     umpCount: 0
-[15:14:09.839] INFO (block-builder): Polkadot Asset Hub new head #24,381,865
+[22:46:03.192] INFO (block-builder): Polkadot Asset Hub new head #24,381,865
     app: "chopsticks"
     number: 24381865
-    hash: "0xc5e63e1fbde239f9e52fece707c6acc25f12be834ebda3e27e02f8ff3810e4c5"
+    hash: "0xe717cacddb3195379aea7148d5d9b5f9bcc310729ba57b55d8c23fe0176c9be8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:10.073] INFO (block-builder): Polkadot Asset Hub building #24,381,866
+[22:46:03.328] INFO (block-builder): Polkadot Asset Hub building #24,381,866
     app: "chopsticks"
     number: 24381866
     extrinsics: []
     umpCount: 0
-[15:14:12.970] INFO (block-builder): Polkadot Asset Hub new head #24,381,866
+[22:46:05.881] INFO (block-builder): Polkadot Asset Hub new head #24,381,866
     app: "chopsticks"
     number: 24381866
-    hash: "0xdfc070d2fa337591856cd4f6d05d9069e066ea4a81f4112d7f3003fa22ec89a5"
+    hash: "0x7ba59caecbcee45b80dd2d6e1ed3814c1434ccb1e31efb6500d92df8a0c16d3b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:13.164] INFO (block-builder): Polkadot Asset Hub building #24,381,867
+[22:46:06.011] INFO (block-builder): Polkadot Asset Hub building #24,381,867
     app: "chopsticks"
     number: 24381867
     extrinsics: []
     umpCount: 0
-[15:14:15.828] INFO (block-builder): Polkadot Asset Hub new head #24,381,867
+[22:46:08.512] INFO (block-builder): Polkadot Asset Hub new head #24,381,867
     app: "chopsticks"
     number: 24381867
-    hash: "0xfa8b61b6597b5c0e280bbaa74b9bc900f0a6f67ccc616e4e8de269dfe6a250b5"
+    hash: "0xe2527a4f130f5f3536d1389f6abfe5ec34dcdde0558abc6d9a1782b5cb0a6660"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:16.028] INFO (block-builder): Polkadot Asset Hub building #24,381,868
+[22:46:08.619] INFO (block-builder): Polkadot Asset Hub building #24,381,868
     app: "chopsticks"
     number: 24381868
     extrinsics: []
     umpCount: 0
-[15:14:18.685] INFO (block-builder): Polkadot Asset Hub new head #24,381,868
+[22:46:11.220] INFO (block-builder): Polkadot Asset Hub new head #24,381,868
     app: "chopsticks"
     number: 24381868
-    hash: "0xd315444038c7a52d4424bef8c27e31fafe40896c254b28549dce9f879f490186"
+    hash: "0xf17c96dabce51286603b996474005b9c37fcf22540e3a8af9e00c93a85546417"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:18.876] INFO (block-builder): Polkadot Asset Hub building #24,381,869
+[22:46:11.367] INFO (block-builder): Polkadot Asset Hub building #24,381,869
     app: "chopsticks"
     number: 24381869
     extrinsics: []
     umpCount: 0
-[15:14:21.774] INFO (block-builder): Polkadot Asset Hub new head #24,381,869
+[22:46:13.947] INFO (block-builder): Polkadot Asset Hub new head #24,381,869
     app: "chopsticks"
     number: 24381869
-    hash: "0xa0e069026d2f5b11da71cacdc2ce2ffcc5cc2378702bb76789a1c11ae49ca62e"
+    hash: "0x15898292e5834ef95b57c5b96b28131777413342bbfacb7f897a4ebf7f12e6bb"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:21.954] INFO (block-builder): Polkadot Asset Hub building #24,381,870
+[22:46:14.130] INFO (block-builder): Polkadot Asset Hub building #24,381,870
     app: "chopsticks"
     number: 24381870
     extrinsics: []
     umpCount: 0
-[15:14:24.617] INFO (block-builder): Polkadot Asset Hub new head #24,381,870
+[22:46:16.586] INFO (block-builder): Polkadot Asset Hub new head #24,381,870
     app: "chopsticks"
     number: 24381870
-    hash: "0xd4c2916d6f7ffc34f6462c98eb8e32c33683fcc2dcf3bd000ba49836f792e6f5"
+    hash: "0xc315d398ef24ceb4ace61c8de5251b31ee7a6ab33b87e11debf530cd87e88795"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:24.817] INFO (block-builder): Polkadot Asset Hub building #24,381,871
+[22:46:16.701] INFO (block-builder): Polkadot Asset Hub building #24,381,871
     app: "chopsticks"
     number: 24381871
     extrinsics: []
     umpCount: 0
-[15:14:27.675] INFO (block-builder): Polkadot Asset Hub new head #24,381,871
+[22:46:19.083] INFO (block-builder): Polkadot Asset Hub new head #24,381,871
     app: "chopsticks"
     number: 24381871
-    hash: "0x5e254c0d2101772da176a6069d2f71a741e806524beacaf263ddef083d6f3dad"
+    hash: "0x589254a1a8caa150aea0ccb3812cf0a8c21b8f83faeec9294712d38f766ebf1d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:27.894] INFO (block-builder): Polkadot Asset Hub building #24,381,872
+[22:46:19.221] INFO (block-builder): Polkadot Asset Hub building #24,381,872
     app: "chopsticks"
     number: 24381872
     extrinsics: []
     umpCount: 0
-[15:14:30.595] INFO (block-builder): Polkadot Asset Hub new head #24,381,872
+[22:46:21.592] INFO (block-builder): Polkadot Asset Hub new head #24,381,872
     app: "chopsticks"
     number: 24381872
-    hash: "0x962fe2a4605253b04923217a0cf7035766bc6086d93cfae9a9678e42838d1196"
+    hash: "0x3165f1f51967cc71296989ad872cbadb8fd7b5280f849d47e41d1edfdb43b1af"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:30.761] INFO (block-builder): Polkadot Asset Hub building #24,381,873
+[22:46:21.697] INFO (block-builder): Polkadot Asset Hub building #24,381,873
     app: "chopsticks"
     number: 24381873
     extrinsics: []
     umpCount: 0
-[15:14:33.637] INFO (block-builder): Polkadot Asset Hub new head #24,381,873
+[22:46:24.011] INFO (block-builder): Polkadot Asset Hub new head #24,381,873
     app: "chopsticks"
     number: 24381873
-    hash: "0xa897c58539f19f1b1838e1c4fcd7e7e21d2a5e0355e089175e607fe714ae5b6b"
+    hash: "0x49fe98b1ea616bfef59ceb76f280d7a520e33a6698a35bd8c446ac431bc9c67b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:33.839] INFO (block-builder): Polkadot Asset Hub building #24,381,874
+[22:46:24.114] INFO (block-builder): Polkadot Asset Hub building #24,381,874
     app: "chopsticks"
     number: 24381874
     extrinsics: []
     umpCount: 0
-[15:14:36.549] INFO (block-builder): Polkadot Asset Hub new head #24,381,874
+[22:46:26.431] INFO (block-builder): Polkadot Asset Hub new head #24,381,874
     app: "chopsticks"
     number: 24381874
-    hash: "0x835f6b87b10092ee08e8ecf58854ac42b41570dd03933917e1e47e04092e852d"
+    hash: "0x82673131b6e12dcc2d2f19eb6e0ef20238d0dbf23e1caf216d44148bc04e89fe"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:36.753] INFO (block-builder): Polkadot Asset Hub building #24,381,875
+[22:46:26.538] INFO (block-builder): Polkadot Asset Hub building #24,381,875
     app: "chopsticks"
     number: 24381875
     extrinsics: []
     umpCount: 0
-[15:14:39.477] INFO (block-builder): Polkadot Asset Hub new head #24,381,875
+[22:46:29.093] INFO (block-builder): Polkadot Asset Hub new head #24,381,875
     app: "chopsticks"
     number: 24381875
-    hash: "0xa09ea9dfc6cb1caee5a4b5d7c8b2587c1525bfc19e592aeae2fa155d4400e506"
+    hash: "0x50c94fedf4e9fe4e716386371cd289623166acf9daf1f8866832b7259c3fd323"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:39.650] INFO (block-builder): Polkadot Asset Hub building #24,381,876
+[22:46:29.207] INFO (block-builder): Polkadot Asset Hub building #24,381,876
     app: "chopsticks"
     number: 24381876
     extrinsics: []
     umpCount: 0
-[15:14:42.641] INFO (block-builder): Polkadot Asset Hub new head #24,381,876
+[22:46:31.596] INFO (block-builder): Polkadot Asset Hub new head #24,381,876
     app: "chopsticks"
     number: 24381876
-    hash: "0x65bc4ebc3e926112213e029e0669ccf8844e57519408981af17975543d332ef7"
+    hash: "0x221f23cda624e944e8cf09153a17b8458572b7ad9ad081d4b62b599f125a572b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:43.146] INFO (block-builder): Polkadot Asset Hub building #24,381,877
+[22:46:31.715] INFO (block-builder): Polkadot Asset Hub building #24,381,877
     app: "chopsticks"
     number: 24381877
     extrinsics: []
     umpCount: 0
-[15:14:46.067] INFO (block-builder): Polkadot Asset Hub new head #24,381,877
+[22:46:34.265] INFO (block-builder): Polkadot Asset Hub new head #24,381,877
     app: "chopsticks"
     number: 24381877
-    hash: "0xaeb474ca30f7fa15886d919b68a6cb761160a79379d1197f0a86d9eb8fd80f6b"
+    hash: "0xba2945ebd2c53ff6c5a2a2f201fc1f99bc85aeb0a5456ef986aeb5bbe7996c06"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:46.274] INFO (block-builder): Polkadot Asset Hub building #24,381,878
+[22:46:34.372] INFO (block-builder): Polkadot Asset Hub building #24,381,878
     app: "chopsticks"
     number: 24381878
     extrinsics: []
     umpCount: 0
-[15:14:49.076] INFO (block-builder): Polkadot Asset Hub new head #24,381,878
+[22:46:36.656] INFO (block-builder): Polkadot Asset Hub new head #24,381,878
     app: "chopsticks"
     number: 24381878
-    hash: "0xc76b611fc4f494e7234e1bbcfd5a69847189e0150dee8c407a3121482b99a76b"
+    hash: "0x2cc1ab735228084c5f77f6be792e4b72a6ca8b7f537bb6ec2905a3d8e4e38bc3"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:49.256] INFO (block-builder): Polkadot Asset Hub building #24,381,879
+[22:46:36.752] INFO (block-builder): Polkadot Asset Hub building #24,381,879
     app: "chopsticks"
     number: 24381879
     extrinsics: []
     umpCount: 0
-[15:14:52.448] INFO (block-builder): Polkadot Asset Hub new head #24,381,879
+[22:46:39.129] INFO (block-builder): Polkadot Asset Hub new head #24,381,879
     app: "chopsticks"
     number: 24381879
-    hash: "0x787716f7deb3725edd70ab464a7b99a957ad10d4bc648bc8aa7a44503bce173c"
+    hash: "0x44cee13fa0b1b3ad4780e93cccbea7482350d7b29112633b7fb42bcbb4e306c1"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:52.738] INFO (block-builder): Polkadot Asset Hub building #24,381,880
+[22:46:39.226] INFO (block-builder): Polkadot Asset Hub building #24,381,880
     app: "chopsticks"
     number: 24381880
     extrinsics: []
     umpCount: 0
-[15:14:55.568] INFO (block-builder): Polkadot Asset Hub new head #24,381,880
+[22:46:41.514] INFO (block-builder): Polkadot Asset Hub new head #24,381,880
     app: "chopsticks"
     number: 24381880
-    hash: "0x72c6201565a0f45c32cd7ae5ea5f36f5bc662c5398e10185e96352808813225c"
+    hash: "0xb2debc01471e86597592d8df782b73ea1c8f37c398d79b441e7fb7a50d1ece73"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:55.768] INFO (block-builder): Polkadot Asset Hub building #24,381,881
+[22:46:41.618] INFO (block-builder): Polkadot Asset Hub building #24,381,881
     app: "chopsticks"
     number: 24381881
     extrinsics: []
     umpCount: 0
-[15:14:58.616] INFO (block-builder): Polkadot Asset Hub new head #24,381,881
+[22:46:44.046] INFO (block-builder): Polkadot Asset Hub new head #24,381,881
     app: "chopsticks"
     number: 24381881
-    hash: "0xb083fba1cc7cd8c3722d2350437f79b58c60adc3b93813a4530ebaa408ffb3a8"
+    hash: "0x9bbbf3db6dc08b2dfb34785a778733ab28f0c7f290b4253c819dbc7a84be679f"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:14:58.798] INFO (block-builder): Polkadot Asset Hub building #24,381,882
+[22:46:44.142] INFO (block-builder): Polkadot Asset Hub building #24,381,882
     app: "chopsticks"
     number: 24381882
     extrinsics: []
     umpCount: 0
-[15:15:01.775] INFO (block-builder): Polkadot Asset Hub new head #24,381,882
+[22:46:46.437] INFO (block-builder): Polkadot Asset Hub new head #24,381,882
     app: "chopsticks"
     number: 24381882
-    hash: "0x3bc77b071adea57ffc96788ec5fd68e05a262078770f4d21705c8d7ec514a8b3"
+    hash: "0xd02c3a902cba3706c69c1c2358550525052eb80aeff04543b19bda211586d64a"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:02.017] INFO (block-builder): Polkadot Asset Hub building #24,381,883
+[22:46:46.595] INFO (block-builder): Polkadot Asset Hub building #24,381,883
     app: "chopsticks"
     number: 24381883
     extrinsics: []
     umpCount: 0
-[15:15:05.613] INFO (block-builder): Polkadot Asset Hub new head #24,381,883
+[22:46:48.921] INFO (block-builder): Polkadot Asset Hub new head #24,381,883
     app: "chopsticks"
     number: 24381883
-    hash: "0x8c4116823a64b3f7eec30b2eb32eb518b323f6a9d0d94902f26bf74d935a2f18"
+    hash: "0x62629c858dd84689752411b53a422442a2a0992998658a379174a897bd10b867"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:05.831] INFO (block-builder): Polkadot Asset Hub building #24,381,884
+[22:46:49.020] INFO (block-builder): Polkadot Asset Hub building #24,381,884
     app: "chopsticks"
     number: 24381884
     extrinsics: []
     umpCount: 0
-[15:15:08.794] INFO (block-builder): Polkadot Asset Hub new head #24,381,884
+[22:46:51.368] INFO (block-builder): Polkadot Asset Hub new head #24,381,884
     app: "chopsticks"
     number: 24381884
-    hash: "0x7ef435625eed8840fcacdc8ca7d5ae0218679bb4494c14b456cdc267c46b916c"
+    hash: "0x10d2f3df9a407fa179175c844e8df1773940745ee8d033f862cad5a1cb72b850"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:09.041] INFO (block-builder): Polkadot Asset Hub building #24,381,885
+[22:46:51.482] INFO (block-builder): Polkadot Asset Hub building #24,381,885
     app: "chopsticks"
     number: 24381885
     extrinsics: []
     umpCount: 0
-[15:15:11.832] INFO (block-builder): Polkadot Asset Hub new head #24,381,885
+[22:46:53.930] INFO (block-builder): Polkadot Asset Hub new head #24,381,885
     app: "chopsticks"
     number: 24381885
-    hash: "0xe05d16728bf1009f6c44f57ea73b3b7d18195fda8195a821d00ce490349d66cc"
+    hash: "0xf4c0ca16a7f9cd1be78acdec80822e43345104b769d75213a698109a8b95adb5"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:12.058] INFO (block-builder): Polkadot Asset Hub building #24,381,886
+[22:46:54.051] INFO (block-builder): Polkadot Asset Hub building #24,381,886
     app: "chopsticks"
     number: 24381886
     extrinsics: []
     umpCount: 0
-[15:15:14.724] INFO (block-builder): Polkadot Asset Hub new head #24,381,886
+[22:46:56.432] INFO (block-builder): Polkadot Asset Hub new head #24,381,886
     app: "chopsticks"
     number: 24381886
-    hash: "0xb0e813b2f1bde32871b355fdae3238749eb9e6000b23e60c2a1585c25cadd540"
+    hash: "0xc289bc602368e2fef96bdc33d66ef304661fd0f3a7755084bc8cfff6bf99d992"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:14.933] INFO (block-builder): Polkadot Asset Hub building #24,381,887
+[22:46:56.527] INFO (block-builder): Polkadot Asset Hub building #24,381,887
     app: "chopsticks"
     number: 24381887
     extrinsics: []
     umpCount: 0
-[15:15:17.821] INFO (block-builder): Polkadot Asset Hub new head #24,381,887
+[22:46:59.075] INFO (block-builder): Polkadot Asset Hub new head #24,381,887
     app: "chopsticks"
     number: 24381887
-    hash: "0x560cfebc9e9a56496bf70c7b84a6172745b7d8a622b7c6e4c3be13bf5fb33a43"
+    hash: "0x701129b7f05007addd52d8bb456c16e76183cee388820c7d525f8dd74277f732"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:18.044] INFO (block-builder): Polkadot Asset Hub building #24,381,888
+[22:46:59.192] INFO (block-builder): Polkadot Asset Hub building #24,381,888
     app: "chopsticks"
     number: 24381888
     extrinsics: []
     umpCount: 0
-[15:15:21.154] INFO (block-builder): Polkadot Asset Hub new head #24,381,888
+[22:47:01.770] INFO (block-builder): Polkadot Asset Hub new head #24,381,888
     app: "chopsticks"
     number: 24381888
-    hash: "0xb5547e3391f61fdeada8815b2eb6aca4c9e79a6b3577f7ee61f4757bee18dae8"
+    hash: "0x360f2acb9fd97fb4e77dab9f10789db05de025b4e395e9256f1327d2201643b8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:21.347] INFO (block-builder): Polkadot Asset Hub building #24,381,889
+[22:47:01.926] INFO (block-builder): Polkadot Asset Hub building #24,381,889
     app: "chopsticks"
     number: 24381889
     extrinsics: []
     umpCount: 0
-[15:15:24.658] INFO (block-builder): Polkadot Asset Hub new head #24,381,889
+[22:47:04.419] INFO (block-builder): Polkadot Asset Hub new head #24,381,889
     app: "chopsticks"
     number: 24381889
-    hash: "0x998cbca6ef7ca0bc430c9608e1a00e797e0caa49e72f40fbb941076f5ebb5d72"
+    hash: "0x91bd2559b1801e75021e51c1b82c0c05416c5108d1348f5db028ef59ee93bfe6"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:24.915] INFO (block-builder): Polkadot Asset Hub building #24,381,890
+[22:47:04.514] INFO (block-builder): Polkadot Asset Hub building #24,381,890
     app: "chopsticks"
     number: 24381890
     extrinsics: []
     umpCount: 0
-[15:15:27.975] INFO (block-builder): Polkadot Asset Hub new head #24,381,890
+[22:47:06.856] INFO (block-builder): Polkadot Asset Hub new head #24,381,890
     app: "chopsticks"
     number: 24381890
-    hash: "0xd70a08b397969203e9dff1c8ca87d34fcd383858970d74208c7d2434348c6319"
+    hash: "0x855d6d1b63e72fe9fd81e63410f976267564f851e8bc144292e2067b04e915ce"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:28.285] INFO (block-builder): Polkadot Asset Hub building #24,381,891
+[22:47:06.953] INFO (block-builder): Polkadot Asset Hub building #24,381,891
     app: "chopsticks"
     number: 24381891
     extrinsics: []
     umpCount: 0
-[15:15:31.602] INFO (block-builder): Polkadot Asset Hub new head #24,381,891
+[22:47:09.325] INFO (block-builder): Polkadot Asset Hub new head #24,381,891
     app: "chopsticks"
     number: 24381891
-    hash: "0x6e12bef473ef0e508ca624a038bcfe590666a51b7f1343843a15c241d2301d34"
+    hash: "0x363ad335e94ffafc61c45ad1aaf34e3cc02c3799deec6833dfa01349dd23d45e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:31.773] INFO (block-builder): Polkadot Asset Hub building #24,381,892
+[22:47:09.427] INFO (block-builder): Polkadot Asset Hub building #24,381,892
     app: "chopsticks"
     number: 24381892
     extrinsics: []
     umpCount: 0
-[15:15:35.274] INFO (block-builder): Polkadot Asset Hub new head #24,381,892
+[22:47:11.761] INFO (block-builder): Polkadot Asset Hub new head #24,381,892
     app: "chopsticks"
     number: 24381892
-    hash: "0xc4a6e9bbe780de647c9bdbd8d533d2941adf7d6fbf442fcceeec1f76253f7bfc"
+    hash: "0xaffe8ffc0e9a0474eb10bf37447b4d7ff7822da4e98aa512bdd1da402bcb3ba0"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:35.603] INFO (block-builder): Polkadot Asset Hub building #24,381,893
+[22:47:11.871] INFO (block-builder): Polkadot Asset Hub building #24,381,893
     app: "chopsticks"
     number: 24381893
     extrinsics: []
     umpCount: 0
-[15:15:38.895] INFO (block-builder): Polkadot Asset Hub new head #24,381,893
+[22:47:14.278] INFO (block-builder): Polkadot Asset Hub new head #24,381,893
     app: "chopsticks"
     number: 24381893
-    hash: "0xf5a7ad09bbdbb6565d4d88556eb930918226fb89089a08e81fb76d5d00c54050"
+    hash: "0xeb839b2a79e4c36626632ac036c63be2e4178cf7a5251270d289aa23179db1e6"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:39.112] INFO (block-builder): Polkadot Asset Hub building #24,381,894
+[22:47:14.379] INFO (block-builder): Polkadot Asset Hub building #24,381,894
     app: "chopsticks"
     number: 24381894
     extrinsics: []
     umpCount: 0
-[15:15:42.466] INFO (block-builder): Polkadot Asset Hub new head #24,381,894
+[22:47:16.780] INFO (block-builder): Polkadot Asset Hub new head #24,381,894
     app: "chopsticks"
     number: 24381894
-    hash: "0x4147d4ded08c94c9e2df85e4a2f232f178260f2bddb48f9a44a8800f8210cdbb"
+    hash: "0x4c9e2d52cbea8db3648580b8343adc2bd8372f748a4491734f08141f52bde677"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:42.803] INFO (block-builder): Polkadot Asset Hub building #24,381,895
+[22:47:16.883] INFO (block-builder): Polkadot Asset Hub building #24,381,895
     app: "chopsticks"
     number: 24381895
     extrinsics: []
     umpCount: 0
-[15:15:45.849] INFO (block-builder): Polkadot Asset Hub new head #24,381,895
+[22:47:19.372] INFO (block-builder): Polkadot Asset Hub new head #24,381,895
     app: "chopsticks"
     number: 24381895
-    hash: "0xa2d79597266eb54e5f876fd925ab10cd846801463beff9ac6afd37b31e39c906"
+    hash: "0x3c62150cd510537ea3ec1d705bc74324563146b9d6c7e6e9ced8a0818d67de45"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:46.018] INFO (block-builder): Polkadot Asset Hub building #24,381,896
+[22:47:19.469] INFO (block-builder): Polkadot Asset Hub building #24,381,896
     app: "chopsticks"
     number: 24381896
     extrinsics: []
     umpCount: 0
-[15:15:49.059] INFO (block-builder): Polkadot Asset Hub new head #24,381,896
+[22:47:21.962] INFO (block-builder): Polkadot Asset Hub new head #24,381,896
     app: "chopsticks"
     number: 24381896
-    hash: "0x7463ccb866536579cfd3d154d0ce7eac81d05e686a2dd7a561c09e9877d1af12"
+    hash: "0xaff909156ac3439425395812bc8cf55c858011aec1fd22223b37bf3df2d2b235"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:49.255] INFO (block-builder): Polkadot Asset Hub building #24,381,897
+[22:47:22.072] INFO (block-builder): Polkadot Asset Hub building #24,381,897
     app: "chopsticks"
     number: 24381897
     extrinsics: []
     umpCount: 0
-[15:15:52.364] INFO (block-builder): Polkadot Asset Hub new head #24,381,897
+[22:47:24.515] INFO (block-builder): Polkadot Asset Hub new head #24,381,897
     app: "chopsticks"
     number: 24381897
-    hash: "0x0d8a1ae2b3e13c0ee2d96421ce1e2d93ab4f97c83fc3b91ccadaeae36acd54fe"
+    hash: "0xeb0cbeceb5508ec5e2f3e61a457f8ccf85e73c92c1c21e6f82f19dce8b7624b6"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:52.581] INFO (block-builder): Polkadot Asset Hub building #24,381,898
+[22:47:24.621] INFO (block-builder): Polkadot Asset Hub building #24,381,898
     app: "chopsticks"
     number: 24381898
     extrinsics: []
     umpCount: 0
-[15:15:55.517] INFO (block-builder): Polkadot Asset Hub new head #24,381,898
+[22:47:26.988] INFO (block-builder): Polkadot Asset Hub new head #24,381,898
     app: "chopsticks"
     number: 24381898
-    hash: "0xd4c84d5d336c8e12e0aba4f85b7b104531719825dab01f15290d51f7ce59438e"
+    hash: "0x31cb70b3f7160bdcd9b1e10f8fd315046c173a623b621a6ba235d74730d0adda"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:55.687] INFO (block-builder): Polkadot Asset Hub building #24,381,899
+[22:47:27.098] INFO (block-builder): Polkadot Asset Hub building #24,381,899
     app: "chopsticks"
     number: 24381899
     extrinsics: []
     umpCount: 0
-[15:15:59.355] INFO (block-builder): Polkadot Asset Hub new head #24,381,899
+[22:47:29.459] INFO (block-builder): Polkadot Asset Hub new head #24,381,899
     app: "chopsticks"
     number: 24381899
-    hash: "0xa29859cd2d98edd476afb80332836f8ad1ce970d9ff40a041ef742dd2d3538ab"
+    hash: "0x51cea0ad145a8e4a8e41fc7fa36cc1beeb56e06b126dd3034d769ffdfa579085"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:15:59.677] INFO (block-builder): Polkadot Asset Hub building #24,381,900
+[22:47:29.562] INFO (block-builder): Polkadot Asset Hub building #24,381,900
     app: "chopsticks"
     number: 24381900
     extrinsics: []
     umpCount: 0
-[15:16:03.632] INFO (block-builder): Polkadot Asset Hub new head #24,381,900
+[22:47:32.067] INFO (block-builder): Polkadot Asset Hub new head #24,381,900
     app: "chopsticks"
     number: 24381900
-    hash: "0xa9d268cc658c7fd7953256cd6fcbe5fe355e9af5146aff3f1f43f9c65abe70ab"
+    hash: "0x080fefc1ac3151a7127a53f7052336119f6d8eff418433a1510702f01809e36e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:03.879] INFO (block-builder): Polkadot Asset Hub building #24,381,901
+[22:47:32.170] INFO (block-builder): Polkadot Asset Hub building #24,381,901
     app: "chopsticks"
     number: 24381901
     extrinsics: []
     umpCount: 0
-[15:16:07.350] INFO (block-builder): Polkadot Asset Hub new head #24,381,901
+[22:47:34.437] INFO (block-builder): Polkadot Asset Hub new head #24,381,901
     app: "chopsticks"
     number: 24381901
-    hash: "0x3a11c0f806a7dbc3ace07b2725b43803dc863c131690618c1fedf1b783249d6c"
+    hash: "0x81873bfdcf03189678fea4216732530fa95546ff3021b7c64717d5f575e07603"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:07.577] INFO (block-builder): Polkadot Asset Hub building #24,381,902
+[22:47:34.572] INFO (block-builder): Polkadot Asset Hub building #24,381,902
     app: "chopsticks"
     number: 24381902
     extrinsics: []
     umpCount: 0
-[15:16:11.246] INFO (block-builder): Polkadot Asset Hub new head #24,381,902
+[22:47:36.919] INFO (block-builder): Polkadot Asset Hub new head #24,381,902
     app: "chopsticks"
     number: 24381902
-    hash: "0x39b5a6dad6e5e82b90e8626aa954d52ca97ed0aeb33c19c89b5d586ca9900626"
+    hash: "0x4cf3f73400a674389009442771d3d8d3066e631b250526641b0d6c4b1f89f5f7"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:12.531] INFO (block-builder): Polkadot Asset Hub building #24,381,903
+[22:47:37.023] INFO (block-builder): Polkadot Asset Hub building #24,381,903
     app: "chopsticks"
     number: 24381903
     extrinsics: []
     umpCount: 0
-[15:16:16.041] INFO (block-builder): Polkadot Asset Hub new head #24,381,903
+[22:47:39.422] INFO (block-builder): Polkadot Asset Hub new head #24,381,903
     app: "chopsticks"
     number: 24381903
-    hash: "0xd5dd1fcc89fbec5edcdacb861af4ac61046e6d37a76eee1b64729d57684008a8"
+    hash: "0xdc1c57d0357b64c97d447f9b6ce96b93872b6ece8491c6604e9b6c142c10796c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:16.305] INFO (block-builder): Polkadot Asset Hub building #24,381,904
+[22:47:39.522] INFO (block-builder): Polkadot Asset Hub building #24,381,904
     app: "chopsticks"
     number: 24381904
     extrinsics: []
     umpCount: 0
-[15:16:19.314] INFO (block-builder): Polkadot Asset Hub new head #24,381,904
+[22:47:41.851] INFO (block-builder): Polkadot Asset Hub new head #24,381,904
     app: "chopsticks"
     number: 24381904
-    hash: "0x46b9b6816a1cbd8fe2cf1dd7f70467894661e27b66fbebe1fa1aa73d2d03e46a"
+    hash: "0x37bd5073c66ef6d0b11d898506fc898e6d9847cfd03eb1f12031cdd063eae370"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:19.555] INFO (block-builder): Polkadot Asset Hub building #24,381,905
+[22:47:41.945] INFO (block-builder): Polkadot Asset Hub building #24,381,905
     app: "chopsticks"
     number: 24381905
     extrinsics: []
     umpCount: 0
-[15:16:22.926] INFO (block-builder): Polkadot Asset Hub new head #24,381,905
+[22:47:44.262] INFO (block-builder): Polkadot Asset Hub new head #24,381,905
     app: "chopsticks"
     number: 24381905
-    hash: "0xda0f9b640e0bbcf64d5cfeedd8f3216e0ed099531a94f10a0c341adf28a30ede"
+    hash: "0x3cf87e65b66b2f01645c445a593554bd17541de186cd7a23e245a4792cbf301b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:23.118] INFO (block-builder): Polkadot Asset Hub building #24,381,906
+[22:47:44.360] INFO (block-builder): Polkadot Asset Hub building #24,381,906
     app: "chopsticks"
     number: 24381906
     extrinsics: []
     umpCount: 0
-[15:16:26.529] INFO (block-builder): Polkadot Asset Hub new head #24,381,906
+[22:47:46.655] INFO (block-builder): Polkadot Asset Hub new head #24,381,906
     app: "chopsticks"
     number: 24381906
-    hash: "0xa209852ebd5cf63f02ec197fb37b1693b450afa592fad1684be93d417ca7a986"
+    hash: "0x6193afbacd0f29d723b7dd49b0b3cf0cb74e6e3f885ea72aeb43bea48875fd69"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:26.717] INFO (block-builder): Polkadot Asset Hub building #24,381,907
+[22:47:46.767] INFO (block-builder): Polkadot Asset Hub building #24,381,907
     app: "chopsticks"
     number: 24381907
     extrinsics: []
     umpCount: 0
-[15:16:29.770] INFO (block-builder): Polkadot Asset Hub new head #24,381,907
+[22:47:49.135] INFO (block-builder): Polkadot Asset Hub new head #24,381,907
     app: "chopsticks"
     number: 24381907
-    hash: "0x4e15cf39b184d3dd6df9e8c715c10df9991dd0b8776d2410d0900b56faa1a223"
+    hash: "0x68db1a62c5eab4a2c5f1c650aa2a0dbb3df1019d1a7bc359212d485422493f4e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:29.969] INFO (block-builder): Polkadot Asset Hub building #24,381,908
+[22:47:49.234] INFO (block-builder): Polkadot Asset Hub building #24,381,908
     app: "chopsticks"
     number: 24381908
     extrinsics: []
     umpCount: 0
-[15:16:33.457] INFO (block-builder): Polkadot Asset Hub new head #24,381,908
+[22:47:51.624] INFO (block-builder): Polkadot Asset Hub new head #24,381,908
     app: "chopsticks"
     number: 24381908
-    hash: "0x002450490093d9302c79e1c24d2f387991da941f3b3a51446d2166c2ab787001"
+    hash: "0xfd0eda3bce4c2690b2fb6c445097854d4f2127f6cff41993dab6d60d124c8919"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:33.738] INFO (block-builder): Polkadot Asset Hub building #24,381,909
+[22:47:51.719] INFO (block-builder): Polkadot Asset Hub building #24,381,909
     app: "chopsticks"
     number: 24381909
     extrinsics: []
     umpCount: 0
-[15:16:36.588] INFO (block-builder): Polkadot Asset Hub new head #24,381,909
+[22:47:54.067] INFO (block-builder): Polkadot Asset Hub new head #24,381,909
     app: "chopsticks"
     number: 24381909
-    hash: "0x8275251cc07de89d8b2c1d009cfcd5fd72061f3567647ea37fc90592c4a9d1af"
+    hash: "0x4c016f5776a41821a73e17a9ad33abbb24172129d4449ef43b70c73cbc51926e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:36.776] INFO (block-builder): Polkadot Asset Hub building #24,381,910
+[22:47:54.163] INFO (block-builder): Polkadot Asset Hub building #24,381,910
     app: "chopsticks"
     number: 24381910
     extrinsics: []
     umpCount: 0
-[15:16:39.841] INFO (block-builder): Polkadot Asset Hub new head #24,381,910
+[22:47:56.570] INFO (block-builder): Polkadot Asset Hub new head #24,381,910
     app: "chopsticks"
     number: 24381910
-    hash: "0x2966d3095c0481d96eb8cc581cb2ad49c468e1f3cbf2a46135fe6ecb2ff00527"
+    hash: "0x7c8d99fdc6104f29c825fe7a986d8e300cd8a45532189d72aa2570d067f98d6d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:40.028] INFO (block-builder): Polkadot Asset Hub building #24,381,911
+[22:47:56.679] INFO (block-builder): Polkadot Asset Hub building #24,381,911
     app: "chopsticks"
     number: 24381911
     extrinsics: []
     umpCount: 0
-[15:16:43.840] INFO (block-builder): Polkadot Asset Hub new head #24,381,911
+[22:47:59.065] INFO (block-builder): Polkadot Asset Hub new head #24,381,911
     app: "chopsticks"
     number: 24381911
-    hash: "0x59cbe7c202e9ee8f53cbb40952a744cb16e13cc861236ada270f98d28e2f4af8"
+    hash: "0xebe2a443c6705c4cd86e4502037b240291d051b4e229f99752749a36f2c94b18"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:44.130] INFO (block-builder): Polkadot Asset Hub building #24,381,912
+[22:47:59.175] INFO (block-builder): Polkadot Asset Hub building #24,381,912
     app: "chopsticks"
     number: 24381912
     extrinsics: []
     umpCount: 0
-[15:16:47.050] INFO (block-builder): Polkadot Asset Hub new head #24,381,912
+[22:48:02.017] INFO (block-builder): Polkadot Asset Hub new head #24,381,912
     app: "chopsticks"
     number: 24381912
-    hash: "0xa40b62d246fc8b49e26f8b8c4e776d0278ff1e13f4b7bb3076f8dbfa4c8c11a1"
+    hash: "0xc0b17e220e8b402bff78b8e397a89b32b90e0bfed13595ba9493fb65f92311bd"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:47.264] INFO (block-builder): Polkadot Asset Hub building #24,381,913
+[22:48:02.150] INFO (block-builder): Polkadot Asset Hub building #24,381,913
     app: "chopsticks"
     number: 24381913
     extrinsics: []
     umpCount: 0
-[15:16:50.593] INFO (block-builder): Polkadot Asset Hub new head #24,381,913
+[22:48:04.703] INFO (block-builder): Polkadot Asset Hub new head #24,381,913
     app: "chopsticks"
     number: 24381913
-    hash: "0x169a719e76711050939ef55006f94216a53d70375b6725f9c06a427e1eb640de"
+    hash: "0xee2b5f1fd6a56f6432bff5f6c6b39337d776a891f0b7ad00f45ec5dc82ed6091"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:50.848] INFO (block-builder): Polkadot Asset Hub building #24,381,914
+[22:48:04.796] INFO (block-builder): Polkadot Asset Hub building #24,381,914
     app: "chopsticks"
     number: 24381914
     extrinsics: []
     umpCount: 0
-[15:16:54.135] INFO (block-builder): Polkadot Asset Hub new head #24,381,914
+[22:48:07.152] INFO (block-builder): Polkadot Asset Hub new head #24,381,914
     app: "chopsticks"
     number: 24381914
-    hash: "0x4f4b4d2a97a2d5dde30c3346568cfea1b1ff4f23350051b931f656dc9225a6b7"
+    hash: "0x0462d3d17705e056012cd667cd99f24806fbc9fc7896e5e1508eb216142466ee"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:54.461] INFO (block-builder): Polkadot Asset Hub building #24,381,915
+[22:48:07.246] INFO (block-builder): Polkadot Asset Hub building #24,381,915
     app: "chopsticks"
     number: 24381915
     extrinsics: []
     umpCount: 0
-[15:16:57.335] INFO (block-builder): Polkadot Asset Hub new head #24,381,915
+[22:48:09.608] INFO (block-builder): Polkadot Asset Hub new head #24,381,915
     app: "chopsticks"
     number: 24381915
-    hash: "0x2959722b732cad1c8fadd1b1e9782da8b7a9aa0c27119abf6df7b5b5f74c393d"
+    hash: "0x45bbce891a33ff2354782c42bedf7fe838080e07e170d81753702ecf359af5d4"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:16:57.507] INFO (block-builder): Polkadot Asset Hub building #24,381,916
+[22:48:09.705] INFO (block-builder): Polkadot Asset Hub building #24,381,916
     app: "chopsticks"
     number: 24381916
     extrinsics: []
     umpCount: 0
-[15:17:00.681] INFO (block-builder): Polkadot Asset Hub new head #24,381,916
+[22:48:12.003] INFO (block-builder): Polkadot Asset Hub new head #24,381,916
     app: "chopsticks"
     number: 24381916
-    hash: "0x8ce78487869a275b9fe07a55f485dd1811b10399aabc7109eb9a4e790e4cd76a"
+    hash: "0x6b86a7a6c106a7e353c8df153aba4bbde02e8e657f8248f0b16e2137080468a2"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:00.864] INFO (block-builder): Polkadot Asset Hub building #24,381,917
+[22:48:12.096] INFO (block-builder): Polkadot Asset Hub building #24,381,917
     app: "chopsticks"
     number: 24381917
     extrinsics: []
     umpCount: 0
-[15:17:04.749] INFO (block-builder): Polkadot Asset Hub new head #24,381,917
+[22:48:14.521] INFO (block-builder): Polkadot Asset Hub new head #24,381,917
     app: "chopsticks"
     number: 24381917
-    hash: "0xddc3ce2b8d09db46829aa0d6e7fa59c7f88ab813a85b2f1be5e4d21e22afcfea"
+    hash: "0x3c5dd4d2fba04504aadb3d4eea21ebbdcefb5073e34da5885bf777f1d9ab1ac8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:05.085] INFO (block-builder): Polkadot Asset Hub building #24,381,918
+[22:48:14.621] INFO (block-builder): Polkadot Asset Hub building #24,381,918
     app: "chopsticks"
     number: 24381918
     extrinsics: []
     umpCount: 0
-[15:17:08.502] INFO (block-builder): Polkadot Asset Hub new head #24,381,918
+[22:48:17.038] INFO (block-builder): Polkadot Asset Hub new head #24,381,918
     app: "chopsticks"
     number: 24381918
-    hash: "0xd44696cb35d2774f230874e76d9a037af9b854a40bbbcbb429cea440a43e912a"
+    hash: "0xf8044f76ebc9d173742ab08eb3fccfa539ad30e546a768af53b572a3ffa8f8b4"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:08.767] INFO (block-builder): Polkadot Asset Hub building #24,381,919
+[22:48:17.135] INFO (block-builder): Polkadot Asset Hub building #24,381,919
     app: "chopsticks"
     number: 24381919
     extrinsics: []
     umpCount: 0
-[15:17:12.280] INFO (block-builder): Polkadot Asset Hub new head #24,381,919
+[22:48:19.579] INFO (block-builder): Polkadot Asset Hub new head #24,381,919
     app: "chopsticks"
     number: 24381919
-    hash: "0x48ec6066714c4eb6e3bf1f680012de02ae4c74f6bab551077657bae08ef2a07a"
+    hash: "0x62963f5fd690b2ae3943a48be896c112832f5842b018803530cca6a291a63a21"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:12.468] INFO (block-builder): Polkadot Asset Hub building #24,381,920
+[22:48:19.690] INFO (block-builder): Polkadot Asset Hub building #24,381,920
     app: "chopsticks"
     number: 24381920
     extrinsics: []
     umpCount: 0
-[15:17:15.678] INFO (block-builder): Polkadot Asset Hub new head #24,381,920
+[22:48:22.069] INFO (block-builder): Polkadot Asset Hub new head #24,381,920
     app: "chopsticks"
     number: 24381920
-    hash: "0x1492a1d1d28b178b974d1eed9f2341ecf51f8e4afb438882652c129f89dab738"
+    hash: "0x9391189a3269df5b0d8882f46122a3da196a7dc25df29ae61983fdf99e68e15c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:15.842] INFO (block-builder): Polkadot Asset Hub building #24,381,921
+[22:48:22.173] INFO (block-builder): Polkadot Asset Hub building #24,381,921
     app: "chopsticks"
     number: 24381921
     extrinsics: []
     umpCount: 0
-[15:17:19.141] INFO (block-builder): Polkadot Asset Hub new head #24,381,921
+[22:48:24.756] INFO (block-builder): Polkadot Asset Hub new head #24,381,921
     app: "chopsticks"
     number: 24381921
-    hash: "0x11ccc0305610e20fdc61236dc1e02e94dec079146b0b9d33addb7fa6f2405167"
+    hash: "0x6d496527c29fbbf90732d2250898a9f7034a66ea97a3658a3c08a20fbbcdbe0a"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:19.403] INFO (block-builder): Polkadot Asset Hub building #24,381,922
+[22:48:24.900] INFO (block-builder): Polkadot Asset Hub building #24,381,922
     app: "chopsticks"
     number: 24381922
     extrinsics: []
     umpCount: 0
-[15:17:22.740] INFO (block-builder): Polkadot Asset Hub new head #24,381,922
+[22:48:27.297] INFO (block-builder): Polkadot Asset Hub new head #24,381,922
     app: "chopsticks"
     number: 24381922
-    hash: "0x2b4ee2f087f546d38cf922a7979dd409f06b7c905a5ce9107cd128269d834276"
+    hash: "0x6676257833930328c7d8a2c7b5a485d6ba6d196c438ec3dc6e3cd37441865b51"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:23.036] INFO (block-builder): Polkadot Asset Hub building #24,381,923
+[22:48:27.410] INFO (block-builder): Polkadot Asset Hub building #24,381,923
     app: "chopsticks"
     number: 24381923
     extrinsics: []
     umpCount: 0
-[15:17:26.125] INFO (block-builder): Polkadot Asset Hub new head #24,381,923
+[22:48:29.904] INFO (block-builder): Polkadot Asset Hub new head #24,381,923
     app: "chopsticks"
     number: 24381923
-    hash: "0x4e1f7cac51e2f11fb87deb0e9cc50142f4bdefe4b4c43f6b95127a78a42f7eef"
+    hash: "0x56f1a718f3a1fac4470051cc1f3f1bafe2cd5dfeb4ff62b26dc74e28d2423204"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:28.942] INFO (block-builder): Polkadot Asset Hub building #24,381,924
+[22:48:30.016] INFO (block-builder): Polkadot Asset Hub building #24,381,924
     app: "chopsticks"
     number: 24381924
     extrinsics: []
     umpCount: 0
-[15:17:32.134] INFO (block-builder): Polkadot Asset Hub new head #24,381,924
+[22:48:32.420] INFO (block-builder): Polkadot Asset Hub new head #24,381,924
     app: "chopsticks"
     number: 24381924
-    hash: "0xb540cefb48c412964f07b3d97d673f6d5b9b4d836e1f3de29ed294efaa469e2e"
+    hash: "0x6c279405a1b023812edb04d1715ed24b14d440ea2ebc1563a2cd3427bad129dc"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:32.322] INFO (block-builder): Polkadot Asset Hub building #24,381,925
+[22:48:32.529] INFO (block-builder): Polkadot Asset Hub building #24,381,925
     app: "chopsticks"
     number: 24381925
     extrinsics: []
     umpCount: 0
-[15:17:35.168] INFO (block-builder): Polkadot Asset Hub new head #24,381,925
+[22:48:34.844] INFO (block-builder): Polkadot Asset Hub new head #24,381,925
     app: "chopsticks"
     number: 24381925
-    hash: "0x5f70a7be7ee606460515dac006d264b4d9b80212b9fb144adc7c27b642019144"
+    hash: "0x6ad62fbc63a060b2731931dce0b25b1e85f807001316816399b811d9944e0eca"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:35.640] INFO (block-builder): Polkadot Asset Hub building #24,381,926
+[22:48:34.942] INFO (block-builder): Polkadot Asset Hub building #24,381,926
     app: "chopsticks"
     number: 24381926
     extrinsics: []
     umpCount: 0
-[15:17:38.515] INFO (block-builder): Polkadot Asset Hub new head #24,381,926
+[22:48:37.287] INFO (block-builder): Polkadot Asset Hub new head #24,381,926
     app: "chopsticks"
     number: 24381926
-    hash: "0xa360546e0e660bf8a4c52acedf9ebbe8e52cf539fb05f069776dc58651148add"
+    hash: "0x36ca8452ea3e9e87b0fe43b898b93eb6812d78a1843883c2ed7a81fdfa51c34b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:38.750] INFO (block-builder): Polkadot Asset Hub building #24,381,927
+[22:48:37.381] INFO (block-builder): Polkadot Asset Hub building #24,381,927
     app: "chopsticks"
     number: 24381927
     extrinsics: []
     umpCount: 0
-[15:17:41.828] INFO (block-builder): Polkadot Asset Hub new head #24,381,927
+[22:48:39.686] INFO (block-builder): Polkadot Asset Hub new head #24,381,927
     app: "chopsticks"
     number: 24381927
-    hash: "0x6afcc6554b502a39fffc4b7ad837426ab57237dee2e1166b2bc326c41c7c90d7"
+    hash: "0xf1221af71322d7902ef5f4c58961f644208979a2f840b99f48a0379c07a1a6f9"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:42.032] INFO (block-builder): Polkadot Asset Hub building #24,381,928
+[22:48:39.786] INFO (block-builder): Polkadot Asset Hub building #24,381,928
     app: "chopsticks"
     number: 24381928
     extrinsics: []
     umpCount: 0
-[15:17:44.995] INFO (block-builder): Polkadot Asset Hub new head #24,381,928
+[22:48:42.253] INFO (block-builder): Polkadot Asset Hub new head #24,381,928
     app: "chopsticks"
     number: 24381928
-    hash: "0xfe1b14d090667a77552bb04a64232ae1fd342a46694b63f1930cca425437ba5b"
+    hash: "0x3a4c2dbd26f256a2ef820900784e51ef64479d1bec588b028d2be2b3dde3273e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:45.172] INFO (block-builder): Polkadot Asset Hub building #24,381,929
+[22:48:42.356] INFO (block-builder): Polkadot Asset Hub building #24,381,929
     app: "chopsticks"
     number: 24381929
     extrinsics: []
     umpCount: 0
-[15:17:48.087] INFO (block-builder): Polkadot Asset Hub new head #24,381,929
+[22:48:44.786] INFO (block-builder): Polkadot Asset Hub new head #24,381,929
     app: "chopsticks"
     number: 24381929
-    hash: "0x3413da3c2c6288cf356a4bba6af9821b65c6ec841769560839565bb7e0d0b259"
+    hash: "0xa12c443adb7e2e085561b25b8fae45ba37130d0a5305d073b088bf9e5a7a16b4"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:48.473] INFO (block-builder): Polkadot Asset Hub building #24,381,930
+[22:48:44.890] INFO (block-builder): Polkadot Asset Hub building #24,381,930
     app: "chopsticks"
     number: 24381930
     extrinsics: []
     umpCount: 0
-[15:17:51.555] INFO (block-builder): Polkadot Asset Hub new head #24,381,930
+[22:48:47.310] INFO (block-builder): Polkadot Asset Hub new head #24,381,930
     app: "chopsticks"
     number: 24381930
-    hash: "0xdd418a10cad9e00fc7e92a0446e251e0a17d3021e4dc60c164f3dcac6390ab69"
+    hash: "0x12ff21f5a06ad447f32f3a7bf690b0fa059cd0c1e12e14a31f79b5550c0da49b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:51.869] INFO (block-builder): Polkadot Asset Hub building #24,381,931
+[22:48:47.445] INFO (block-builder): Polkadot Asset Hub building #24,381,931
     app: "chopsticks"
     number: 24381931
     extrinsics: []
     umpCount: 0
-[15:17:54.899] INFO (block-builder): Polkadot Asset Hub new head #24,381,931
+[22:48:49.770] INFO (block-builder): Polkadot Asset Hub new head #24,381,931
     app: "chopsticks"
     number: 24381931
-    hash: "0x38ab78a942c17cd05bfcba64e14106a5da96e9cbce0f5d3b94847bb40ed51970"
+    hash: "0xfb1c2ebdaeadbb2d07593006182a322bf6c9431f50deb5e27c975834a7125f77"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:55.156] INFO (block-builder): Polkadot Asset Hub building #24,381,932
+[22:48:49.867] INFO (block-builder): Polkadot Asset Hub building #24,381,932
     app: "chopsticks"
     number: 24381932
     extrinsics: []
     umpCount: 0
-[15:17:58.086] INFO (block-builder): Polkadot Asset Hub new head #24,381,932
+[22:48:52.319] INFO (block-builder): Polkadot Asset Hub new head #24,381,932
     app: "chopsticks"
     number: 24381932
-    hash: "0x4b85d7f4e1d3588242df4797ad7637b816afde0882370893f5f91154d4d3cca1"
+    hash: "0xb65c93d6ed99df97315dffb40ab1d44099a01399106e41b0144303809a46ec5e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:17:58.256] INFO (block-builder): Polkadot Asset Hub building #24,381,933
+[22:48:52.419] INFO (block-builder): Polkadot Asset Hub building #24,381,933
     app: "chopsticks"
     number: 24381933
     extrinsics: []
     umpCount: 0
-[15:18:01.364] INFO (block-builder): Polkadot Asset Hub new head #24,381,933
+[22:48:54.746] INFO (block-builder): Polkadot Asset Hub new head #24,381,933
     app: "chopsticks"
     number: 24381933
-    hash: "0xd99073f3c82bd46f5070fcb900b5e682142bf044f91aef1d5fd16c54dc7fd776"
+    hash: "0x77599b0ac3737b7c45e1b7b6e85c3bf2715de78c0f745d50142d1e2a0ec113bc"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:01.631] INFO (block-builder): Polkadot Asset Hub building #24,381,934
+[22:48:54.838] INFO (block-builder): Polkadot Asset Hub building #24,381,934
     app: "chopsticks"
     number: 24381934
     extrinsics: []
     umpCount: 0
-[15:18:05.185] INFO (block-builder): Polkadot Asset Hub new head #24,381,934
+[22:48:57.104] INFO (block-builder): Polkadot Asset Hub new head #24,381,934
     app: "chopsticks"
     number: 24381934
-    hash: "0x6d60ab55aab2d200eb0ee988a81d4daf9662aebf7823a3ca0402794dde7ea4c4"
+    hash: "0x95e9b145acf7cb58f30ce6d8650cbeb9fc78e324587e56f39cd68bfede9a8ba6"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:05.397] INFO (block-builder): Polkadot Asset Hub building #24,381,935
+[22:48:57.199] INFO (block-builder): Polkadot Asset Hub building #24,381,935
     app: "chopsticks"
     number: 24381935
     extrinsics: []
     umpCount: 0
-[15:18:08.640] INFO (block-builder): Polkadot Asset Hub new head #24,381,935
+[22:48:59.500] INFO (block-builder): Polkadot Asset Hub new head #24,381,935
     app: "chopsticks"
     number: 24381935
-    hash: "0x715c124748f3a3807ff5c2c6389653ae89cc92f6dbfd85b07d7c1e0fa88d3b5f"
+    hash: "0x6dd9087547b5bb8a0494e984649222e3fffa697f8b2c59658e4c8d6aba6d08e8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:08.814] INFO (block-builder): Polkadot Asset Hub building #24,381,936
+[22:48:59.596] INFO (block-builder): Polkadot Asset Hub building #24,381,936
     app: "chopsticks"
     number: 24381936
     extrinsics: []
     umpCount: 0
-[15:18:11.983] INFO (block-builder): Polkadot Asset Hub new head #24,381,936
+[22:49:02.158] INFO (block-builder): Polkadot Asset Hub new head #24,381,936
     app: "chopsticks"
     number: 24381936
-    hash: "0x8b72bf752c0884e0638604fb8723f828d84a2a77d7390b65c0eabc9d8b583b9f"
+    hash: "0x1d87c89b92acfda4e85d574ad6816e55995ef2087b84936d5361614feb8b4c56"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:12.172] INFO (block-builder): Polkadot Asset Hub building #24,381,937
+[22:49:02.277] INFO (block-builder): Polkadot Asset Hub building #24,381,937
     app: "chopsticks"
     number: 24381937
     extrinsics: []
     umpCount: 0
-[15:18:15.233] INFO (block-builder): Polkadot Asset Hub new head #24,381,937
+[22:49:04.982] INFO (block-builder): Polkadot Asset Hub new head #24,381,937
     app: "chopsticks"
     number: 24381937
-    hash: "0x1c0536504f5a9fade2699fbafc4a358da5cd4c6f2cbc7ecd39c4c5b103ea2c0a"
+    hash: "0xed57c9c84d72c07a071d442cae2b128fd9900b3fb23832b694544641abbce4c5"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:15.408] INFO (block-builder): Polkadot Asset Hub building #24,381,938
+[22:49:05.113] INFO (block-builder): Polkadot Asset Hub building #24,381,938
     app: "chopsticks"
     number: 24381938
     extrinsics: []
     umpCount: 0
-[15:18:18.250] INFO (block-builder): Polkadot Asset Hub new head #24,381,938
+[22:49:07.740] INFO (block-builder): Polkadot Asset Hub new head #24,381,938
     app: "chopsticks"
     number: 24381938
-    hash: "0xcb3efbbf46714895d583edc7e4a591b09513e3753f8c33b665a18311f1891ffa"
+    hash: "0xa4a37299cb7913fea94863ce805cef461dfc30754a9a47a7f4c441fd7a9fd5b6"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:18.416] INFO (block-builder): Polkadot Asset Hub building #24,381,939
+[22:49:07.841] INFO (block-builder): Polkadot Asset Hub building #24,381,939
     app: "chopsticks"
     number: 24381939
     extrinsics: []
     umpCount: 0
-[15:18:21.361] INFO (block-builder): Polkadot Asset Hub new head #24,381,939
+[22:49:10.497] INFO (block-builder): Polkadot Asset Hub new head #24,381,939
     app: "chopsticks"
     number: 24381939
-    hash: "0x66bc9a25a7333e3c9acc00a9b654c507ac6b5166c9daf5c5a8dc41bdfb0bebc4"
+    hash: "0xf77985fe419c76a7edb6e8ffcaa5854980b8b7536687ce7ffc9aed547347cf0e"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:21.568] INFO (block-builder): Polkadot Asset Hub building #24,381,940
+[22:49:10.623] INFO (block-builder): Polkadot Asset Hub building #24,381,940
     app: "chopsticks"
     number: 24381940
     extrinsics: []
     umpCount: 0
-[15:18:24.218] INFO (block-builder): Polkadot Asset Hub new head #24,381,940
+[22:49:12.997] INFO (block-builder): Polkadot Asset Hub new head #24,381,940
     app: "chopsticks"
     number: 24381940
-    hash: "0xe5bca2cfb907869d640f45d110ee78de6b5b359b0929c0305341a0027b955f06"
+    hash: "0x64d2842ecc5fa3275b3ed6654455c4254cf2a7ea33f6fe2ea9a748157c1ea95d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:24.402] INFO (block-builder): Polkadot Asset Hub building #24,381,941
+[22:49:13.101] INFO (block-builder): Polkadot Asset Hub building #24,381,941
     app: "chopsticks"
     number: 24381941
     extrinsics: []
     umpCount: 0
-[15:18:27.205] INFO (block-builder): Polkadot Asset Hub new head #24,381,941
+[22:49:15.445] INFO (block-builder): Polkadot Asset Hub new head #24,381,941
     app: "chopsticks"
     number: 24381941
-    hash: "0x459905a6b01f9aa145aa667b55825ff93aa86793131b1bc143b39794bff333f1"
+    hash: "0x76d84ff520cf47b39962340c738583d345f2c30167a49dc110460f940bebb442"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:27.380] INFO (block-builder): Polkadot Asset Hub building #24,381,942
+[22:49:15.550] INFO (block-builder): Polkadot Asset Hub building #24,381,942
     app: "chopsticks"
     number: 24381942
     extrinsics: []
     umpCount: 0
-[15:18:30.684] INFO (block-builder): Polkadot Asset Hub new head #24,381,942
+[22:49:17.908] INFO (block-builder): Polkadot Asset Hub new head #24,381,942
     app: "chopsticks"
     number: 24381942
-    hash: "0xbd1a3e7f93eacd35bbb66008ba3a527ebf3cf39d29c151519459130fa95ccc3e"
+    hash: "0x0ae862b76163ae2eb00fe3f9cc39de13724ee097a6721fa02202b529296007c1"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:30.878] INFO (block-builder): Polkadot Asset Hub building #24,381,943
+[22:49:18.011] INFO (block-builder): Polkadot Asset Hub building #24,381,943
     app: "chopsticks"
     number: 24381943
     extrinsics: []
     umpCount: 0
-[15:18:33.930] INFO (block-builder): Polkadot Asset Hub new head #24,381,943
+[22:49:20.359] INFO (block-builder): Polkadot Asset Hub new head #24,381,943
     app: "chopsticks"
     number: 24381943
-    hash: "0xb3dcc5d605566b202736905082fba94010a6f52ac911633d69e835ddbc2fe9c4"
+    hash: "0xf8c0274bd1d015daf56f4d58c960b742a2777f89a7aa931cec1450e820a463b8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:34.081] INFO (block-builder): Polkadot Asset Hub building #24,381,944
+[22:49:20.467] INFO (block-builder): Polkadot Asset Hub building #24,381,944
     app: "chopsticks"
     number: 24381944
     extrinsics: []
     umpCount: 0
-[15:18:37.286] INFO (block-builder): Polkadot Asset Hub new head #24,381,944
+[22:49:22.871] INFO (block-builder): Polkadot Asset Hub new head #24,381,944
     app: "chopsticks"
     number: 24381944
-    hash: "0xce371356d1243f83ff2157db84b18ddb963f5d9788c743bc0ef611e4fec522fd"
+    hash: "0xf583bcee4374086be160805c620724993aa8889a6707a5d941abda52fc0916f0"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:37.543] INFO (block-builder): Polkadot Asset Hub building #24,381,945
+[22:49:22.964] INFO (block-builder): Polkadot Asset Hub building #24,381,945
     app: "chopsticks"
     number: 24381945
     extrinsics: []
     umpCount: 0
-[15:18:40.767] INFO (block-builder): Polkadot Asset Hub new head #24,381,945
+[22:49:25.267] INFO (block-builder): Polkadot Asset Hub new head #24,381,945
     app: "chopsticks"
     number: 24381945
-    hash: "0x939b24337bdfc1925aa28cf1d3e6c58c1c57b1ca28b6d5f34b8242381040e34f"
+    hash: "0xa33a2d12f5ebeef0f0916108023714e113f406da2db4a319c38bff153f983c9f"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:40.992] INFO (block-builder): Polkadot Asset Hub building #24,381,946
+[22:49:25.374] INFO (block-builder): Polkadot Asset Hub building #24,381,946
     app: "chopsticks"
     number: 24381946
     extrinsics: []
     umpCount: 0
-[15:18:43.860] INFO (block-builder): Polkadot Asset Hub new head #24,381,946
+[22:49:27.808] INFO (block-builder): Polkadot Asset Hub new head #24,381,946
     app: "chopsticks"
     number: 24381946
-    hash: "0xc7284c13180304ba7391d219001f8a9aa315170b19f1cb66928ff7a020d800e4"
+    hash: "0xaf607730585b993b5ba92b2977d8c7511b44171882e5458a16959dd04393d05f"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:44.092] INFO (block-builder): Polkadot Asset Hub building #24,381,947
+[22:49:27.925] INFO (block-builder): Polkadot Asset Hub building #24,381,947
     app: "chopsticks"
     number: 24381947
     extrinsics: []
     umpCount: 0
-[15:18:47.316] INFO (block-builder): Polkadot Asset Hub new head #24,381,947
+[22:49:30.372] INFO (block-builder): Polkadot Asset Hub new head #24,381,947
     app: "chopsticks"
     number: 24381947
-    hash: "0x49de65abdf19e63db6c17d9f451cf0aa89ff4bbb6e380629f578955b91c90c87"
+    hash: "0xe9a4b79aeabea6e5c754241adbc24bce8eb20af60e51090923dcaf5b41b22622"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:47.496] INFO (block-builder): Polkadot Asset Hub building #24,381,948
+[22:49:30.500] INFO (block-builder): Polkadot Asset Hub building #24,381,948
     app: "chopsticks"
     number: 24381948
     extrinsics: []
     umpCount: 0
-[15:18:50.731] INFO (block-builder): Polkadot Asset Hub new head #24,381,948
+[22:49:32.956] INFO (block-builder): Polkadot Asset Hub new head #24,381,948
     app: "chopsticks"
     number: 24381948
-    hash: "0xff23b223e2b140cc0cd594d8215bee7389c536fea5bea221d6697da8980b1924"
+    hash: "0xea6a0adb31d79f11e5170714006ac966126143aca83787c02880500660378dc8"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:50.958] INFO (block-builder): Polkadot Asset Hub building #24,381,949
+[22:49:33.057] INFO (block-builder): Polkadot Asset Hub building #24,381,949
     app: "chopsticks"
     number: 24381949
     extrinsics: []
     umpCount: 0
-[15:18:54.172] INFO (block-builder): Polkadot Asset Hub new head #24,381,949
+[22:49:35.323] INFO (block-builder): Polkadot Asset Hub new head #24,381,949
     app: "chopsticks"
     number: 24381949
-    hash: "0xf55cc146a7217a5f6d2e89c7b54584a906465078f967d529e3b88eff68b07431"
+    hash: "0x7e776471e0e7ac8ea8023fdf43da339d2d67839e32e5afeffd8920bb0176182b"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:54.374] INFO (block-builder): Polkadot Asset Hub building #24,381,950
+[22:49:35.441] INFO (block-builder): Polkadot Asset Hub building #24,381,950
     app: "chopsticks"
     number: 24381950
     extrinsics: []
     umpCount: 0
-[15:18:57.303] INFO (block-builder): Polkadot Asset Hub new head #24,381,950
+[22:49:37.806] INFO (block-builder): Polkadot Asset Hub new head #24,381,950
     app: "chopsticks"
     number: 24381950
-    hash: "0x1a2815c5a0d386fc2bed034847f0789b97624731ecf53bf91a6979aae8a2f96b"
+    hash: "0x5d8480524ef5c6d04b5a1d2f6066b3b8ac0f0ee97e69e82168412723f3133d44"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:18:57.469] INFO (block-builder): Polkadot Asset Hub building #24,381,951
+[22:49:37.901] INFO (block-builder): Polkadot Asset Hub building #24,381,951
     app: "chopsticks"
     number: 24381951
     extrinsics: []
     umpCount: 0
-[15:19:00.419] INFO (block-builder): Polkadot Asset Hub new head #24,381,951
+[22:49:40.179] INFO (block-builder): Polkadot Asset Hub new head #24,381,951
     app: "chopsticks"
     number: 24381951
-    hash: "0xab2a83ebc8f3f2a35b88cb8e53162d95b53b238eab15e5d2c31f93ea74660f62"
+    hash: "0xb5e802e2848543b6cc06e19585751fd8e2b57ae0eb1711d6f767d92fd41254f9"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:00.664] INFO (block-builder): Polkadot Asset Hub building #24,381,952
+[22:49:40.282] INFO (block-builder): Polkadot Asset Hub building #24,381,952
     app: "chopsticks"
     number: 24381952
     extrinsics: []
     umpCount: 0
-[15:19:04.387] INFO (block-builder): Polkadot Asset Hub new head #24,381,952
+[22:49:42.659] INFO (block-builder): Polkadot Asset Hub new head #24,381,952
     app: "chopsticks"
     number: 24381952
-    hash: "0x3fad08f1a756e56fe108b70f513ab9d5b4f04429c2ca3f12ddffb75d2ae8fc6c"
+    hash: "0xdc7d2335264fab3a54c875e25975a7f01814443d0fbb259453319eca96ea4e20"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:04.696] INFO (block-builder): Polkadot Asset Hub building #24,381,953
+[22:49:42.773] INFO (block-builder): Polkadot Asset Hub building #24,381,953
     app: "chopsticks"
     number: 24381953
     extrinsics: []
     umpCount: 0
-2026-12-14T15:19:08.158Z deferred at enactment {"block":24381953,"now":34301480,"expire_at":34704680,"dispatch_deferred":true,"whitelisted_call_dispatched":false,"scheduled":[],"xcm_sent":false,"sibling_free_before":"76099526270141","sibling_free_after":"76099526270141"}
-[15:19:07.980] INFO (block-builder): Polkadot Asset Hub new head #24,381,953
+2026-12-15T22:49:45.242Z deferred at enactment {"block":24381953,"now":34301480,"expire_at":34704680,"dispatch_deferred":true,"whitelisted_call_dispatched":false,"scheduled":[],"xcm_sent":false,"sibling_free_before":"76099526270141","sibling_free_after":"76099526270141"}
+[22:49:45.142] INFO (block-builder): Polkadot Asset Hub new head #24,381,953
     app: "chopsticks"
     number: 24381953
-    hash: "0xf834f6620df5f435431513fc82157b104256e5b6f9fb7d52cde9468bac9d2320"
+    hash: "0x2d142a34239b5dde0215cb2fe314b84d40dc15cfabc1aa84f2e16113cf5d1937"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:09.059] INFO (block-builder): Polkadot Asset Hub building #24,381,954
+[22:49:45.801] INFO (block-builder): Polkadot Asset Hub building #24,381,954
     app: "chopsticks"
     number: 24381954
     extrinsics: [
-      "0x5d02840085af20c7f49a8345f20ff858…25913c19cf000003e6f69c67eab21300"
+      "0x5d02840085af20c7f49a8345f20ff858…8a13fb22cf0000031610a8460a2e0700"
     ]
     umpCount: 0
-2026-12-14T15:19:13.943Z relayer before whitelisting {"block":24381954,"ok":false,"error":"Whitelist.CallIsNotWhitelisted","entry_kept":true,"sibling_free_after":"76099526270141"}
-[15:19:13.576] INFO (block-builder): Polkadot Asset Hub new head #24,381,954
+2026-12-15T22:49:48.884Z relayer before whitelisting {"block":24381954,"ok":false,"error":"Whitelist.CallIsNotWhitelisted","entry_kept":true,"sibling_free_after":"76099526270141"}
+[22:49:48.745] INFO (block-builder): Polkadot Asset Hub new head #24,381,954
     app: "chopsticks"
     number: 24381954
-    hash: "0x6603906fbeb8267ff6d075ffd4604944744ecd7f44c5fb16feaabe9706ccffaa"
+    hash: "0x64b349b9891cee8e140cfbda0e5c565df657672bd81cbddf974f015876e31401"
     extrinsics: [
-      "0x5d02840085af20c7f49a8345f20ff858…25913c19cf000003e6f69c67eab21300"
+      "0x5d02840085af20c7f49a8345f20ff858…8a13fb22cf0000031610a8460a2e0700"
     ]
     pendingExtrinsics: []
     ump: {}
-[15:19:13.957] INFO (block-builder): Polkadot Asset Hub building #24,381,955
+[22:49:48.893] INFO (block-builder): Polkadot Asset Hub building #24,381,955
     app: "chopsticks"
     number: 24381955
     extrinsics: []
     umpCount: 0
-[15:19:17.133] INFO (block-builder): Polkadot Asset Hub new head #24,381,955
+[22:49:51.350] INFO (block-builder): Polkadot Asset Hub new head #24,381,955
     app: "chopsticks"
     number: 24381955
-    hash: "0x741f611754867ab787911a70d5752bd0a561690d47104aa029ee3934b72ce98c"
+    hash: "0xf046eb382cf923e653bb52555a012b69cdfb63eceab76a08df3c29b6094a747c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:17.312] INFO (block-builder): Polkadot Asset Hub building #24,381,956
+[22:49:51.451] INFO (block-builder): Polkadot Asset Hub building #24,381,956
     app: "chopsticks"
     number: 24381956
     extrinsics: []
     umpCount: 0
-[15:19:20.408] INFO (block-builder): Polkadot Asset Hub new head #24,381,956
+2026-12-15T22:49:53.965Z whitelisted {"block":24381956,"now":34301483,"dispatched":[[34301483,0],null,{"ok":null}],"error":null,"call_whitelisted":true,"stored":true}
+[22:49:53.852] INFO (block-builder): Polkadot Asset Hub new head #24,381,956
     app: "chopsticks"
     number: 24381956
-    hash: "0x209952d8f936bbb24b535bbd155eb831766b27cc4badfb3ecd8ff7c58edd4755"
+    hash: "0xfa3d5602bc5394d7dbb802e6f0015b17558c430d9a9162437b65ebf6e44e6627"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-2026-12-14T15:19:20.595Z whitelisted {"block":24381956,"now":34301483,"dispatched":[[34301483,0],null,{"ok":null}],"error":null,"call_whitelisted":true,"stored":true}
-[15:19:21.289] INFO (block-builder): Polkadot Asset Hub building #24,381,957
+[22:49:54.580] INFO (block-builder): Polkadot Asset Hub building #24,381,957
     app: "chopsticks"
     number: 24381957
     extrinsics: [
-      "0x5d02840085af20c7f49a8345f20ff858…25913c19cf000003e6f69c67eab21300"
+      "0x5d02840085af20c7f49a8345f20ff858…8a13fb22cf0000031610a8460a2e0700"
     ]
     umpCount: 0
-2026-12-14T15:19:25.410Z relayed {"block":24381957,"now":34301484,"relay_number":34301485,"relayer":"0x85af20c7f49a8345f20ff85839a5273ddccdc771de70531aeaf65fe95776d167","fee":"0","dispatched":[{"hash":"0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c","result":{"ok":{"actualWeight":{"refTime":869170035,"proofSize"
-2026-12-14T15:19:25.410Z enacted {"block":24381953,"now":34301480,"dispatch_block":24381957,"dispatch_when":34301485,"parts":[[34301487,0],[34301488,0],[34301498,0]],"events":[["Whitelist.DispatchDeferred",null],["Scheduler.Dispatched",null]]}
-[15:19:24.905] INFO (block-builder): Polkadot Asset Hub new head #24,381,957
+2026-12-15T22:49:57.980Z relayed {"block":24381957,"now":34301484,"relay_number":34301485,"relayer":"0x85af20c7f49a8345f20ff85839a5273ddccdc771de70531aeaf65fe95776d167","fee":"0","dispatched":[{"hash":"0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb","result":{"ok":{"actualWeight":{"refTime":592709643,"proofSize"
+2026-12-15T22:49:57.980Z enacted {"block":24381953,"now":34301480,"dispatch_block":24381957,"dispatch_when":34301485,"parts":[[34301487,0]],"events":[["Whitelist.DispatchDeferred",null],["Scheduler.Dispatched",null]]}
+[22:49:57.769] INFO (block-builder): Polkadot Asset Hub new head #24,381,957
     app: "chopsticks"
     number: 24381957
-    hash: "0x46922f9a1d40fa2d35323ba6e9d63387a2cd25f99fdb5156bba33a0feda38fcd"
+    hash: "0x067734f1e478163e8942b1ba1922278a03da7193902ef0de10769ab0c1ac06ac"
     extrinsics: [
-      "0x5d02840085af20c7f49a8345f20ff858…25913c19cf000003e6f69c67eab21300"
+      "0x5d02840085af20c7f49a8345f20ff858…8a13fb22cf0000031610a8460a2e0700"
     ]
     pendingExtrinsics: []
     ump: {}
-[15:19:28.414] INFO (block-builder): Polkadot building #34,301,382
+[22:50:00.984] INFO (block-builder): Polkadot building #34,301,382
     app: "chopsticks"
     number: 34301382
     extrinsics: []
     umpCount: 1
-2026-12-14T15:19:31.505Z relay block {"block":34301382,"events":[["Utility.ItemCompleted",[],null],["Registrar.Deregistered",[2040],null],["Utility.ItemCompleted",[],null],["Utility.ItemCompleted",[],null],["Utility.DispatchedAs",[{"ok":null}],null],["Utility.ItemCompleted",[],null],["XcmPallet.Sent",[{"parents":0,"interior":{"x1":[{"a
-[15:19:31.320] INFO (block-builder): Polkadot new head #34,301,382
+2026-12-15T22:50:04.919Z relay block {"block":34301382,"events":[["Utility.ItemCompleted",[],null],["Registrar.Deregistered",[2040],null],["Utility.ItemCompleted",[],null],["Utility.ItemCompleted",[],null],["Utility.DispatchedAs",[{"ok":null}],null],["Utility.ItemCompleted",[],null],["XcmPallet.Sent",[{"parents":0,"interior":{"x1":[{"a
+[22:50:04.805] INFO (block-builder): Polkadot new head #34,301,382
     app: "chopsticks"
     number: 34301382
     hash: "0xa3493f98b5be0d3fc5666142e53600619a06238d6edb109469aa2e25924df34a"
@@ -1340,241 +1340,170 @@
     pendingExtrinsics: []
     ump: {
       "1000": [
-        "0x050c2f000006020085051a021c3c03f8…db0d716b5fb486610d9acb194e9c7888"
+        "0x050c2f00000602009d051a021c3c03f8…2fafddbf6b8228dc11a8c70eba9e3341"
       ]
     }
-[15:19:31.889] INFO (block-builder): Polkadot Asset Hub building #24,381,958
+[22:50:05.297] INFO (block-builder): Polkadot Asset Hub building #24,381,958
     app: "chopsticks"
     number: 24381958
     extrinsics: []
     umpCount: 0
-[15:19:34.723] INFO (block-builder): Polkadot Asset Hub new head #24,381,958
+2026-12-15T22:50:08.190Z downward messages delivered {"relay_block":34301382,"messages":1,"asset_hub_block":24381958,"now":34301485,"processed":[[24381958,true]],"multisig":["2284645348","8387728427762"]}
+[22:50:07.918] INFO (block-builder): Polkadot Asset Hub new head #24,381,958
     app: "chopsticks"
     number: 24381958
-    hash: "0x3d5ba199bc6db087fd1053052a72714077da20a5a0cf0fb1ef5ec2aa18cbe6af"
+    hash: "0x3bef0d0a39e8a673e84917e4ac159a1c739b07989c6c66dca2849c884163526c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-2026-12-14T15:19:35.138Z downward messages delivered {"relay_block":34301382,"messages":1,"asset_hub_block":24381958,"now":34301485,"processed":[[24381958,true]],"multisig":["2284645348","8397728427762"]}
-[15:19:35.139] INFO (block-builder): Polkadot Asset Hub building #24,381,959
+[22:50:08.232] INFO (block-builder): Polkadot Asset Hub building #24,381,959
     app: "chopsticks"
     number: 24381959
     extrinsics: []
     umpCount: 0
-[15:19:38.017] INFO (block-builder): Polkadot Asset Hub new head #24,381,959
+[22:50:10.795] INFO (block-builder): Polkadot Asset Hub new head #24,381,959
     app: "chopsticks"
     number: 24381959
-    hash: "0xb64f5fef79dc4fa7faed8fd6663dece777dde2d81f078f84bb1eb02e1fbf0e15"
+    hash: "0xdd94d0a861981dee3e8ababdc5cb719a7e5cbe42c282246d07b5ac141ffa908d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:38.183] INFO (block-builder): Polkadot Asset Hub building #24,381,960
+[22:50:10.905] INFO (block-builder): Polkadot Asset Hub building #24,381,960
     app: "chopsticks"
     number: 24381960
     extrinsics: []
     umpCount: 0
-[15:19:44.305] INFO (block-builder): Polkadot Asset Hub new head #24,381,960
+[22:50:15.089] INFO (block-builder): Polkadot Asset Hub new head #24,381,960
     app: "chopsticks"
     number: 24381960
-    hash: "0x935b73c809a5a0f242c25c614bf2641c86d564fe9ce31d24d40fb255dabb13f5"
+    hash: "0xd9e1dcd24e65a94202388c88793a75fbd391fc9444d2b0d66f56d5d7a85808d5"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:44.891] INFO (block-builder): Polkadot Asset Hub building #24,381,961
+[22:50:15.379] INFO (block-builder): Polkadot Asset Hub building #24,381,961
     app: "chopsticks"
     number: 24381961
     extrinsics: []
     umpCount: 0
-[15:19:49.841] INFO (block-builder): Polkadot Asset Hub new head #24,381,961
+[22:50:17.858] INFO (block-builder): Polkadot Asset Hub new head #24,381,961
     app: "chopsticks"
     number: 24381961
-    hash: "0xe2a72ae8aab43fc6866e6d4499ddbf200d2e2acf462fb19f7343de33ffa71005"
+    hash: "0xef7f24d4807dd65d23ecf26cecb6e177f51ea42e59283b21b2f6607aa102cc4d"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:50.201] INFO (block-builder): Polkadot Asset Hub building #24,381,962
+[22:50:17.964] INFO (block-builder): Polkadot Asset Hub building #24,381,962
     app: "chopsticks"
     number: 24381962
     extrinsics: []
     umpCount: 0
-[15:19:52.920] INFO (block-builder): Polkadot Asset Hub new head #24,381,962
+[22:50:21.688] INFO (block-builder): Polkadot Asset Hub new head #24,381,962
     app: "chopsticks"
     number: 24381962
-    hash: "0xa9e6d1fb08de06acc60434ec4dcb928a720b5dde88fa65b756a2d8c5dcc16d5c"
+    hash: "0xa1361e08afeab842c9ae4abca960bd246072c65e4beb8953649695885a66900a"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:53.148] INFO (block-builder): Polkadot Asset Hub building #24,381,963
+[22:50:22.057] INFO (block-builder): Polkadot Asset Hub building #24,381,963
     app: "chopsticks"
     number: 24381963
     extrinsics: []
     umpCount: 0
-[15:19:55.980] INFO (block-builder): Polkadot Asset Hub new head #24,381,963
+[22:50:24.576] INFO (block-builder): Polkadot Asset Hub new head #24,381,963
     app: "chopsticks"
     number: 24381963
-    hash: "0xc46d22f346063c42396aa8631540b837cfdf0d1ad9d4e23625975dce0ce99fc2"
+    hash: "0x2df10bb538e8558d460fdb90d519191e9257e180469e2de303bfee4d50e42edb"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:56.153] INFO (block-builder): Polkadot Asset Hub building #24,381,964
+[22:50:24.676] INFO (block-builder): Polkadot Asset Hub building #24,381,964
     app: "chopsticks"
     number: 24381964
     extrinsics: []
     umpCount: 0
-[15:19:58.892] INFO (block-builder): Polkadot Asset Hub new head #24,381,964
+[22:50:27.192] INFO (block-builder): Polkadot Asset Hub new head #24,381,964
     app: "chopsticks"
     number: 24381964
-    hash: "0xac04fa921ea12d60ef41c7e49e1eefa174aee4f70105655c50ec4fb4e6cc7ecf"
+    hash: "0xfeeacbda038caae7b4d5da1cbb901d04375161836b27eb7e0fc5710ac8cdaff7"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:19:59.108] INFO (block-builder): Polkadot Asset Hub building #24,381,965
+[22:50:27.296] INFO (block-builder): Polkadot Asset Hub building #24,381,965
     app: "chopsticks"
     number: 24381965
     extrinsics: []
     umpCount: 0
-[15:20:02.159] INFO (block-builder): Polkadot Asset Hub new head #24,381,965
+2026-12-15T22:50:29.775Z parts {"chain":[[1,"C",34301487,34301487,null],[2,"part 1",34301489,34301489,null],[3,"part 2",34301491,34301491,null]],"incomplete":[]}
+[22:50:29.655] INFO (block-builder): Polkadot Asset Hub new head #24,381,965
     app: "chopsticks"
     number: 24381965
-    hash: "0xcf3c5a2ab593d7f2ab5a5370490f3ef986d8b4bfea9a954a7be4decdd029bf86"
+    hash: "0xcb5efaf5a32a9f3ee85f4a053172e5f9756eab9b566830d7878b17e9db110d15"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:20:02.392] INFO (block-builder): Polkadot Asset Hub building #24,381,966
-    app: "chopsticks"
-    number: 24381966
-    extrinsics: []
-    umpCount: 0
-[15:20:06.775] INFO (block-builder): Polkadot Asset Hub new head #24,381,966
-    app: "chopsticks"
-    number: 24381966
-    hash: "0xfdd67b1bf6b25e496ba45daabb1eeba41094ac1cc0b82f5cfbfb11cfc69d0780"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:07.144] INFO (block-builder): Polkadot Asset Hub building #24,381,967
-    app: "chopsticks"
-    number: 24381967
-    extrinsics: []
-    umpCount: 0
-[15:20:10.289] INFO (block-builder): Polkadot Asset Hub new head #24,381,967
-    app: "chopsticks"
-    number: 24381967
-    hash: "0x48b7db37bf25b0adf51da904876eee728ac4d0f57e0a652828a03b7e8e74794d"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:10.470] INFO (block-builder): Polkadot Asset Hub building #24,381,968
-    app: "chopsticks"
-    number: 24381968
-    extrinsics: []
-    umpCount: 0
-[15:20:13.142] INFO (block-builder): Polkadot Asset Hub new head #24,381,968
-    app: "chopsticks"
-    number: 24381968
-    hash: "0x5b3ec3fd2325dffecd9dfa143b869a67b285a5a06c97d26fd962eb347d5b8a21"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:13.310] INFO (block-builder): Polkadot Asset Hub building #24,381,969
-    app: "chopsticks"
-    number: 24381969
-    extrinsics: []
-    umpCount: 0
-[15:20:16.031] INFO (block-builder): Polkadot Asset Hub new head #24,381,969
-    app: "chopsticks"
-    number: 24381969
-    hash: "0x563da74970e1aa852062b0f5a2ea3588675555ab86f31bfafefbd803ca3a06c8"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:16.240] INFO (block-builder): Polkadot Asset Hub building #24,381,970
-    app: "chopsticks"
-    number: 24381970
-    extrinsics: []
-    umpCount: 0
-[15:20:19.096] INFO (block-builder): Polkadot Asset Hub new head #24,381,970
-    app: "chopsticks"
-    number: 24381970
-    hash: "0x5440bdc7fd998c52dcf34531b5eeb5b8effb18d9e55e7496d2ae3d9d2afbfad0"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:19.275] INFO (block-builder): Polkadot Asset Hub building #24,381,971
-    app: "chopsticks"
-    number: 24381971
-    extrinsics: []
-    umpCount: 0
-[15:20:21.955] INFO (block-builder): Polkadot Asset Hub new head #24,381,971
-    app: "chopsticks"
-    number: 24381971
-    hash: "0xd39db73bace0f60dc96b2cfdd7d1cea69d85a9d44405699b8fff311a5bb51b4a"
-    extrinsics: []
-    pendingExtrinsics: []
-    ump: {}
-[15:20:22.108] INFO (block-builder): Polkadot building #34,301,383
+[22:50:29.779] INFO (block-builder): Polkadot building #34,301,383
     app: "chopsticks"
     number: 34301383
     extrinsics: []
     umpCount: 0
-[15:20:23.786] INFO (block-builder): Polkadot new head #34,301,383
+[22:50:31.290] INFO (block-builder): Polkadot new head #34,301,383
     app: "chopsticks"
     number: 34301383
     hash: "0x90c309c9a8d4feb74503e96d637bfde2038489761a585e7572d2c296f6bd89fc"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-2026-12-14T15:20:25.807Z relay: clean-up scheduled {"number":34301382,"session":14355,"lifecycle":"OffboardingParathread","pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":[34315783,0],"tasks":[{"when":34315783,"index":0,"named":true,"retry":{"totalRetries":24,"remaining":2
-[15:20:25.836] INFO (block-builder): Polkadot building #34,301,384
+2026-12-15T22:50:32.680Z relay: clean-up scheduled {"number":34301382,"session":14355,"lifecycle":"OffboardingParathread","pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":[34315783,0],"tasks":[{"when":34315783,"index":0,"named":true,"retry":{"totalRetries":24,"remaining":2
+[22:50:32.695] INFO (block-builder): Polkadot building #34,301,384
     app: "chopsticks"
     number: 34301384
     extrinsics: []
     umpCount: 0
-[15:24:32.113] INFO (block-builder): Polkadot new head #34,301,384
+2026-12-15T22:54:40.998Z relay: session change 1 {"block":34301384,"sessions":[14355,14356],"seconds":248.309}
+[22:54:40.889] INFO (block-builder): Polkadot new head #34,301,384
     app: "chopsticks"
     number: 34301384
     hash: "0xc57200de574000813f65fc010f6b637aeb62747f98e832f867f04c558a93341c"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-2026-12-14T15:24:32.581Z relay: session change 1 {"block":34301384,"sessions":[14355,14356],"seconds":246.755}
-[15:24:32.668] INFO (block-builder): Polkadot building #34,301,385
+[22:54:41.016] INFO (block-builder): Polkadot building #34,301,385
     app: "chopsticks"
     number: 34301385
     extrinsics: []
     umpCount: 0
-[15:24:37.929] INFO (block-builder): Polkadot new head #34,301,385
+2026-12-15T22:54:44.146Z relay: session change 2 {"block":34301385,"sessions":[14356,14357],"seconds":3.138}
+2026-12-15T22:54:44.390Z relay: after two session changes {"number":34301385,"session":14357,"lifecycle":null,"pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":[34315783,0],"tasks":[{"when":34315783,"index":0,"named":true,"retry":{"totalRetries":24,"remaining":24,"period":600}}]}
+[22:54:44.072] INFO (block-builder): Polkadot new head #34,301,385
     app: "chopsticks"
     number: 34301385
     hash: "0x62dc3f6b8a108a0391ff744982785779f63cd7618ed7d9b7ca90f1bc3ea94148"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-2026-12-14T15:24:38.127Z relay: session change 2 {"block":34301385,"sessions":[14356,14357],"seconds":5.529}
-2026-12-14T15:24:38.355Z relay: after two session changes {"number":34301385,"session":14357,"lifecycle":null,"pending_refund":{"manager":"12jYuVktdKEC6C4g4d5fuW9MLgUDbxvJRhMBkhEGyqarUzbQ","deposit":6375850000000,"locked":true},"lookup":[34315783,0],"tasks":[{"when":34315783,"index":0,"named":true,"retry":{"totalRetries":24,"remaining":24,"period":600}}]}
-[15:24:38.360] INFO (block-builder): Polkadot building #34,315,782
+[22:54:44.395] INFO (block-builder): Polkadot building #34,315,782
     app: "chopsticks"
     number: 34315782
     extrinsics: []
     umpCount: 0
-[15:24:40.311] INFO (block-builder): Polkadot new head #34,315,782
+[22:54:45.845] INFO (block-builder): Polkadot new head #34,315,782
     app: "chopsticks"
     number: 34315782
     hash: "0x7b61006f46ecb630864dc1940ad4bdb023f9e0898f3b5e3ccfb9aa9475df26a0"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
-[15:24:42.521] INFO (block-builder): Polkadot building #34,315,783
+[22:54:46.468] INFO (block-builder): Polkadot building #34,315,783
     app: "chopsticks"
     number: 34315783
     extrinsics: []
     umpCount: 0
-2026-12-14T15:24:44.483Z relay: clean-up {"block":34315783,"skipped":[],"after":{"number":34315783,"session":14357,"lifecycle":null,"pending_refund":null,"lookup":null,"tasks":[]}}
-2026-12-14T15:24:44.498Z done {"seconds":706}
-[15:24:44.207] INFO (block-builder): Polkadot new head #34,315,783
+[22:54:47.867] INFO (block-builder): Polkadot new head #34,315,783
     app: "chopsticks"
     number: 34315783
     hash: "0x8d9d5f5f38e0eb712dbb227891e5a7a8ebd3acf5d3f730bdf72df542deb9799a"
     extrinsics: []
     pendingExtrinsics: []
     ump: {}
+2026-12-15T22:54:47.942Z relay: clean-up {"block":34315783,"skipped":[],"after":{"number":34315783,"session":14357,"lifecycle":null,"pending_refund":null,"lookup":null,"tasks":[]}}
+2026-12-15T22:54:47.946Z done {"seconds":581.668}

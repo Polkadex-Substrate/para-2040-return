@@ -1,40 +1,42 @@
 {
  "preimage_C": {
   "file": "call.hex",
-  "hash": "0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
-  "len": 53017,
+  "hash": "0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+  "len": 53026,
   "weight": {
-   "refTime": "869170035",
-   "proofSize": "161373"
+   "refTime": "592709643",
+   "proofSize": "58817"
   }
  },
  "parts": [
   {
    "part": 1,
    "file": "part-1.hex",
-   "hash": "0x45ea548bf9e4b06a0feddd4810810834c84d8c073ef06fb39726a8584ba473fb",
-   "len": 35781,
+   "hash": "0x62e5d518e515903b2d24f2ffa965dd390a8556dcded5ce0174db66a6b6f8a6ec",
+   "len": 52569,
+   "scheduled_by": "C",
    "weight": {
-    "refTime": "210161402803",
-    "proofSize": "4190513"
+    "refTime": "144270120800",
+    "proofSize": "3056063"
    },
    "pct_of_max": {
-    "refTime": 13.13,
-    "proofSize": 49.95
+    "refTime": 9.02,
+    "proofSize": 36.43
    }
   },
   {
    "part": 2,
    "file": "part-2.hex",
-   "hash": "0x8a281a1907e122a6c3027af8e679a264a33c35ac86e1584d2fd39c758904facb",
-   "len": 16465,
+   "hash": "0x01a2fb5271f6e39f4740e4487d39283248efb60cb72c56899e9befd96eda4f89",
+   "len": 24210,
+   "scheduled_by": "part 1",
    "weight": {
-    "refTime": "135539707936",
-    "proofSize": "2433536"
+    "refTime": "201715606279",
+    "proofSize": "3670542"
    },
    "pct_of_max": {
-    "refTime": 8.47,
-    "proofSize": 29.01
+    "refTime": 12.61,
+    "proofSize": 43.76
    }
   },
   {
@@ -42,32 +44,33 @@
    "file": "part-3.hex",
    "hash": "0x0069a0d44b3f194a8e885e8178f6cdc08aea4149a3d0103d8acb67ca382d4302",
    "len": 301,
+   "scheduled_by": "part 2",
    "weight": {
     "refTime": "3874185781",
     "proofSize": "38536"
    },
    "pct_of_max": {
     "refTime": 0.24,
-    "proofSize": 0.45
+    "proofSize": 0.46
    }
   }
  ],
  "payout_schedule": {
   "file": null,
-  "hash": "0xfbc4c70eb045f9ad7a04406c172eb8a58df23c36a0659525fbf585ba1296af4c",
-  "len": 52574
+  "hash": "0x67465cf363e3355b04342540fdd318512172d721deed534a7f4692920eb1304e",
+  "len": 52577
  },
  "xcm_send": {
   "file": null,
-  "hash": "0xe172b24b76fe8240a0030a362ca75899189aad6c5f0f481f4fa4aa331fcf4aa0",
-  "len": 368
+  "hash": "0xd33ac2df87f9bac16ce7270af9dcd7e28a44545ec6db3f8b2fcf29fab395884a",
+  "len": 374
  },
  "relay_call": {
   "file": "relay-call.hex",
-  "hash": "0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d",
-  "len": 353,
+  "hash": "0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76",
+  "len": 359,
   "weight": {
-   "refTime": "9991630715",
+   "refTime": "9981760715",
    "proofSize": "182880"
   }
  },
@@ -84,25 +87,25 @@
  },
  "whitelisted_caller": {
   "dispatch_whitelisted_call": {
-   "hex": "0x40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab21300",
-   "hash": "0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1",
+   "hex": "0x400269a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb22cf0000031610a8460a2e0700",
+   "hash": "0xa01701cf311151aa756e43e937f583f0c02ec1a10363edaa600a8333a8432618",
    "len": 47
   },
   "submit": {
-   "hex": "0x3e003f0d01bc40025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf000003e6f69c67eab213000164000000",
-   "hash": "0xa02b93f4225920a9f7cff84c1f88272a8efaa7f21222ebefb8867b1d01a989e8",
+   "hex": "0x3e003f0d01bc400269a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb22cf0000031610a8460a2e07000164000000",
+   "hash": "0x6338f7a6049abb1bb69a280ba5e45249dc89d6053b6ca627ceb4adb9602899e6",
    "len": 58
   },
   "fellowship_whitelist_call": {
-   "hex": "0x40005c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c",
-   "hash": "0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1",
+   "hex": "0x400069a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb",
+   "hash": "0xe0d2d4229eb9ca89e5238f91af955d9ae424d676ff29f2b2f5409941b360fb78",
    "len": 34
   }
  },
  "root": {
   "submit": {
-   "hex": "0x3e000000025c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c19cf00000140380000",
-   "hash": "0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be",
+   "hex": "0x3e0000000269a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb22cf00000140380000",
+   "hash": "0x8e3b4e5a33c6b8b358c824886bbbda56d8616aae6f2cd9857ee777758e04bdc7",
    "len": 46
   }
  }

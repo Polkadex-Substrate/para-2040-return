@@ -1,0 +1,22 @@
+the first unit's repo-new removed 2026-12-15T22:34:44Z
+build, rebuild, whitelist, doctored and smokes kept from unit p2040-pipeline-1215 (FAIL 2026-12-15T20:38:23Z); rehearsals rerun after the fix to rehearse.mjs 2026-12-15T22:34:44Z
+kept build: 33 files as recorded in build-1215.sha256 2026-12-15T22:34:44Z
+relay call and C: 0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76 359 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb 53026 2026-12-15T22:34:44Z
+determinism rc=0: determinism: byte-identical; call.hex same, hashes.json same, list.csv same, manifest.json same, part-1.hex same, part-2.hex same, part-3.hex same, relay-call.hex same, relay-follow-up.hex same, wrappers.json same, pdex-snapshot.json same 2026-12-15T22:34:45Z
+diff rc=0: diff against 0x5c8577e3: 0 changed lines, files changed: list.csv part-1.hex part-2.hex relay-call.hex call.hex wrappers.json hashes.json, 0 unexplained 2026-12-15T22:34:46Z
+after determinism and diff: all 33 recorded files byte-identical (C, relay call, parts, whitelist call, determinism.json, diff.json, DIFF.md) 2026-12-15T22:34:46Z
+earlier rehearsal outputs removed 2026-12-15T22:34:46Z
+stage whitelisted rehearse rc=0 verdict rc=0: whitelisted: 55/55 PASS 2026-12-15T22:45:04Z
+stage deferred rehearse rc=0 verdict rc=0: deferred: 60/60 PASS 2026-12-15T22:54:50Z
+stage root rehearse rc=0 verdict rc=0: root: 53/53 PASS 2026-12-15T22:59:06Z
+stage negative rehearse rc=0 verdict rc=0: negative: 56/56 PASS 2026-12-15T23:08:27Z
+stage spent rehearse rc=0 verdict rc=0: spent: 53/53 PASS 2026-12-15T23:13:19Z
+stage proxy rehearse rc=0 verdict rc=0: proxy: 56/56 PASS 2026-12-15T23:22:58Z
+stage crowded rehearse rc=0 verdict rc=0: crowded: 49/49 PASS 2026-12-15T23:28:20Z
+stage extra rehearse rc=1 verdict rc=1: extra: run incomplete (last step downward messages delivered) 2026-12-15T23:33:37Z
+report rc=0 2026-12-15T23:33:38Z
+review rc=0: REVIEW.md written, out/HANDBACK.txt; relay probe as expected 2026-12-15T23:33:39Z
+prose check, the asset account: clean 2026-12-15T23:33:41Z
+prose check, words: clean 2026-12-15T23:33:41Z
+done, with failures above 2026-12-15T23:33:41Z
+package: 106 files, 7.9M, SHA256SUMS written 2026-12-15T23:33:41Z

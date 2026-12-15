@@ -1,0 +1,55 @@
+{
+ "purpose": "R5: the never-paid account and a swap pool account given DOT on a doctored copy of the snapshot",
+ "checks": [
+  {
+   "name": "the build runs through on the doctored snapshot",
+   "result": "PASS",
+   "detail": "call 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb len 53026 parts 3 (chained) lines 1273; relay leg sweeps 838.5850000000 DOT, the multisig receives 838.5443782414 DOT on Asset Hub, fees 0.0406217586 DOT; C sweeps the manager's 0.2284645348 DOT on Asset Hub -> out/call-13667676-doctored"
+  },
+  {
+   "name": "the never-paid account's 1 unit of DOT is an exclusion with its reason (never paid: [[NEVER-PAY SENTENCE PENDING]])",
+   "result": "PASS",
+   "detail": "[{\"address\":\"16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B\",\"pubkey\":\"0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479\",\"asset\":\"DOT\",\"kind\":\"holder\",\"amount\":\"0.0000000000\",\"reason\":\"never paid: [[NEVER-PAY SENTENCE PENDING]]\"}]"
+  },
+  {
+   "name": "the PDEX/DOT pool account's 1 DOT is an exclusion with the swap pool reason",
+   "result": "PASS",
+   "detail": "[{\"address\":\"15bSj1YnE7szq19YYEK1YvjqTTSc1yfcxFXERRY4Anuehueh\",\"pubkey\":\"0xcb35df8f03920e4c958de93ab708686d2aa528a8ad5df8f5dc81c5e64e67344a\",\"asset\":\"DOT\",\"kind\":\"holder\",\"amount\":\"1.0000000000\",\"reason\":\"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\"}]"
+  },
+  {
+   "name": "no line of list.csv pays either account",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "list.csv, the parts, the relay call and C are byte-identical to the real build's",
+   "result": "PASS",
+   "detail": "list.csv same, call.hex same, part-1.hex same, part-2.hex same, part-3.hex same, relay-call.hex same"
+  }
+ ],
+ "never_pay": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+ "never_pay_dot": "0.000000000001",
+ "pool_pair": "PDEX/DOT",
+ "pool_account": "15bSj1YnE7szq19YYEK1YvjqTTSc1yfcxFXERRY4Anuehueh",
+ "pool_dot": "1.000000000000",
+ "exclusions": [
+  {
+   "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
+   "pubkey": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "0.0000000000",
+   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+  },
+  {
+   "address": "15bSj1YnE7szq19YYEK1YvjqTTSc1yfcxFXERRY4Anuehueh",
+   "pubkey": "0xcb35df8f03920e4c958de93ab708686d2aa528a8ad5df8f5dc81c5e64e67344a",
+   "asset": "DOT",
+   "kind": "holder",
+   "amount": "1.0000000000",
+   "reason": "swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub"
+  }
+ ],
+ "ok": true,
+ "detail": ""
+}

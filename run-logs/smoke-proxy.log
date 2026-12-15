@@ -1,0 +1,73 @@
+[19:20:54.969] INFO: Polkadot Asset Hub RPC listening on http://127.0.0.1:8811 and ws://127.0.0.1:8811
+    app: "chopsticks"
+[19:20:55.500] INFO: Polkadot RPC listening on http://127.0.0.1:8810 and ws://127.0.0.1:8810
+    app: "chopsticks"
+[19:21:02.340] INFO (block-builder): Polkadot building #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    extrinsics: [
+      "0x3d0284004caff14cba61316ff23ed05d…fe3c2f39d3552f1b7873f80000000000"
+    ]
+    umpCount: 0
+[19:21:05.217] INFO (block-builder): Polkadot new head #34,301,382
+    app: "chopsticks"
+    number: 34301382
+    hash: "0xe7e3fc3d308835ca59ef7298d04ad7e3c90192cbc5a349312a2e3d86b6e4ea3c"
+    extrinsics: [
+      "0x3d0284004caff14cba61316ff23ed05d…fe3c2f39d3552f1b7873f80000000000"
+    ]
+    pendingExtrinsics: []
+    ump: {}
+[19:21:06.029] INFO (block-builder): Polkadot Asset Hub building #24,381,850
+    app: "chopsticks"
+    number: 24381850
+    extrinsics: []
+    umpCount: 0
+[19:21:10.111] INFO (block-builder): Polkadot Asset Hub new head #24,381,850
+    app: "chopsticks"
+    number: 24381850
+    hash: "0x40af37319b2ca8d38c83aee54efddbfeb3e1fdc49f4da737111ef08cba644171"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[19:21:10.226] INFO (block-builder): Polkadot Asset Hub building #24,381,851
+    app: "chopsticks"
+    number: 24381851
+    extrinsics: []
+    umpCount: 0
+[19:21:12.634] INFO (block-builder): Polkadot Asset Hub new head #24,381,851
+    app: "chopsticks"
+    number: 24381851
+    hash: "0xa7af3da75de4a6357e10aef93ddccd85900e9970a1167248f1d0f8fd8ede233c"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}
+[19:21:15.748] INFO (block-builder): Polkadot building #34,301,383
+    app: "chopsticks"
+    number: 34301383
+    extrinsics: []
+    umpCount: 1
+[19:21:17.558] INFO (block-builder): Polkadot new head #34,301,383
+    app: "chopsticks"
+    number: 34301383
+    hash: "0x5721c44c1f375fecae01ed16a4fd83e7e304e89c628e3641c1f85137ad40b585"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {
+      "1000": [
+        "0x050c2f00000602009d051a021c3c03f8…52cca40bf98f48df3b2538315fa69cdf"
+      ]
+    }
+[19:21:18.145] INFO (block-builder): Polkadot Asset Hub building #24,381,852
+    app: "chopsticks"
+    number: 24381852
+    extrinsics: []
+    umpCount: 0
+variant-b-proxy: 20/20 checks
+[19:21:20.562] INFO (block-builder): Polkadot Asset Hub new head #24,381,852
+    app: "chopsticks"
+    number: 24381852
+    hash: "0x5744467065ed81bb82d640f09cd6360c830f76badee0cd4ccf9df93b5c49a2b9"
+    extrinsics: []
+    pendingExtrinsics: []
+    ump: {}

@@ -1,9 +1,9 @@
 Heads: Polkadex #13667676 (2026-12-14 06:42:12 UTC), Asset Hub #24381849 spec 2007001, relay #34301381 spec 2007001.
-C 0x5c8577e3439e2e128590d22200e9ffeaf17bef3fcc66a7af405ce88d8f25913c (53017 bytes); relay call 0xa92b9586772d998423c05b26901bc2498672451597d6c470659c707eea73246d (353 bytes); clean-up 0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3 (6 bytes), task 0x068d9b… at +14401, 24 retries every 600.
-Whitelisted Caller proposal 0x98828414d6566b57892ea0a3e71c51c822d53c2f097514e9e0c0059513d92ba1 (47 bytes), witness 2x C; whitelist_call 0x3d833f62918905763470097f7ff2b0e028977fa749b927338f5ece97dc9098e1 (34 bytes); Root submit 0xb112f042df0a1b6bc385f6a33c2861cbd3014e061c52c731fea13384739390be (46 bytes).
-Parts: 1 at +1: 35781 bytes 0x45ea54… proof 49.95%; 2 at +2: 16465 bytes 0x8a281a… proof 29.01%; 3 at +12: 301 bytes 0x0069a0… proof 0.45%.
-Relay leg: sweeps 839.5850000000 DOT to the multisig on Asset Hub: +839.5443782414 there, +0 on the relay; fees 0.0406217586 (relay 0.0398000000, Asset Hub 0.0008217586); para account and manager reaped; clean-up moves 0. C sweeps the manager's 0.2284645348 DOT on Asset Hub, which keeps 0.0100000000. Smoke: 18/18.
-Gates: whitelisted 49/49, deferred 54/54, root 47/47, negative 50/50, spent 47/47.
-Determinism: byte-identical (11 files incl. snapshot).
+C 0x69a38621437593f187901aaed81df63d829f55037d61dcbed47ef1a4d88a13fb (53026 bytes); relay call 0xc42c616b9bff1086fd71b032b92766538c7eda177248d63f8c03d91809fa5f76 (359 bytes); clean-up 0x9e65158b96a64c33b59a709f09bf0691534c1fc0821a11ef93ca199e2ae096b3 (6 bytes), task 0x068d9b… at +14401, 24 retries every 600.
+Whitelisted Caller proposal 0xa01701cf311151aa756e43e937f583f0c02ec1a10363edaa600a8333a8432618 (47 bytes), witness 2x C; whitelist_call 0xe0d2d4229eb9ca89e5238f91af955d9ae424d676ff29f2b2f5409941b360fb78 (34 bytes); Root submit 0x8e3b4e5a33c6b8b358c824886bbbda56d8616aae6f2cd9857ee777758e04bdc7 (46 bytes).
+Parts, chained: 1 by C, +2: 52569 bytes 0x62e5d5… proof 36.43%; 2 by part 1, +2: 24210 bytes 0x01a2fb… proof 43.76%; 3 by part 2, +2: 301 bytes 0x0069a0… proof 0.46%.
+Relay leg: sweeps 838.5850000000 DOT to the multisig on Asset Hub: +838.5443782414 there, +0 on the relay; fees 0.0406217586 (relay 0.0398000000, Asset Hub 0.0008217586); para account reaped, manager keeps its own 1.0000000000; clean-up moves 0. C sweeps the manager's 0.2284645348 DOT on Asset Hub, which keeps 0.0100000000. Smokes: 19/19, proxy with the previous leg 5/5, proxy 20/20.
+Gates: whitelisted 55/55, deferred 60/60, root 53/53, negative 56/56, spent 53/53, proxy 56/56, crowded 49/49, extra 49/49.
+Determinism: byte-identical (11 files incl. snapshot). Doctored snapshot: as expected. Collectives whitelist: 0x0c313080e8a68809760dff86f9ec69624968d4158090b596c5ee77863886814d (51 bytes), whitelists C in the dry runs.
 Against #13667676: DOT 489->489 lines, paid +0.0000000000, multisig +0.0000000000; USDT 583->583 lines, paid +0.000000, multisig +0.000000; USDC 2->2 lines, paid +0.000000, multisig +0.000000; DED 144->144 lines, paid +0.0000000000, multisig +0.0000000000; PINK 55->55 lines, paid +0.0000000000, multisig +0.0000000000.
-Diff: against 0x460046… 0 changed lines, all explained.
+Diff: against 0x5c8577… 0 changed lines, all explained.
