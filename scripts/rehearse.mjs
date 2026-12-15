@@ -25,7 +25,7 @@ import {
 
 export const MODES = ['whitelisted', 'root', 'negative', 'deferred', 'spent', 'proxy', 'crowded', 'extra'];
 const CROWD_SHARE = [3n, 4n];         // the crowded run's Root task declares 3/4 of MaximumWeight in both dimensions
-const EXTRA_ASSET = 20_402_040;       // the extra run's asset id, created on the fork (checked unused at the head)
+const EXTRA_ASSET = 20_402_040;       // the extra run's asset id if Assets.NextAssetId is unset (if set, create takes only that id)
 
 const DEV = u8aToHex(blake2AsU8a(stringToU8a('p2040 rehearsal dev account'), 256));   // a key nobody holds
 
@@ -146,7 +146,8 @@ async function followParts(drv, hashes, first, dmp, hook) {
         const [when, index] = e.data;
         const t = (await agendaAt.query.scheduler.agenda(when))[index];
         const call = t?.isSome ? t.unwrap().call : null;
-        const hash = call?.isLookup ? call.asLookup.hash.toHex() : null;
+        // The Lookup's own hash field (polkadot.js keeps it as hash_; .hash is the hash of the codec's encoding).
+        const hash = call?.isLookup ? call.asLookup.toJSON().hash : null;
         const k = want.indexOf(hash);
         if (k < 0) continue;
         const by = b.events.slice(i).find((x) => x.event === 'Scheduler.Dispatched');
@@ -189,11 +190,13 @@ async function crowd(drv, m, when) {
 // sibling, as anyone can do, so the sibling holds an asset account that the call does not sweep.
 async function extraAsset(drv, dev, next) {
   const { api } = drv;
-  assert((await api.query.assets.asset(EXTRA_ASSET)).isNone, `asset ${EXTRA_ASSET} unused on Asset Hub`);
+  const nextId = await api.query.assets.nextAssetId();
+  const id = nextId.isSome ? nextId.unwrap().toNumber() : EXTRA_ASSET;
+  assert((await api.query.assets.asset(id)).isNone, `asset ${id} unused on Asset Hub`);
   const b = await next('extra: an asset outside the five reaches the sibling', () => signed(drv, 'extra: an asset outside the five reaches the sibling',
-    [[dev, api.tx.assets.create(EXTRA_ASSET, { Id: dev }, 1)], [dev, api.tx.assets.mint(EXTRA_ASSET, { Id: hex(ACCOUNTS.sibling) }, 1)]]));
+    [[dev, api.tx.assets.create(id, { Id: dev }, 1)], [dev, api.tx.assets.mint(id, { Id: hex(ACCOUNTS.sibling) }, 1)]]));
   const at = await api.at(b.hash);
-  return { block: b.number, now: b.now, asset: EXTRA_ASSET, sibling_asset_account: (await at.query.assets.account(EXTRA_ASSET, ACCOUNTS.sibling)).toJSON(),
+  return { block: b.number, now: b.now, asset: id, sibling_asset_account: (await at.query.assets.account(id, ACCOUNTS.sibling)).toJSON(),
     sibling: (await at.query.system.account(ACCOUNTS.sibling)).toJSON() };
 }
 
@@ -336,14 +339,15 @@ async function main() {
     const hashes = readJson(`${dir}/hashes.json`);
     let crowded = null;
     let extraRun = null;
+    // Runs before each block; ah.now is the relay number whose agenda the next block services.
     const hook = async (chain, next) => {
       const n = hashes.parts.length;
-      if (mode === 'crowded' && !crowded && chain[0] && ah.now + 1 === chain[0].when) {
+      if (mode === 'crowded' && !crowded && chain[0] && ah.now === chain[0].when) {
         crowded = await crowd(ah, m, chain[0].when);
         step('crowded: a Root task of 3/4 of MaximumWeight put ahead of part 1 in its agenda', crowded);
       }
       const last = chain.find((c) => c.part === n);
-      if (mode === 'extra' && !extraRun && last && last.dispatched_block === undefined && ah.now + 2 === last.when) {
+      if (mode === 'extra' && !extraRun && last && last.dispatched_block === undefined && ah.now + 1 === last.when) {
         extraRun = await extraAsset(ah, DEV, next);
         step('extra: one block before the sweep part, 1 unit of a new asset minted to the sibling', extraRun);
       }
@@ -356,7 +360,7 @@ async function main() {
     const after = await balancesAt(api, head, allPairs);
     ahManager.end = await managerAh();
     const relayAfter = await relayState(relayApi, rb2.hash);
-    const sibIds = extraRun ? [...ids, EXTRA_ASSET] : ids;
+    const sibIds = extraRun ? [...ids, extraRun.asset] : ids;
     Object.assign(run, { ump: forks.ump, referendum: index, enactment_when: when, dispatch_when: dispatch.when, dispatch_block: dispatch.block.number,
       parts_scheduled: parts, parts_chain: followed.chain, agenda_incomplete: followed.incomplete, crowded, extra: extraRun,
       before, after, sibling_before: siblingBefore, sibling_after: await siblingState(api, head, sibIds),
