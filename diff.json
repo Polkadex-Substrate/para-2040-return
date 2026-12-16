@@ -296,7 +296,7 @@
     "new": 334
    },
    {
-    "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]",
+    "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133",
     "old": 0,
     "new": 21
    },
@@ -311,7 +311,7 @@
     "new": 1
    }
   ],
-  "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: [[NEVER-PAY SENTENCE PENDING]]\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
+  "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: its DOT was blocked in August 2026 after Council motion 133\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
  },
  "unexplained": [],
  "sweeps": {
@@ -617,7 +617,7 @@
       "new": 334
      },
      {
-      "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]",
+      "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133",
       "old": 0,
       "new": 21
      },
@@ -632,7 +632,7 @@
       "new": 1
      }
     ],
-    "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: [[NEVER-PAY SENTENCE PENDING]]\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
+    "text": "- Exclusions, by reason (old -> new; 343 -> 364 in all): \"below the Asset Hub minimum\" 336 -> 334; \"never paid: its DOT was blocked in August 2026 after Council motion 133\" 0 -> 21; \"swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub\" 0 -> 1; \"swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub\" 0 -> 1."
    },
    "unexplained": [],
    "sweeps": {

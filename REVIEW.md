@@ -42,7 +42,7 @@ Every part declares at most 50% of the scheduler's MaximumWeight (ref_time 16000
 
 ## Exclusions, and what can still change
 
-One account is never paid: esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j on Polkadex, 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B on Asset Hub and the relay (the same key). [[NEVER-PAY SENTENCE PENDING]] Each claim of it is an exclusion with that reason (manifest.json, never_pay and exclusions), so what it would take stays in the sibling and reaches the multisig with the sweep. At this build its claims are 21 withdrawals of 1.0000000000 DOT each, 21.0000000000 DOT in all, that Polkadex burned after 2040's last block, addressed to its own key on Asset Hub. It holds none of the five tokens on Polkadex at #13667676. A balance it held at the snapshot block would be excluded the same way.
+One account is never paid: esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j on Polkadex, 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B on Asset Hub and the relay (the same key). Its DOT was blocked in August 2026 after Council motion 133, so none of its claims is paid. Each claim of it is an exclusion with that reason (manifest.json, never_pay and exclusions), so what it would take stays in the sibling and reaches the multisig with the sweep. At this build its claims are 21 withdrawals of 1.0000000000 DOT each, 21.0000000000 DOT in all, that Polkadex burned after 2040's last block, addressed to its own key on Asset Hub. It holds none of the five tokens on Polkadex at #13667676. A balance it held at the snapshot block would be excluded the same way.
 
 Polkadex has 7 AssetConversion pools. No key signs for a pool account on Asset Hub, so each pool account, in both derivations (blake2-256 of the pool id, and of "py/ascon" and the pool id), is an exclusion with its own reason, and the build checks that no line pays one (manifest.json, swap_pools). At #13667676, two pool accounts hold some of the five tokens: the PDEX/USDT pool account 0.000000000044 USDT and the PDEX/DOT pool account 0.000000000019 DOT. Like every exclusion, that reaches the multisig with the sweep.
 
@@ -146,11 +146,11 @@ The scripts that built and rehearsed this call are in scripts/:
 | rehearse.mjs | 21c0398c21eb7ab17887ab35e286ff57c47097cc75bdac492be6bc88f3868df5 |
 | verdict.mjs | 26255078e67d148200c6b44fb6831a3e269c55055e55a89309f092d06c76657e |
 | forks.mjs | 5f19c5a6de6b85ecfc478071ad1a394583160c4643827903639587d556794b8b |
-| lib.mjs | 71932c26d785c790cf900b728cdb0204634091d0f0d127057f2315597c08f783 |
+| lib.mjs | 8f361db58a2a917cf811ac55b02ac9547a11bef67eb7eaa9308b85af3ce00ac5 |
 | report.mjs | af8df5579cf32ad770d8b8a6362e4dd308cb75a9e615b78dba2a33babf9399dd |
 | determinism.mjs | de3b027a39896a91b137e00275b6cd84f98e0e200ca89539e896eb6bbe73c470 |
 | diff.mjs | ea62083791e9b0667f35decc8168a6123df322217fae0a56ba1cbef555fd5199 |
-| review.mjs | 57d2c69973ae2d87aeda03c19c3babd5d6df1f7714dfa8f0bd915443c86514b2 |
+| review.mjs | 6d0b79795395e1412c74c87c8ca82ad0bf46c5a244ccefc0be3762f81162e242 |
 | probe13.mjs | 4a51eee8be4a69d6d3b558ec0fcb0f07c974482c5642d90700046fb38c511097 |
 | variant_b.mjs | 425e5b4c27c960049f12e33b4b08014813b2ab0518ee76999bc1288f35078ab9 |
 | whitelist.mjs | bb78f012563595ba255b8ac0da354dee0f7423a9a1583fbf24b781596400d13d |

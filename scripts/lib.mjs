@@ -29,7 +29,7 @@ export const COUNCIL = { threshold: 3, signers: ['1MzYc5MyfvS8bD7L21ekQw1az2Tvwv
   '12CPY3Sx3uns36CiqVCucC3QWtS5vogUrbbYRwbWRY5J1Sjq', '133RTP9HvRbACXgC6vVYajtYo2BE91Wa1Mec9ZyE2rw28PVa',
   '13WWvUDQEUQRGk3yPTeeXAmkjVZqZasb24fC9Sac5PaPHQmi', '14SmzqdZFnYRttwGrGYLXsgJ574LtYMA4uvTTRwv76e1PqAv'] };
 // Why no claim of ACCOUNTS.neverPay is paid: the exclusion reason in the manifest and the texts.
-export const NEVER_PAY_REASON = 'never paid: [[NEVER-PAY SENTENCE PENDING]]';
+export const NEVER_PAY_REASON = 'never paid: its DOT was blocked in August 2026 after Council motion 133';
 // Payout order on Asset Hub: [symbol, asset id] with null for native DOT.
 export const ASSETS = [['DOT', null], ['USDT', 1984], ['USDC', 1337], ['DED', 30], ['PINK', 23]];
 export const ASSET_ID = Object.fromEntries(ASSETS);

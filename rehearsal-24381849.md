@@ -489,7 +489,7 @@ Built twice at the same heads, the second time from a separately fetched Polkade
 | call.hex | 7aeccb737c833be3479e9895a8fa38e72c7e71d63b6013b1b09c63c28e99381f | yes |
 | hashes.json | fff7a642ecafec065c0975365fcee532bee6d692f7caaba599cdc3d4eec8e6cb | yes |
 | list.csv | ce20af9a2f64246668ee65afd5025034b4f3ce27743422d8f91d2876ce907bb4 | yes |
-| manifest.json | 4f31acdc8babce6f90c141c9bf20c163aad8fddf46dde6bf291bbb1437901f6c | yes |
+| manifest.json | 787a8cee0cbea53fcc48ae48150ec3b405989c1f9dc5a37b1f02f5153d4d9b37 | yes |
 | part-1.hex | 86f056fb9b521a8053116e7e515594c89ab20908dca74ebae8d7c2539e76feef | yes |
 | part-2.hex | 4232bce0c64842fd49dbe18da34d233fca6b168d6f15b2645b1fd8395b814d7c | yes |
 | part-3.hex | 29c469cb8fbac25dfd9ddf0de8b5cbae2fa482c4b748e7da234aa80584bbc59e | yes |
@@ -532,33 +532,33 @@ The parts are chained: C schedules part 1 with schedule_after(1); each payout pa
 - pallet or sovereign account (modl): USDT 1
 - swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub: USDT 1
 - likely pure proxy (Polkadex proxies set, nonce 0): USDT 1, PINK 1
-- never paid: [[NEVER-PAY SENTENCE PENDING]]: DOT 21
+- never paid: its DOT was blocked in August 2026 after Council motion 133: DOT 21
 - 15bSj1YnE7szq19YYEK1YvjqTTSc1yfcxFXERRY4Anuehueh: DOT 0.0000000000 (swap pool account (Polkadex AssetConversion pool PDEX/DOT, lp token 256002): no key signs for it on Asset Hub)
 - 13UVJyLnbVp9RBZYFwFGyDvVd1y27Tt8tkntv6Q7JVPhFsTB: USDT 106.891523 (pallet or sovereign account (modl))
 - 13UWpvAQ3vwU5Zqog9xjruGHSnJfh3Br9vTHLSzGoajTWqKC: USDT 0.000000 (swap pool account (Polkadex AssetConversion pool PDEX/USDT, lp token 256001): no key signs for it on Asset Hub)
 - 15Ra8s9uXCgdqFmJxgLSuuqa6QLxNLKsrmuF4Fdozd7Rzpro: USDT 4.776441 (likely pure proxy (Polkadex proxies set, nonce 0))
 - 15Ra8s9uXCgdqFmJxgLSuuqa6QLxNLKsrmuF4Fdozd7Rzpro: PINK 4995.8510670520 (likely pure proxy (Polkadex proxies set, nonce 0))
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
-- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: [[NEVER-PAY SENTENCE PENDING]])
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
+- 16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B: DOT 1.0000000000 (never paid: its DOT was blocked in August 2026 after Council motion 133)
 
 ## Notes
 

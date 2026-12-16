@@ -43,7 +43,7 @@
   "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
   "polkadex_address": "esrSTmnMFsSBktr9Fn1UkXHh6vDC8DtMDZZkkCNbNpV8e9n5j",
   "pubkey": "0xfaf922e63bff3b16f701fc4b66fbcf1199b52288112fc18ce14f43e852b9c479",
-  "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]",
+  "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133",
   "polkadex_holdings_at_snapshot": {
    "DED": "0",
    "DOT": "0",
@@ -4127,7 +4127,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4135,7 +4135,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4143,7 +4143,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4151,7 +4151,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4159,7 +4159,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4167,7 +4167,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4175,7 +4175,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4183,7 +4183,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4191,7 +4191,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4199,7 +4199,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4207,7 +4207,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4215,7 +4215,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4223,7 +4223,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4231,7 +4231,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4239,7 +4239,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4247,7 +4247,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4255,7 +4255,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4263,7 +4263,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4271,7 +4271,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4279,7 +4279,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "16g4yr8tY4yrLXaDCVZq9rbi3WtKu1g2fdA7EPcf147Q8f2B",
@@ -4287,7 +4287,7 @@
    "asset": "DOT",
    "kind": "late_withdrawal",
    "amount": "1.0000000000",
-   "reason": "never paid: [[NEVER-PAY SENTENCE PENDING]]"
+   "reason": "never paid: its DOT was blocked in August 2026 after Council motion 133"
   },
   {
    "address": "11213cHisernr95YvhFnsemWbcWcgp8oYu521ntTDrJve3k6",
